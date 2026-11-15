@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.18.0';
+const APP_VERSION = '1.19.0';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -21,6 +21,11 @@ const weekStart = ts => { const d = new Date(ts); d.setHours(0,0,0,0); const k =
 const DAY_ORDER = ['mon','wed','fri'];
 const DAY_NAME = {mon:'Понеділок', wed:'Середа', fri:'Пʼятниця'};
 const DAY_TAB = {mon:'Пн', wed:'Ср', fri:'Пт'};
+/* програма з двох днів, що чергуються (Пн = Пт = День 1, Ср = День 2), — напр. Lin4ik */
+function isAB(){ try { const k = d => (P.days.find(x => x.key === d)[person] || []).map(s => s.en).join('|'); return !!k('mon') && k('mon') === k('fri') && k('mon') !== k('wed'); } catch(e){ return false; } }
+const dayOrder = () => isAB() ? ['mon', 'wed'] : DAY_ORDER;
+const dName = k => isAB() ? (k === 'wed' ? 'День 2' : 'День 1') : DAY_NAME[k];
+const dTab = k => isAB() ? (k === 'wed' ? 'День 2' : 'День 1') : DAY_TAB[k];
 
 /* ---------- іконки (власні, лінійні) ---------- */
 const IP = {
@@ -222,12 +227,13 @@ function tabbar(){
 function activeBar(){
   const A = S && S.active; if (!A || screen === 'today') return '';
   const done = A.queue.filter(q => { const x = A.items[q]; return x && x.sets.length && x.sets.every(s => s.done); }).length;
-  return `<button class="activebar" data-act="resume"><span class="pulse"></span><span class="grow"><b>Тренування триває</b><small>${DAY_NAME[A.day]} · ${done}/${A.queue.length} · <span id="abclock">${mmss((Date.now() - A.start) / 1000)}</span></small></span><span class="ab-go">Продовжити ${ic('right')}</span></button>`;
+  return `<button class="activebar" data-act="resume"><span class="pulse"></span><span class="grow"><b>Тренування триває</b><small>${dName(A.day)} · ${done}/${A.queue.length} · <span id="abclock">${mmss((Date.now() - A.start) / 1000)}</span></small></span><span class="ab-go">Продовжити ${ic('right')}</span></button>`;
 }
 
 /* ---------- обчислення ---------- */
 function nextDay(){
   const done = S.workouts.filter(w => !w.deleted);
+  if (isAB()) return done.length && done[done.length - 1].day !== 'wed' ? 'wed' : 'mon';
   if (done.length){ const last = done[done.length - 1].day; return DAY_ORDER[(DAY_ORDER.indexOf(last) + 1) % 3]; }
   const wd = new Date().getDay();
   return wd === 0 || wd === 1 ? 'mon' : wd === 2 || wd === 3 ? 'wed' : 'fri';
@@ -394,10 +400,10 @@ function soonScreen(){
 function todayScreen(){
   if (!hasPlan()) return soonScreen();
   const day = selDay || (S.active ? S.active.day : nextDay());
-  const cont = S.active && S.active.day !== day ? ` (${DAY_NAME[S.active.day].toLowerCase()})` : '';
+  const cont = S.active && S.active.day !== day ? ` (${dName(S.active.day).toLowerCase()})` : '';
   const steps = plan(day).filter(s => s.kind !== 'extra');
   const ws = weekStart(Date.now());
-  const thisWeek = new Set(S.workouts.filter(w => weekStart(w.start) === ws).map(w => w.day));
+  const thisWeek = new Set(S.workouts.filter(w => weekStart(w.start) === ws).map(w => w.day)), weekN = S.workouts.filter(w => weekStart(w.start) === ws).length;
   const est = Math.round(steps.reduce((a, s) => a + s.sets * perSet(s), 0) + 6);
   const si = streakInfo(), streak = si.n;
   const bw = blockWeek();
@@ -414,13 +420,13 @@ function todayScreen(){
     ${backupOld ? `<div class="banner">${ic('save')} <span class="grow">${S.lastBackup ? `Остання резервна копія ${Math.floor((Date.now() - S.lastBackup) / 864e5)} дн. тому` : 'Резервної копії ще немає'}</span><button class="btn" data-act="backup">Зберегти</button></div>` : ''}
     <div class="card">
       <div class="row" style="justify-content:space-between">
-        <h2>${DAY_NAME[day]}</h2>
-        <div class="seg" role="group" aria-label="День">${DAY_ORDER.map(k => `<button data-day="${k}" aria-pressed="${k === day}">${DAY_TAB[k]}</button>`).join('')}</div>
+        <h2>${dName(day)}</h2>
+        <div class="seg" role="group" aria-label="День">${dayOrder().map(k => `<button data-day="${k}" aria-pressed="${k === day || (isAB() && k === 'mon' && day === 'fri')}">${dTab(k)}</button>`).join('')}</div>
       </div>
       <p class="muted small" style="margin-top:4px">${steps.filter(s => s.kind === 'main' || s.kind === 'core').length} вправ · ~${est} хв · ${S.settings.duration} хв у залі</p>
       <ul class="preview">${names.map(n => `<li>${esc(nm(n))}</li>`).join('')}</ul>
       <button class="big" data-act="start" data-dayv="${day}">${S.active ? `${ic('play')} ПРОДОВЖИТИ${cont}` : `${ic('play')} ПОЧАТИ ТРЕНУВАННЯ`}</button>
-      <div class="dots">${DAY_ORDER.map(k => `<span class="dot ${thisWeek.has(k) ? 'done' : ''}"><i></i>${DAY_TAB[k]}</span>`).join('')}<span class="dot" style="margin-left:auto">цей тиждень</span></div>
+      <div class="dots">${isAB() ? [1, 2, 3].map(i => `<span class="dot ${weekN >= i ? 'done' : ''}"><i></i>${i}</span>`).join('') : DAY_ORDER.map(k => `<span class="dot ${thisWeek.has(k) ? 'done' : ''}"><i></i>${DAY_TAB[k]}</span>`).join('')}<span class="dot" style="margin-left:auto">цей тиждень</span></div>
     </div>
     <button class="big ghost" data-act="dayplan" data-dayv="${day}">${ic('book')} План дня й техніка</button>
     ${tabbar()}`;
@@ -772,7 +778,7 @@ function queueSheet(){
     return `<li><button data-act="jump" data-i="${i}" ${i === A.idx ? 'aria-current="step"' : ''}><span class="st">${mark}</span><span class="qn">${esc(nm(st.en))}<small>${esc(st.dose)}${st.isAlt ? ' · заміна' : ''}</small></span></button></li>`; };
   const main = [], extra = [];
   A.queue.forEach((id, i) => (effStep(A.day, id).kind === 'extra' ? extra : main).push(li(id, i)));
-  openSheet(`<h2>${DAY_NAME[A.day]}</h2><ul class="qlist">${main.join('')}</ul>
+  openSheet(`<h2>${dName(A.day)}</h2><ul class="qlist">${main.join('')}</ul>
     ${extra.length ? `<div class="qsec">Якщо є час</div><ul class="qlist">${extra.join('')}</ul>` : ''}
     <div class="opts"><button data-act="finish">${ic('check')} Завершити тренування<small>Збережеться те, що зроблено</small></button>
     <button data-act="cancelw">${ic('x')} Скасувати тренування<small>Нічого не збережеться</small></button></div>`);
@@ -845,7 +851,7 @@ function confetti(){
 function dayPlanSheet(day){
   const st = plan(day);
   const sec = (k, t) => { const l = st.filter(s => s.kind === k); return l.length ? `<div class="qsec">${t}</div><ul class="qlist">${l.map(s => `<li><button data-act="planex" data-day="${day}" data-id="${s.id}"><span class="qn">${esc(nm(s.en))}<small>${esc(s.dose)}</small></span><span class="st">›</span></button></li>`).join('')}</ul>` : ''; };
-  openSheet(`<h2>${DAY_NAME[day]}</h2>${sec('warm','Розминка')}${sec('main','Силова')}${sec('core','Кор')}${sec('extra','Якщо є час')}`);
+  openSheet(`<h2>${dName(day)}</h2>${sec('warm','Розминка')}${sec('main','Силова')}${sec('core','Кор')}${sec('extra','Якщо є час')}`);
 }
 function techSheet(en){
   const L = lib(en);
@@ -867,13 +873,13 @@ const moodOf = w => { const m = MOODS.find(x => x[0] === w.mood); return m ? ic(
 function historyScreen(){
   const ws = [...S.workouts].reverse();
   return `<div class="top"><h1>Історія</h1>${gear()}</div>
-    ${ws.length ? `<div class="hlist">${ws.map(w => `<button class="hitem" data-hist="${w.id}"><b>${dShort(w.start)} · ${DAY_NAME[w.day]}</b> ${moodOf(w)}<small>${Math.round((w.end - w.start) / 60000)} хв · ${w.sets} підходів · ${fmtInt(w.tonnage)} кг${w.prs.length ? ` · ${ic('trophy')} ${w.prs.length}` : ''}</small></button>`).join('')}</div>`
+    ${ws.length ? `<div class="hlist">${ws.map(w => `<button class="hitem" data-hist="${w.id}"><b>${dShort(w.start)} · ${dName(w.day)}</b> ${moodOf(w)}<small>${Math.round((w.end - w.start) / 60000)} хв · ${w.sets} підходів · ${fmtInt(w.tonnage)} кг${w.prs.length ? ` · ${ic('trophy')} ${w.prs.length}` : ''}</small></button>`).join('')}</div>`
       : `<div class="empty">${tom('sleep','tomempty')}Тут зʼявляться тренування після першого завершеного. Поки Томек спить.</div>`}
     ${tabbar()}`;
 }
 function histSheet(id){
   const w = S.workouts.find(x => x.id === id); if (!w) return;
-  openSheet(`<h2>${dShort(w.start)} · ${DAY_NAME[w.day]} ${moodOf(w)}</h2>
+  openSheet(`<h2>${dShort(w.start)} · ${dName(w.day)} ${moodOf(w)}</h2>
     <p>${new Date(w.start).toTimeString().slice(0, 5)}–${new Date(w.end).toTimeString().slice(0, 5)} · ${w.sets} підходів · ${fmtInt(w.tonnage)} кг</p>
     ${w.note ? `<p>${ic('pencil')} ${esc(w.note)}</p>` : ''}
     <div>${w.items.map(it => `<div class="hex"><b>${esc(nm(it.en))}</b>${it.alt ? ' <small class="muted">(заміна)</small>' : ''}<div class="s">${it.sets.map(s => it.type === 'weight' ? `${fmt(s.w)} кг × ${fmt(s.r)}` : s.r != null ? `${fmt(s.r)}${it.unit === 'sec' ? ' с' : it.unit === 'm' ? ' м' : ''}` : '✓').join(' · ')}</div></div>`).join('')}</div>
