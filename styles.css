@@ -432,3 +432,7 @@ html[data-theme="paper"] .banner{background:var(--surface); border:1px solid var
 html[data-theme="paper"] .banner.ok{box-shadow:inset 3px 0 0 var(--ok)}
 .banner.f13{background:color-mix(in srgb,#7c5cff 14%, transparent); border-color:color-mix(in srgb,#7c5cff 40%, transparent)}
 html.f13 img.tom{filter:drop-shadow(0 0 1px #f4f1ea) drop-shadow(0 0 1px #f4f1ea)}
+.dot.miss i{background:#e5484d; border-color:#e5484d}
+.dot.miss{color:#e5484d}
+.seg button:disabled{opacity:.4; cursor:default}
+.dot.late i{border-color:#e5484d}

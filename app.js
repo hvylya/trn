@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.19.0';
+const APP_VERSION = '1.20.0';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -112,7 +112,7 @@ const LS = {
 /* людина: з персонального посилання ?u=p3 (запамʼятовується), інакше — збережена раніше */
 let person = (() => { try { const u = new URLSearchParams(location.search).get('u'); if (u && P.people[u]){ LS.set('trn:person', u); return u; } } catch(e){} return LS.get('trn:person', null); })();
 let S = null;
-const blank = () => ({ v:1, settings:{duration:90, restHeavy:150, restMain:120, restIso:90, restCore:45, fun:"normal"}, blockStart:null, blockLen:8, mnotes:{}, home:{}, deloadUntil:null, deloadSnooze:null, cpSeen:{}, workouts:[], active:null, measurements:[], ach:{}, lastBackup:null });
+const blank = () => ({ v:1, settings:{duration:90, restHeavy:150, restMain:120, restIso:90, restCore:45, fun:"normal"}, blockStart:null, blockLen:8, mnotes:{}, home:{}, deloadUntil:null, deloadSnooze:null, cpSeen:{}, missSeen:{}, workouts:[], active:null, measurements:[], ach:{}, lastBackup:null });
 function load(){ S = Object.assign(blank(), person ? LS.get('trn:data:' + person, {}) : {}); S.settings = Object.assign(blank().settings, S.settings); if (!S.settings.durTouched) S.settings.duration = 90; try { migrateAch(); } catch(e){}
   if (S.active){ try { const ok = id => !!stepById(S.active.day, id); S.active.queue = S.active.queue.filter(ok); if (!S.active.queue.length) S.active = null; else if (S.active.idx >= S.active.queue.length) S.active.idx = S.active.queue.length - 1; } catch(e){ S.active = null; } } }
 function migrateAch(){
@@ -180,7 +180,7 @@ const stepById = (day, id) => plan(day).find(s => s.id === id);
 const who = () => P.people[person];
 
 /* ---------- екрани ---------- */
-let screen = 'today', tab = 'today', selDay = null, histOpen = null, chartEx = null, mKey = 'waist';
+let screen = 'today', tab = 'today', selDay = null, selSlot = null, histOpen = null, chartEx = null, mKey = 'waist';
 function go(s){ screen = s; if (['today','home','history','progress','measure'].includes(s)) tab = s; render(); window.scrollTo(0, 0); }
 
 function toast(html, cls, ms){
@@ -237,6 +237,37 @@ function nextDay(){
   if (done.length){ const last = done[done.length - 1].day; return DAY_ORDER[(DAY_ORDER.indexOf(last) + 1) % 3]; }
   const wd = new Date().getDay();
   return wd === 0 || wd === 1 ? 'mon' : wd === 2 || wd === 3 ? 'wed' : 'fri';
+}
+/* слоти тижня Пн/Ср/Пт, кожен можна зсунути на 1 день (Пн→Вт, Ср→Чт, Пт→Сб; неділя закриває пропущену пʼятницю).
+   Друге тренування у вікні зараховується наступному слоту наперед. Пропущений слот — червоний, коли вікно закрилося.
+   Для програм А/Б (Lin4ik) — номер комплексу в кожному слоті: тиждень починається з протилежного до останнього зробленого. */
+const cxOf = day => day === 'wed' ? 2 : 1;
+function weekSlots(ws = weekStart(Date.now())){
+  const DAY = 864e5, all = S.workouts.filter(w => !w.deleted), first = all.length ? all[0].start : null;
+  const slots = [{k:'mon', a:0, b:1}, {k:'wed', a:2, b:3}, {k:'fri', a:4, b:5}].map(x => ({...x, w:null}));
+  all.filter(w => w.start >= ws && w.start < ws + 7 * DAY).forEach(w => {
+    const d = (new Date(w.start).getDay() + 6) % 7;
+    let sl = slots.find(x => !x.w && x.b >= d);
+    if (!sl && d === 6 && !slots[2].w){ sl = slots[2]; sl.late = true; }
+    if (sl) sl.w = w;
+  });
+  const cur = weekStart(Date.now()) === ws, t = cur ? (new Date().getDay() + 6) % 7 : 7;
+  slots.forEach(x => { const end = ws + (x.b + 1) * DAY; x.st = x.w ? 'done' : x.b < t && first !== null && end > first ? 'miss' : x.b < t ? 'pre' : 'open'; x.key = ws + ':' + x.k; });
+  if (isAB()){
+    const prev = all.filter(w => w.start < ws).pop(); let c = prev ? 3 - cxOf(prev.day) : 1;
+    slots.forEach(x => { if (x.w){ x.c = cxOf(x.w.day); c = 3 - x.c; } else if (x.st === 'open'){ x.c = c; c = 3 - c; } else x.c = null; });
+  }
+  return slots;
+}
+const MISS = ['Я не ображаюсь. Я просто дивлюсь.', 'Томек записав. Томек запамʼятав.', 'Я чекав біля тренажера. З рушником.', 'Нічого, буває. Але я все бачив.'];
+function missBanner(){
+  const DAY = 864e5, ws = weekStart(Date.now());
+  const cand = [...weekSlots(ws - 7 * DAY), ...weekSlots(ws)].filter(x => x.st === 'miss');
+  const m = cand.pop(); if (!m) return '';
+  const end = +m.key.split(':')[0] + (m.b + 1) * DAY;
+  if (Date.now() - end > 3 * DAY || S.missSeen[m.key] || S.workouts.some(w => w.start >= end)) return '';
+  const ph = MISS[(m.b + new Date(end).getDate()) % MISS.length];
+  return `<div class="banner miss">${tom('sideeye','tomban')}<span class="grow"><b>${DAY_NAME[m.k]} без тренування.</b> ${ph}${isAB() ? (() => { const nx = weekSlots().find(x => x.st === 'open'), c = cxOf(nextDay()); return nx ? ` Комплекс ${c} переїхав на ${({mon:'понеділок', wed:'середу', fri:'пʼятницю'})[nx.k]}.` : ` Комплекс ${c} чекає на наступне тренування.`; })() : ''}</span><button class="btn" data-act="missok" data-k="${m.key}">Ок</button></div>`;
 }
 function weekCounts(){ const m = new Map(); S.workouts.forEach(w => { const k = weekStart(w.start); m.set(k, (m.get(k) || 0) + 1); }); return m; }
 /* серія повних тижнів (3 з 3); один неповний тиждень на календарний місяць — «заморозка», серію не рве */
@@ -403,7 +434,7 @@ function todayScreen(){
   const cont = S.active && S.active.day !== day ? ` (${dName(S.active.day).toLowerCase()})` : '';
   const steps = plan(day).filter(s => s.kind !== 'extra');
   const ws = weekStart(Date.now());
-  const thisWeek = new Set(S.workouts.filter(w => weekStart(w.start) === ws).map(w => w.day)), weekN = S.workouts.filter(w => weekStart(w.start) === ws).length;
+  const slots = weekSlots(ws), openIdx = slots.findIndex(x => x.st === 'open'), selIdx = selSlot != null ? +selSlot : (selDay ? -1 : openIdx);
   const est = Math.round(steps.reduce((a, s) => a + s.sets * perSet(s), 0) + 6);
   const si = streakInfo(), streak = si.n;
   const bw = blockWeek();
@@ -421,12 +452,12 @@ function todayScreen(){
     <div class="card">
       <div class="row" style="justify-content:space-between">
         <h2>${dName(day)}</h2>
-        <div class="seg" role="group" aria-label="День">${dayOrder().map(k => `<button data-day="${k}" aria-pressed="${k === day || (isAB() && k === 'mon' && day === 'fri')}">${dTab(k)}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="День">${isAB() ? slots.map((x, i) => `<button data-day="${x.c === 2 ? 'wed' : 'mon'}" data-slot="${i}" ${x.c ? '' : 'disabled'} aria-pressed="${i === selIdx}">${DAY_TAB[x.k]} · ${x.c || '—'}</button>`).join('') : DAY_ORDER.map(k => `<button data-day="${k}" aria-pressed="${k === day}">${DAY_TAB[k]}</button>`).join('')}</div>
       </div>
       <p class="muted small" style="margin-top:4px">${steps.filter(s => s.kind === 'main' || s.kind === 'core').length} вправ · ~${est} хв · ${S.settings.duration} хв у залі</p>
       <ul class="preview">${names.map(n => `<li>${esc(nm(n))}</li>`).join('')}</ul>
       <button class="big" data-act="start" data-dayv="${day}">${S.active ? `${ic('play')} ПРОДОВЖИТИ${cont}` : `${ic('play')} ПОЧАТИ ТРЕНУВАННЯ`}</button>
-      <div class="dots">${isAB() ? [1, 2, 3].map(i => `<span class="dot ${weekN >= i ? 'done' : ''}"><i></i>${i}</span>`).join('') : DAY_ORDER.map(k => `<span class="dot ${thisWeek.has(k) ? 'done' : ''}"><i></i>${DAY_TAB[k]}</span>`).join('')}<span class="dot" style="margin-left:auto">цей тиждень</span></div>
+      <div class="dots">${slots.map(x => `<span class="dot ${x.st === 'done' ? 'done' : x.st === 'miss' ? 'miss' : ''}${x.late ? ' late' : ''}"><i></i>${DAY_TAB[x.k]}${isAB() && x.c ? ` · ${x.c}` : ''}</span>`).join('')}<span class="dot" style="margin-left:auto">цей тиждень</span></div>
     </div>
     <button class="big ghost" data-act="dayplan" data-dayv="${day}">${ic('book')} План дня й техніка</button>
     ${tabbar()}`;
@@ -434,6 +465,7 @@ function todayScreen(){
 
 function bannersHtml(bw){
   let h = '';
+  h += missBanner();
   if (isF13()) h += `<div class="banner f13">${tom('smug','tomban')}<span class="grow"><b>Пʼятниця, 13-те.</b> ${F13.ban[((person || 'p1').charCodeAt(1) + new Date().getMonth()) % F13.ban.length]}</span></div>`;
   const key = String(S.blockStart);
   if (S.blockStart && bw > blockLen()) h += `<div class="banner ok">${tom('proud','tomban')}<span class="grow"><b>${person === 'p3' ? 'Комплекс завершено!' : 'Блок завершено!'}</b> ${person === 'p3' ? 'Нова програма вже на підході. А поки — підсумок і сертифікат.' : 'Подивись підсумок і отримай сертифікат.'}</span><button class="btn" data-act="blockend">Підсумок</button></div>`;
@@ -1231,7 +1263,7 @@ document.addEventListener('click', e => {
   if (d.tech){ techSheet(d.tech); return; }
   if (d.person){ person = d.person; LS.set('trn:person', person); load(); go('today'); return; }
   if (d.go){ closeSheet(); go(d.go); return; }
-  if (d.day && !d.act){ selDay = d.day; render(); return; }
+  if (d.day && !d.act){ selDay = d.day; selSlot = d.slot ?? null; render(); return; }
   if (d.hist){ histSheet(d.hist); return; }
   if (d.mood){ const w = S.workouts.find(x => x.id === lastFinished.id); if (w){ w.mood = d.mood; save(); app.querySelectorAll('[data-mood]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mood === d.mood)); } return; }
   if (d.feel && S.active){ const it = S.active.items[S.active.queue[S.active.idx]]; it.feel = it.feel === d.feel ? null : d.feel; save(); render(); return; }
@@ -1245,7 +1277,7 @@ document.addEventListener('click', e => {
   switch (d.act){
     case 'settings': settingsSheet(); break;
     case 'closesheet': closeSheet(); break;
-    case 'start': selDay = null; startWorkout(d.dayv); break;
+    case 'start': selDay = null; selSlot = null; startWorkout(d.dayv); break;
     case 'dayplan': dayPlanSheet(d.dayv); break;
     case 'planex': exSheet(d.day, d.id); break;
     case 'tech': techOpen = !techOpen; render(); break;
@@ -1310,7 +1342,7 @@ document.addEventListener('click', e => {
       sheetEl.querySelectorAll('[data-ew]').forEach(inp => { const [wi, si, f] = inp.dataset.ew.split(':'); const it = w.items[+wi]; if (it && it.sets[+si]) it.sets[+si][f] = num(inp.value); });
       w.tonnage = tonnageOf(w.items); recheckAch(); checkAch(); save(); closeSheet(); render(); toast('Тренування оновлено ✓'); break; }
     case 'zoom': openSheet(`<img class="zoomimg" src="${esc(d.src)}" alt="Фото тренажера">`); break;
-    case 'minimize': closeSheet(); releaseWake(); selDay = null; go('today'); break;
+    case 'minimize': closeSheet(); releaseWake(); selDay = null; selSlot = null; go('today'); break;
     case 'resume': startWorkout(S.active.day); break;
     case 'backup': backup(); break;
     case 'restore': { if (S.active){ toast('Спершу заверши тренування'); break; } const f = document.getElementById('restorefile'); f.onchange = () => f.files[0] && restoreFrom(f.files[0]); f.click(); break; }
@@ -1320,6 +1352,7 @@ document.addEventListener('click', e => {
     case 'blockend': blockEndSheet(); break;
     case 'cert': certificate(); break;
     case 'cpok': S.cpSeen[d.k] = 1; save(); render(); break;
+    case 'missok': S.missSeen[d.k] = 1; save(); render(); break;
     case 'deload': S.deloadUntil = Date.now() + 7 * 864e5; save(); render(); say('Легкий тиждень: вага −25% на 7 днів', 'fun', 'Томек схвалює', 'back'); break;
     case 'deloadlater': S.deloadSnooze = Date.now() + 7 * 864e5; save(); render(); break;
     case 'mnote': { const id = S.active.queue[S.active.idx], st = effStep(S.active.day, id);
