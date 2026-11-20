@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.20.0';
+const APP_VERSION = '1.21.0';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -234,9 +234,9 @@ function activeBar(){
 function nextDay(){
   const done = S.workouts.filter(w => !w.deleted);
   if (isAB()) return done.length && done[done.length - 1].day !== 'wed' ? 'wed' : 'mon';
-  if (done.length){ const last = done[done.length - 1].day; return DAY_ORDER[(DAY_ORDER.indexOf(last) + 1) % 3]; }
-  const wd = new Date().getDay();
-  return wd === 0 || wd === 1 ? 'mon' : wd === 2 || wd === 3 ? 'wed' : 'fri';
+  /* за календарем: перший відкритий слот тижня (вікно +1 день); пропущений день не переноситься */
+  const sl = weekSlots().find(x => x.st === 'open');
+  return sl ? sl.k : 'mon';
 }
 /* слоти тижня Пн/Ср/Пт, кожен можна зсунути на 1 день (Пн→Вт, Ср→Чт, Пт→Сб; неділя закриває пропущену пʼятницю).
    Друге тренування у вікні зараховується наступному слоту наперед. Пропущений слот — червоний, коли вікно закрилося.
