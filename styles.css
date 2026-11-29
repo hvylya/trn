@@ -444,3 +444,15 @@ html[data-theme="paper"] .hint{background:none; border-radius:0; border-left:2px
 .iconbtn.dot{position:relative}
 .iconbtn.dot::after{content:''; position:absolute; top:6px; right:6px; width:9px; height:9px; border-radius:50%; background:#e5484d; box-shadow:0 0 0 2px var(--bg)}
 .tech .exua{margin:0 0 6px}
+
+/* v1.22.2: рівні кору */
+.lvlup{display:flex; align-items:center; gap:10px}
+.lvlup span{flex:1}
+.lvlup button{flex:none; padding:6px 14px; border-radius:999px; border:0; background:var(--ok); color:var(--bg); font:inherit; font-weight:700; cursor:pointer}
+.lvls{margin:12px 0; display:grid; gap:6px}
+.lvls > b{font-size:15px}
+.lvls button{display:flex; gap:10px; align-items:flex-start; text-align:left; width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:none; color:inherit; font:inherit; font-size:15px; cursor:pointer}
+.lvls button i{flex:none; font-style:normal; font-weight:700; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:var(--surface2); font-size:13px}
+.lvls button[aria-pressed="true"]{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.lvls button[aria-pressed="true"] i{background:var(--accent); color:var(--accent-ink)}
+html[data-theme="paper"] .lvlup button{background:none; color:#7a5b12; border:1px solid currentColor}

@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.22.1';
+const APP_VERSION = '1.22.2';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -35,7 +35,7 @@ const WMAP = {
   versa: ['Seated leg curl', 'Leg extension', 'Lat pulldown', 'Chest-supported row', 'Chest press', 'Triceps extension', 'Biceps curl machine', 'Hip abduction', 'Hip adduction'],
   pecfly: ['Pec deck fly', 'Reverse pec deck'],
   cable: ['Face pull', 'Pallof press', 'Cable lateral raise', 'Cable kickback'],
-  db: ['Dumbbell RDL', 'Neutral-grip DB bench press', 'Static lunge', 'DB pullover', 'Alternating DB curl', 'Dumbbell lateral raise', 'Lying alternating DB extension', 'Dumbbell bench press', 'DB French press', 'Chest-supported lateral raise'],
+  db: ['Dumbbell RDL', 'Neutral-grip DB bench press', 'Static lunge', 'Farmer carry', 'DB pullover', 'Alternating DB curl', 'Dumbbell lateral raise', 'Lying alternating DB extension', 'Dumbbell bench press', 'DB French press', 'Chest-supported lateral raise'],
   hyper: ['Back extension 45°', 'Back extension Y'],
   plate1: ['T-bar row'],
   plate2: ['Romanian deadlift', 'V-squat', 'Leg press 45°', 'Hip thrust', 'Smith squat'],
@@ -174,7 +174,7 @@ const LS = {
 /* людина: з персонального посилання ?u=p3 (запамʼятовується), інакше — збережена раніше */
 let person = (() => { try { const u = new URLSearchParams(location.search).get('u'); if (u && P.people[u]){ LS.set('trn:person', u); return u; } } catch(e){} return LS.get('trn:person', null); })();
 let S = null;
-const blank = () => ({ v:1, settings:{duration:90, restHeavy:150, restMain:120, restIso:90, restCore:45, fun:"normal"}, blockStart:null, blockLen:8, mnotes:{}, home:{}, deloadUntil:null, deloadSnooze:null, cpSeen:{}, missSeen:{}, workouts:[], active:null, measurements:[], ach:{}, lastBackup:null });
+const blank = () => ({ v:1, settings:{duration:90, restHeavy:150, restMain:120, restIso:90, restCore:45, fun:"normal"}, blockStart:null, blockLen:8, mnotes:{}, home:{}, deloadUntil:null, deloadSnooze:null, cpSeen:{}, missSeen:{}, workouts:[], active:null, measurements:[], ach:{}, lastBackup:null, lvl:{} });
 function load(){ S = Object.assign(blank(), person ? LS.get('trn:data:' + person, {}) : {}); S.settings = Object.assign(blank().settings, S.settings); if (!S.settings.durTouched) S.settings.duration = 90; try { migrateAch(); } catch(e){}
   if (S.active){ try { const ok = id => !!stepById(S.active.day, id); S.active.queue = S.active.queue.filter(ok); if (!S.active.queue.length) S.active = null; else if (S.active.idx >= S.active.queue.length) S.active.idx = S.active.queue.length - 1; } catch(e){ S.active = null; } } }
 function migrateAch(){
@@ -383,7 +383,7 @@ function bestFor(en){
 /* порада на сьогодні за минулим разом і оцінкою «Як було?»:
    up — додати вагу (повтори з низу плану); reach — дотягнути до верху; hold — тримати вагу; down — зменшити на крок */
 function adviceFor(st){
-  if (!st || st.type !== 'weight' || st.unit !== 'reps' || !st.max || inDeload()) return null;
+  if (!st || st.type !== 'weight' || !['reps', 'steps'].includes(st.unit) || !st.max || inDeload()) return null;
   let e = entriesFor(st.en); const same = e.filter(x => { const r = rangeOf(x.w.day, st.en); return r && r.min === st.min && r.max === st.max; }); if (same.length) e = same;
   const l = e[e.length - 1]; if (!l) return null;
   const done = l.it.sets.filter(s => s.done); if (done.length < st.sets) return null;
@@ -391,6 +391,7 @@ function adviceFor(st){
   const w0 = Math.max(...done.map(s => s.w || 0)); if (!w0) return null;
   const work = done.filter(s => s.w === w0); if (work.length < Math.max(1, st.sets - 1)) return null;
   const reps = work.map(s => s.r || 0), mn = Math.min(...reps), mx = Math.max(...reps), f = l.it.feel;
+  if (st.unit === 'steps') return f === 'easy' && mn >= st.max ? {t: 'up', w: wMove(st.en, w0, 1, st.step), w0} : null;
   if (f === 'hard'){
     const p = e[e.length - 2];
     if (p && p.it.feel === 'hard' && mn < st.min) return {t: 'down', w: wMove(st.en, w0, -1, st.step), w0};
@@ -399,6 +400,22 @@ function adviceFor(st){
   if (mn >= st.max || (f === 'easy' && mn >= st.max - 1)) return {t: 'up', w: wMove(st.en, w0, 1, st.step), w0};
   if (f === 'easy' && mx < st.max - 1) return {t: 'reach', n: st.max};
   return null;
+}
+/* рівні кору: розминка й планки ускладнюються варіантом, а не кількістю */
+const levelsOf = en => lib(en).levels || null;
+const lvlOf = en => (S.lvl && S.lvl[en]) || 1;
+function lvlAdvice(st){
+  const L = levelsOf(st.en); if (!L || st.type !== 'body' || !st.max) return null;
+  const cur = lvlOf(st.en); if (cur >= L.length) return null;
+  const e = entriesFor(st.en).filter(x => (x.it.lvl || 1) === cur), l = e[e.length - 1]; if (!l) return null;
+  const done = l.it.sets.filter(s => s.done); if (done.length < st.sets) return null;
+  return done.every(s => (s.r || 0) >= st.max) ? {n: cur + 1, t: L[cur]} : null;
+}
+function setLvl(en, n){
+  const L = levelsOf(en); if (!L) return; n = Math.max(1, Math.min(L.length, n));
+  S.lvl = S.lvl || {}; S.lvl[en] = n;
+  const A = S.active; if (A) Object.keys(A.items).forEach(id => { const it = A.items[id]; if (it.en !== en) return; it.lvl = n; const st = effStep(A.day, id); it.sets.forEach(x => { if (!x.done){ x.r = st.min || x.r; x.t = 0; } }); });
+  save();
 }
 function suggestUp(step, en){
   const a = adviceFor(step); return a && a.t === 'up' ? a.w : null;
@@ -567,7 +584,7 @@ function startWorkout(day){
 function ensureItem(id){
   const A = S.active; if (A.items[id]) return A.items[id];
   const st = effStep(A.day, id);
-  const it = { en: st.en, useAlt: false, sets: [] };
+  const it = { en: st.en, useAlt: false, sets: [], ...(levelsOf(st.en) ? {lvl: lvlOf(st.en)} : {}) };
   A.items[id] = it; fillSets(id); return it;
 }
 function fillSets(id){
@@ -586,6 +603,7 @@ function fillSets(id){
     if (inDeload() && w != null && st.type === 'weight') w = wFloor(st.en, w * 0.75, st.step);
     if (st.type === 'warm') return {done: false};
     if (st.type === 'body') w = null;
+    if (levelsOf(st.en) && (!last || (last.it.lvl || 1) !== lvlOf(st.en))) r = st.min || r;
     return {w, r, done: false};
   });
 }
@@ -612,6 +630,7 @@ function techHtml(en){
     <p class="tfocus"><b>Фокус:</b> ${esc(t.focus)}</p>
     <ol>${t.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
     ${t.tips && t.tips.length ? `<ul class="ttips">${t.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${L.levels ? `<div class="lvls"><b>Рівні</b>${L.levels.map((x, i) => `<button data-act="lvl" data-en="${esc(en)}" data-n="${i + 1}" aria-pressed="${lvlOf(en) === i + 1}"><i>${i + 1}</i><span>${esc(x)}</span></button>`).join('')}</div>` : ''}
     ${t.fun ? `<p class="tfun">${esc(t.fun)}</p>` : ''}${pers}
     ${t.why ? `<p class="twhy"><b>Що дає:</b> ${esc(t.why)}</p>` : ''}</div>`;
 }
@@ -639,7 +658,7 @@ function workoutScreen(){
     const d = it.sets[0] && it.sets[0].done;
     rows = `${warmHint()}<button class="warmcheck ${d ? 'done' : ''}" data-act="warm"><i>${d ? '✓' : ''}</i>${d ? 'Зроблено' : 'Позначити як зроблено'}</button>`;
   } else {
-    const hdr = `<div class="sethdr"><span>#</span><span>${st.type === 'weight' ? 'Вага, кг' : ''}</span><span>${st.unit === 'sec' ? 'Секунди' : st.unit === 'm' ? 'Метри' : 'Повтори'}${st.side ? '/бік' : ''}</span><span></span></div>`;
+    const hdr = `<div class="sethdr"><span>#</span><span>${st.type === 'weight' ? 'Вага, кг' : ''}</span><span>${st.unit === 'sec' ? 'Секунди' : st.unit === 'm' ? 'Метри' : st.unit === 'steps' ? 'Кроки' : 'Повтори'}${st.side ? '/бік' : ''}</span><span></span></div>`;
     rows = `<div class="sets">${hdr}${it.sets.map((s, i) => `<div class="set ${s.done ? 'done' : ''}"><span class="n">${i + 1}</span>
       ${st.type === 'weight' ? stepper(i, 'w', s.w, 'кг', st.step) : st.unit === 'sec' && !s.done ? `<button class="holdbtn" data-act="hold" data-i="${i}">${ic('play')} Таймер</button>` : `<span class="muted small" style="text-align:center">${st.type === 'body' ? 'вага тіла' : ''}</span>`}
       ${stepper(i, 'r', s.r, unitR, st.unit === 'sec' ? 5 : st.unit === 'm' ? 5 : 1)}
@@ -681,7 +700,17 @@ function workoutScreen(){
 /* одна підказка на картці — найважливіша */
 function cardHint(st, last){
   if (st.type === 'warm') return '';
+  if (levelsOf(st.en)){
+    const la = lvlAdvice(st), cur = lvlOf(st.en);
+    if (la) return `<div class="up lvlup"><span>⬆ Спробуй рівень ${la.n}: ${esc(la.t)}</span><button data-act="lvl" data-n="${la.n}">Так</button></div>`;
+    if (cur > 1) return `<div class="hint">Рівень ${cur}: ${esc(levelsOf(st.en)[cur - 1])}</div>`;
+    return '';
+  }
   const a = adviceFor(st), light = LIGHT.has(st.en);
+  if (st.unit === 'steps'){
+    if (a && a.t === 'up') return `<div class="up">⬆ Можна ${fmt(a.w)} кг — якщо спина й далі рівна</div>`;
+    return `<div class="hint">${last ? 'Повільно, крок на «і-раз». Краще легше, але рівно' : 'Вперше: гантелі легші, ніж у румунській'}</div>`;
+  }
   if (a && a.t === 'down') return `<div class="hint">↓ Двічі було важко — сьогодні ${fmt(a.w)} кг</div>`;
   if (a && a.t === 'up') return `<div class="up">⬆ ${light && person === 'p2' ? `Можна ${fmt(a.w)} кг. Тут вага — не мета: смикаєш — повернись` : person === 'p2' ? `Нова вага ${fmt(a.w)} кг: почни з ${st.min}, вниз так само повільно` : `Час додати вагу: ${fmt(a.w)} кг, почни з ${st.min} повторів`}</div>`;
   if (a && a.t === 'hold') return `<div class="hint">Тримай ${fmt(a.w0)} кг, поки ${a.n} не стануть комфортними</div>`;
@@ -811,7 +840,7 @@ const TEMPO2 = ['Наступний — так само повільно вни�
 function restTipFor(st){
   if (person === 'p2') return st.kind === 'main' && st.type === 'weight' && Math.random() < .4 ? pick(TEMPO2) : null;
   if (person !== 'p3' || st.kind === 'warm') return null;
-  const t = lib(st.en).tech; return Math.random() < .35 || !t || !t.focus ? pick(TEMPO) : `Фокус: ${t.focus}`;
+  const t = lib(st.en).tech; return (Math.random() < .35 && st.unit === 'reps') || !t || !t.focus ? pick(TEMPO) : `Фокус: ${t.focus}`;
 }
 const FUN = {
   up: ['Сильніше, ніж минулого разу 💪','Прогрес видно неозброєним оком 👀','Минула ти була б вражена 😎','Мʼязи записали це в щоденник 📈','Оце так! Плюс до минулого разу 🚀','Минула ти аплодує стоячи 👏','Мʼязи кажуть «дякую» 💌'],
@@ -876,7 +905,7 @@ function markDone(i){
   A.restTip = restTipFor(st);
   /* Lin4ik: верх діапазону — спершу перевірити темп, а вже потім додавати вагу */
   let quick = false;
-  if (person === 'p3' && st.type === 'weight' && st.max && s.r >= st.max && !A.prs.some(p => p.en === st.en)){
+  if (person === 'p3' && st.type === 'weight' && st.unit === 'reps' && st.max && s.r >= st.max && !A.prs.some(p => p.en === st.en)){
     A.qk = A.qk || {}; if (!A.qk[st.en]){ A.qk[st.en] = 1; quick = true; say(`${fmt(s.r)} — і легко? Перевір: униз було 2 с?`, 'fun', 'Якщо так — наступного разу додавай вагу. Якщо ні — спершу повільніше.', 'inspector'); }
   }
   /* перевірка пар ваг і нова вага (Oksik) — після першого підходу вправи */
@@ -935,7 +964,7 @@ const PHRASES_DAY = ['Готово! Так тримати 💪','Ще одна �
 let lastFinished = null;
 function finishWorkout(){
   const A = S.active; if (!A) return;
-  const items = A.queue.map(id => { const st = effStep(A.day, id), x = A.items[id]; return x ? {en: st.en, kind: st.kind, type: st.type, unit: st.unit, side: !!st.side, alt: !!st.isAlt, feel: x.feel || null, sets: x.sets.filter(s => s.done).map(s => ({w: s.w ?? null, r: s.r ?? null, done: true, ...(s.at ? {at: s.at} : {})}))} : null; }).filter(x => x && x.sets.length);
+  const items = A.queue.map(id => { const st = effStep(A.day, id), x = A.items[id]; return x ? {en: st.en, kind: st.kind, type: st.type, unit: st.unit, side: !!st.side, alt: !!st.isAlt, feel: x.feel || null, ...(x.lvl ? {lvl: x.lvl} : {}), sets: x.sets.filter(s => s.done).map(s => ({w: s.w ?? null, r: s.r ?? null, done: true, ...(s.at ? {at: s.at} : {})}))} : null; }).filter(x => x && x.sets.length);
   let ups = 0, firsts = 0;
   items.forEach(it => { if (it.kind === 'warm') return; const l = lastFor(it.en); if (!l){ firsts++; return; } if (it.type !== 'weight') return; if (l.it.sets[0] && it.sets[0] && it.sets[0].w > l.it.sets[0].w) ups++; });
   const rec = { id: 'w' + A.start, day: A.day, start: A.start, end: Date.now(), items, prs: A.prs, ups, tonnage: tonnageOf(items), sets: items.filter(it => it.kind !== 'warm').reduce((a, it) => a + it.sets.length, 0), mood: null, note: '', deload: !!inDeload(), wow: !!A.wow };
@@ -1384,6 +1413,7 @@ document.addEventListener('click', e => {
     case 'dayplan': dayPlanSheet(d.dayv); break;
     case 'planex': exSheet(d.day, d.id); break;
     case 'tech': techOpen = !techOpen; render(); break;
+    case 'lvl': { const en = d.en || (A && effStep(A.day, A.queue[A.idx]).en); if (!en) break; setLvl(en, +d.n); sheetEl.querySelectorAll('.lvls button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === lvlOf(en))); if (sheetEl.hidden) render(); toast(`Рівень ${lvlOf(en)} ✓`); break; }
     case 'busy': busySheet(); break;
     case 'queue': queueSheet(); break;
     case 'jump': A.idx = +d.i; techOpen = false; save(); closeSheet(); render(); window.scrollTo(0, 0); break;
