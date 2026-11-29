@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.22.0';
+const APP_VERSION = '1.22.1';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -387,8 +387,10 @@ function adviceFor(st){
   let e = entriesFor(st.en); const same = e.filter(x => { const r = rangeOf(x.w.day, st.en); return r && r.min === st.min && r.max === st.max; }); if (same.length) e = same;
   const l = e[e.length - 1]; if (!l) return null;
   const done = l.it.sets.filter(s => s.done); if (done.length < st.sets) return null;
-  const w0 = done[0].w; if (w0 == null || !done.every(s => s.w === w0)) return null;
-  const reps = done.map(s => s.r || 0), mn = Math.min(...reps), mx = Math.max(...reps), f = l.it.feel;
+  /* робочі підходи — з найбільшою вагою (легший перший підхід не заважає) */
+  const w0 = Math.max(...done.map(s => s.w || 0)); if (!w0) return null;
+  const work = done.filter(s => s.w === w0); if (work.length < Math.max(1, st.sets - 1)) return null;
+  const reps = work.map(s => s.r || 0), mn = Math.min(...reps), mx = Math.max(...reps), f = l.it.feel;
   if (f === 'hard'){
     const p = e[e.length - 2];
     if (p && p.it.feel === 'hard' && mn < st.min) return {t: 'down', w: wMove(st.en, w0, -1, st.step), w0};
@@ -573,8 +575,11 @@ function fillSets(id){
   it.en = st.en;
   const last = lastFor(st.en, st);
   const a = adviceFor(st);
+  /* вага: робоча (найбільша з минулого разу) в усіх підходах; повтори — з робочих підходів */
+  const ld = last ? last.it.sets.filter(s => s.done) : [], wmax = st.type === 'weight' && ld.length ? Math.max(...ld.map(s => s.w || 0)) : 0;
+  const work = wmax ? ld.filter(s => s.w === wmax) : ld;
   it.sets = Array.from({length: st.sets}, (_, i) => {
-    const ls = last ? (last.it.sets[i] || last.it.sets[last.it.sets.length - 1]) : null;
+    const ls = last ? (work[i] || work[work.length - 1] || last.it.sets[i] || last.it.sets[last.it.sets.length - 1]) : null;
     let w = ls ? ls.w : null, r = ls ? ls.r : (st.min || null);
     if (a && a.t === 'up'){ w = a.w; r = st.min || r; }
     if (a && a.t === 'down') w = a.w;
