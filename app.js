@@ -709,7 +709,7 @@ function cardHint(st, last){
   const a = adviceFor(st), light = LIGHT.has(st.en);
   if (st.unit === 'steps'){
     if (a && a.t === 'up') return `<div class="up">⬆ Можна ${fmt(a.w)} кг — якщо спина й далі рівна</div>`;
-    return `<div class="hint">${last ? 'Повільно, крок на «і-раз». Краще легше, але рівно' : 'Вперше: гантелі легші, ніж у румунській'}</div>`;
+    return `<div class="hint">${last ? 'Повільно, крок на «і-раз, і-два». Краще легше, але рівно' : 'Вперше: гантелі легші, ніж у румунській'}</div>`;
   }
   if (a && a.t === 'down') return `<div class="hint">↓ Двічі було важко — сьогодні ${fmt(a.w)} кг</div>`;
   if (a && a.t === 'up') return `<div class="up">⬆ ${light && person === 'p2' ? `Можна ${fmt(a.w)} кг. Тут вага — не мета: смикаєш — повернись` : person === 'p2' ? `Нова вага ${fmt(a.w)} кг: почни з ${st.min}, вниз так само повільно` : `Час додати вагу: ${fmt(a.w)} кг, почни з ${st.min} повторів`}</div>`;
