@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.22.2';
+const APP_VERSION = '1.22.3';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -32,7 +32,7 @@ const WSCALE = {
   plate1: 1.25, plate2: 2.5, five: 5
 };
 const WMAP = {
-  versa: ['Seated leg curl', 'Leg extension', 'Lat pulldown', 'Chest-supported row', 'Chest press', 'Triceps extension', 'Biceps curl machine', 'Hip abduction', 'Hip adduction'],
+  versa: ['Seated leg curl', 'Leg extension', 'Lat pulldown', 'Chest-supported row', 'Chest press', 'Triceps extension', 'Biceps curl machine', 'Hip abduction', 'Hip adduction', 'Ab crunch machine'],
   pecfly: ['Pec deck fly', 'Reverse pec deck'],
   cable: ['Face pull', 'Pallof press', 'Cable lateral raise', 'Cable kickback'],
   db: ['Dumbbell RDL', 'Neutral-grip DB bench press', 'Static lunge', 'Farmer carry', 'DB pullover', 'Alternating DB curl', 'Dumbbell lateral raise', 'Lying alternating DB extension', 'Dumbbell bench press', 'DB French press', 'Chest-supported lateral raise'],
@@ -329,7 +329,7 @@ function missBanner(){
   const end = +m.key.split(':')[0] + (m.b + 1) * DAY;
   if (Date.now() - end > 3 * DAY || S.missSeen[m.key] || S.workouts.some(w => w.start >= end)) return '';
   const ph = MISS[(m.b + new Date(end).getDate()) % MISS.length];
-  return `<div class="banner miss">${tom('sideeye','tomban')}<span class="grow"><b>${DAY_NAME[m.k]} без тренування.</b> ${ph}${isAB() ? (() => { const nx = weekSlots().find(x => x.st === 'open'), c = cxOf(nextDay()); return nx ? ` Комплекс ${c} переїхав на ${({mon:'понеділок', wed:'середу', fri:'пʼятницю'})[nx.k]}.` : ` Комплекс ${c} чекає на наступне тренування.`; })() : ''}</span><button class="btn" data-act="missok" data-k="${m.key}">Ок</button></div>`;
+  return `<div class="banner miss">${tom('sideeye','tomban')}<span class="grow"><b>${DAY_NAME[m.k]} без тренування.</b> ${ph}${isAB() ? (() => { const nx = weekSlots().find(x => x.st === 'open'), c = cxOf(nextDay()); return nx ? ` День ${c} переїхав на ${({mon:'понеділок', wed:'середу', fri:'пʼятницю'})[nx.k]}.` : ` День ${c} чекає на наступне тренування.`; })() : ''}</span><button class="btn" data-act="missok" data-k="${m.key}">Ок</button></div>`;
 }
 function weekCounts(){ const m = new Map(); S.workouts.forEach(w => { const k = weekStart(w.start); m.set(k, (m.get(k) || 0) + 1); }); return m; }
 /* серія повних тижнів (3 з 3); один неповний тиждень на календарний місяць — «заморозка», серію не рве */
@@ -526,7 +526,7 @@ function todayScreen(){
   const cont = S.active && S.active.day !== day ? ` (${dName(S.active.day).toLowerCase()})` : '';
   const steps = plan(day).filter(s => s.kind !== 'extra');
   const ws = weekStart(Date.now());
-  const slots = weekSlots(ws), openIdx = slots.findIndex(x => x.st === 'open'), selIdx = selSlot != null ? +selSlot : (selDay ? -1 : openIdx);
+  const slots = weekSlots(ws);
   const est = Math.round(steps.reduce((a, s) => a + s.sets * perSet(s), 0) + 6);
   const si = streakInfo(), streak = si.n;
   const bw = blockWeek();
@@ -542,7 +542,7 @@ function todayScreen(){
     <div class="card">
       <div class="row" style="justify-content:space-between">
         <h2>${dName(day)}</h2>
-        <div class="seg" role="group" aria-label="День">${isAB() ? slots.map((x, i) => `<button data-day="${x.c === 2 ? 'wed' : 'mon'}" data-slot="${i}" ${x.c ? '' : 'disabled'} aria-pressed="${i === selIdx}">${DAY_TAB[x.k]} · ${x.c || '—'}</button>`).join('') : DAY_ORDER.map(k => `<button data-day="${k}" aria-pressed="${k === day}">${DAY_TAB[k]}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="День">${isAB() ? ['mon', 'wed'].map(k => `<button data-day="${k}" aria-pressed="${k === day}">${dTab(k)}</button>`).join('') : DAY_ORDER.map(k => `<button data-day="${k}" aria-pressed="${k === day}">${DAY_TAB[k]}</button>`).join('')}</div>
       </div>
       <p class="muted small" style="margin-top:4px">${steps.filter(s => s.kind === 'main' || s.kind === 'core').length} вправ · ~${est} хв · ${S.settings.duration} хв у залі</p>
       <ul class="preview">${names.map(n => `<li>${esc(nm(n))}</li>`).join('')}</ul>
@@ -615,7 +615,7 @@ const PHOTO = {'V-squat':'vsquat-drax','Leg press 45°':'legpress-hack','Calf pr
   'Smith squat':'smith-fw161','Back extension Y':'backext-45','Back extension 45°':'backext-45','Cable kickback':'ms50',
   'T-bar row':'tbar-drax','Face pull':'ms50','Cable lateral raise':'ms50','Pallof press':'ms50','Cable pulldown':'ms50','Seated cable row':'ms50','Cable fly':'ms50','Cable pushdown':'ms50',
   'Multi Fly lateral raise':'multifly','Multi Fly rear raise':'multifly','Reverse pec deck':'pecfly','Pec deck fly':'pecfly','Lat pulldown':'lat-s33',
-  'Chest-supported row':'row-s34','Chest press':'chest-s13','Triceps extension':'triceps-s42','Biceps curl machine':'biceps-s40',};
+  'Chest-supported row':'row-s34','Chest press':'chest-s13','Triceps extension':'triceps-s42','Biceps curl machine':'biceps-s40','Ab crunch machine':'ab-s531',};
 const photoSrc = en => PHOTO[en] ? `img/${PHOTO[en]}.jpg` : null;
 const thumb = en => photoSrc(en) ? `<button class="thumb" data-act="zoom" data-src="${photoSrc(en)}" aria-label="Фото тренажера"><img src="${photoSrc(en)}" alt="" loading="lazy"></button>` : '';
 function techHtml(en){
