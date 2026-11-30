@@ -338,10 +338,20 @@ function advConfetti(){
 /* жива сцена: бульбашки, стрибки, мурчання, сніг, вогонь */
 let advBubT = 0;
 function advBubble(x, y, text){
-  const sc = document.getElementById('xzoom'); if (!sc) return;
+  /* x, y — у відсотках картинки кімнати; бульбашка завжди лишається в межах листівки */
+  const sc = document.getElementById('xscene'), z = document.getElementById('xzoom'); if (!sc || !z) return;
   sc.querySelectorAll('.xbub').forEach(b => b.remove()); clearTimeout(advBubT);
-  const b = document.createElement('div'); b.className = 'xbub'; b.textContent = text; b.style.left = Math.min(78, Math.max(22, x)) + '%'; b.style.top = y + '%';
-  sc.appendChild(b); advBubT = setTimeout(() => b.remove(), 2800);
+  const sr = {width: sc.clientWidth, height: sc.clientHeight};   /* локальні координати — листівка трохи нахилена */
+  const px = z.offsetLeft + z.offsetWidth * x / 100, py = z.offsetTop + z.offsetHeight * y / 100;
+  const b = document.createElement('div'); b.className = 'xbub'; b.textContent = text; b.style.visibility = 'hidden'; sc.appendChild(b);
+  const w = b.offsetWidth, h = b.offsetHeight, pad = 6;
+  const left = Math.max(pad, Math.min(sr.width - w - pad, px - w / 2));
+  let top = py - h - 10, dn = false;
+  if (top < pad){ top = Math.max(pad, Math.min(sr.height - h - pad, py + 10)); dn = true; }   /* не влазить зверху — показуємо під точкою */
+  b.style.left = left + 'px'; b.style.top = top + 'px';
+  b.style.setProperty('--ax', Math.max(12, Math.min(w - 12, px - left)) + 'px');
+  b.classList.toggle('dn', dn); b.style.visibility = '';
+  advBubT = setTimeout(() => b.remove(), 2800);
 }
 function advHop(el, big){ if (advStill() || !el) return; el.animate([{transform: 'none'}, {transform: `translateY(${big ? -22 : -10}px) scale(1.04,.96)`, offset: .4}, {transform: 'translateY(0) scale(1.06,.92)', offset: .8}, {transform: 'none'}], {duration: big ? 650 : 450, easing: 'ease-out'}); }
 let advAC = null;
