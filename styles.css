@@ -502,7 +502,8 @@ html.xmas .xpost{box-shadow:0 10px 26px rgba(0,0,0,.4); border-color:#d8c29d}
 .xlh b{font-size:18px; font-weight:600; line-height:1.25}
 .xava{width:58px; height:58px; flex:none; border-radius:50%; background:#f1e4cf; border:2px solid #fff; box-shadow:0 0 0 1px #eddcc0; overflow:hidden; position:relative}
 .xava img{position:absolute; width:128px; max-width:none; left:-74px; top:-5px}
-.xtext p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:17px; line-height:1.6; margin:0 0 11px}
+.xletter{padding-inline:8px}
+.xtext p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:17px; line-height:1.55; letter-spacing:-.012em; word-spacing:-.02em; text-align:justify; hyphens:auto; -webkit-hyphens:auto; margin:0 0 11px}
 .xsign{font-family:"Snell Roundhand","Bradley Hand","Segoe Script",cursive; font-size:24px; color:#8a4b3c; text-align:right; margin:4px 2px 16px}
 .xhang{width:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:13px; border:0; border-radius:14px; background:#2d7a49; color:#fff; font:inherit; font-weight:600; font-size:16px; cursor:pointer}
 .xhang img{width:22px; max-width:none}
@@ -528,3 +529,6 @@ html.xmas .xpost{box-shadow:0 10px 26px rgba(0,0,0,.4); border-color:#d8c29d}
 .xstamp{width:64px; height:auto; flex:none; transform:rotate(-8deg); filter:drop-shadow(0 2px 2px rgba(80,40,20,.2))}
 .xgl{position:absolute; width:4px; height:4px; border-radius:50%; box-shadow:0 0 4px 1px rgba(255,230,150,.8); pointer-events:none; z-index:6}
 .xconf{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:7}
+.sh.paper p, .sh.paper b, .sh.paper h2, .sh.paper .xlist > button{color:#3b2f25}
+.sh.paper .shx{background:#f1e4cf; color:#8a6a44; border-color:#e2cba6}
+.xnav .btn{white-space:nowrap}

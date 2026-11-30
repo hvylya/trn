@@ -230,7 +230,7 @@ function advLetter(i, mode){
   const L = ADV_L[person][i]; if (!L) return;
   const nav = mode === 'new'
     ? `<button class="xhang" data-adv="hang"><img src="img/advent/${ADV_SPR[i]}.webp" alt=""> Повісити іграшку</button>`
-    : `<div class="xnav"><button class="btn" data-adv="read" data-n="${i - 1}" ${i ? '' : 'disabled'}>${ic('left')} Попередній</button><button class="btn" data-adv="list">Усі листи</button><button class="btn" data-adv="read" data-n="${i + 1}" ${i + 1 < advOpened() ? '' : 'disabled'}>Наступний ${ic('right')}</button></div>`;
+    : `<div class="xnav"><button class="btn" data-adv="read" data-n="${i - 1}" ${i ? '' : 'disabled'}>${ic('left')} Попередній</button><button class="btn" data-adv="list">Усі</button><button class="btn" data-adv="read" data-n="${i + 1}" ${i + 1 < advOpened() ? '' : 'disabled'}>Наступний ${ic('right')}</button></div>`;
   openSheet(`<div class="xletter">
     <div class="xlh"><div class="xava"><img src="img/advent/cat.webp" alt=""></div><div><small>${i + 1} грудня · лист ${i + 1} з 24</small><b>${esc(ADV_TITLES[i] || '')}</b></div></div>
     <div class="xtext">${L.map(p => `<p>${esc(p)}</p>`).join('')}</div>
