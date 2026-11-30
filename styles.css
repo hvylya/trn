@@ -458,10 +458,9 @@ html[data-theme="paper"] .hint{background:none; border-radius:0; border-left:2px
 html[data-theme="paper"] .lvlup button{background:none; color:#7a5b12; border:1px solid currentColor}
 
 /* ---------- адвент: грудневий головний екран і кімната-листівка ---------- */
-html.xmas:is([data-theme="mint"],[data-theme="paper"],[data-theme="dawn"]){--bg:#f5ede1; --surface:#fffaf2; --surface2:#efe3d0; --line:#e5d2b5; --ink:#3b2f25; --muted:#84705b; --accent:#b8433a; --accent-ink:#fff; --accent-soft:#f6dcd6; --accent-dk:#8f2f28; --ok:#2d7a49; --warn:#a87a20; --ochre:#c9962e; --coral:#b8433a; --body:#efe3d0; --m0:#e5d2b5}
-html.xmas:not([data-theme="mint"]):not([data-theme="paper"]):not([data-theme="dawn"]){--bg:#1d1713; --surface:#28201a; --surface2:#33291f; --line:#463829; --ink:#f1e6d6; --muted:#b9a58c; --accent:#e0675b; --accent-ink:#1d1713; --accent-soft:#56271f; --ok:#7cc495; --warn:#e3b45a; --body:#33291f; --m0:#463829}
+html.xmas{--bg:#1e3a2f; --surface:#264538; --surface2:#2e5243; --line:#386150; --ink:#f3ecdf; --muted:#b9c9bd; --accent:#d9534a; --accent-ink:#fff; --accent-soft:#4a2a26; --accent-dk:#f4a39b; --ok:#8fd0a5; --warn:#e8c35a; --ochre:#e8c35a; --coral:#d9534a; --body:#2e5243; --m0:#386150; color-scheme:dark}
 .xpost{margin:2px 2px 18px; padding:7px 7px 0; background:#fffdf8; border:1px solid #e9d7b9; border-radius:18px; box-shadow:0 8px 22px rgba(70,45,20,.13), 0 1px 2px rgba(70,45,20,.08); transform:rotate(-.6deg); color:#3b2f25}
-html.xmas:not([data-theme="mint"]):not([data-theme="paper"]):not([data-theme="dawn"]) .xpost{box-shadow:0 10px 26px rgba(0,0,0,.45); border-color:#d8c29d}
+html.xmas .xpost{box-shadow:0 10px 26px rgba(0,0,0,.4); border-color:#d8c29d}
 .xscene{position:relative; aspect-ratio:1200/896; border-radius:12px; overflow:hidden; background:#e8d2b2}
 .xbg{position:absolute; inset:0; width:100%; height:100%; display:block; max-width:none}
 .xlay{position:absolute; inset:0}
