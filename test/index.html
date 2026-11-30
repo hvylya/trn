@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ТЕСТ · Зал на двох</title>
+<meta name="theme-color" content="#f8fcfa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Зал">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<div id="toast" role="status" hidden></div>
+<div id="sheet" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="program.js"></script>
+<script src="bodymap.js"></script>
+<script src="badges.js"></script>
+<script src="advent.js"></script>
+<script src="app.js"></script>
+<script>/* тестова копія: без service worker, окремі дані (trntest:) */</script>
+<div class="testbadge" aria-hidden="true">ТЕСТ</div>
+<style>.testbadge{position:fixed; z-index:99; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top,0px) + 2px); background:#b8433a; color:#fff; font:700 11px/1 -apple-system,system-ui,sans-serif; letter-spacing:.12em; padding:4px 10px; border-radius:999px; pointer-events:none}</style>
+</body>
+</html>
