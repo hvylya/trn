@@ -168,17 +168,32 @@ function advOrn(i){
   const [x, y] = advPct(...ADV_SPOT[i]), w = ADV_TALL.includes(ADV_SPR[i]) ? 1.7 : 3.4;
   return `<img class="o" src="img/advent/${ADV_SPR[i]}.webp" alt="" data-i="${i}" style="left:${(x - w / 2).toFixed(2)}%;top:${(y - 1.4).toFixed(2)}%;width:${w}%;--t:${(3 + (i * 37 % 17) / 10).toFixed(1)}s;--dl:-${(i * .7 % 3).toFixed(1)}s">`;
 }
-/* дошка слідства (2–6) і подарунки Миколая (з 6-го) – тимчасово мальовані, поки нема ілюстрацій */
-const ADV_BOARD = `<svg class="xboard" viewBox="0 0 120 92" aria-hidden="true"><rect x="2" y="2" width="116" height="84" rx="4" fill="#9b6b3f"/><rect x="7" y="7" width="106" height="74" rx="2" fill="#c99a63"/><g fill="#b68650" opacity=".55"><circle cx="20" cy="20" r="1.3"/><circle cx="58" cy="66" r="1.1"/><circle cx="92" cy="28" r="1.2"/><circle cx="35" cy="58" r="1"/><circle cx="80" cy="72" r="1.2"/></g><g><rect x="13" y="13" width="26" height="30" fill="#fffaf0" transform="rotate(-6 26 28)"/><rect x="16" y="16" width="20" height="18" fill="#7d93a8" transform="rotate(-6 26 28)"/><rect x="74" y="11" width="28" height="31" fill="#fffaf0" transform="rotate(5 88 26)"/><rect x="77" y="14" width="22" height="19" fill="#c9a27a" transform="rotate(5 88 26)"/><rect x="40" y="46" width="28" height="30" fill="#fffaf0" transform="rotate(3 54 61)"/><rect x="43" y="49" width="22" height="18" fill="#a9b98f" transform="rotate(3 54 61)"/><rect x="82" y="52" width="22" height="18" fill="#fff3a6" transform="rotate(-4 93 61)"/></g><path d="M26,22 L88,20 L54,56 L26,22 M54,56 L93,58" stroke="#c0342b" stroke-width="1.6" fill="none"/><g fill="#d33"><circle cx="26" cy="22" r="2.6"/><circle cx="88" cy="20" r="2.6"/><circle cx="54" cy="56" r="2.6"/><circle cx="93" cy="58" r="2.6"/></g></svg>`;
-const ADV_GIFTS = `<svg class="xgifts" viewBox="0 0 150 70" aria-hidden="true"><g><rect x="4" y="26" width="46" height="40" rx="3" fill="#b8433a"/><rect x="24" y="26" width="7" height="40" fill="#e8c36a"/><path d="M27,26 q-14,-14 -16,-2 q8,6 16,2 q14,-14 16,-2 q-8,6 -16,2" fill="#e8c36a"/></g><g><rect x="58" y="38" width="38" height="28" rx="3" fill="#2d7a49"/><rect x="74" y="38" width="6" height="28" fill="#f3e9d6"/><path d="M77,38 q-11,-11 -13,-1 q6,5 13,1 q11,-11 13,-1 q-6,5 -13,1" fill="#f3e9d6"/></g><g><rect x="104" y="44" width="30" height="22" rx="3" fill="#d9c08a"/><rect x="116" y="44" width="6" height="22" fill="#b8433a"/><circle cx="140" cy="60" r="7" fill="#f08a24"/><circle cx="138" cy="57" r="1.6" fill="#ffc06a"/><path d="M140,53 l2,-3" stroke="#3f7a3a" stroke-width="2"/></g></svg>`;
-
+/* сцена: що робить Томек зараз */
+function advMode(){
+  const n = advOpened();
+  if (new Date().getHours() < 5) return 'box';
+  if (advAvail() - n > 0 && (!ADV_TEST || n === 0)) return 'env';
+  if (n >= 6) return 'sledge';
+  if (n >= 2) return 'det';
+  return 'sill';
+}
+const ADV_CATPOS = {
+  sill:   {src:'cat',     x:52.8, y:53.3, w:8.7},
+  box:    {src:'tbox',    x:53.5, y:57.6, w:15},
+  env:    {src:'tenv',    x:62,   y:68,   w:14},
+  det:    {src:'tdet',    x:27,   y:64.5, w:10},
+  sledge: {src:'tsledge', x:37.5, y:55.5, w:24}
+};
+const ADV_NOW = {box:'спить у коробці 💤', env:'приніс лист. Тримає в зубах і чекає'};
+const advNow = () => ADV_NOW[advMode()] || advPose().now;
+const advCatPos = () => ADV_CATPOS[advMode()];
 function advLayer(){
-  const n = advOpened(), p = advPose();
-  let h = `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%;transform:rotate(${n >= 6 ? -2 : -5}deg)"><img src="img/advent/sledge.webp" alt=""></button>`;
-  if (n >= 2) h += ADV_BOARD;
-  if (n >= 6) h += ADV_GIFTS;
-  h += `<button class="xbtn xcat" id="xcat" data-adv="cat" aria-label="Томек" style="left:${p.x}%;top:${p.y}%;width:${p.w}%"><img src="img/advent/cat.webp" alt=""></button>`;
-  if (p.lens) h += `<svg class="xlens" viewBox="0 0 40 40" style="left:${p.x + p.w - 1}%;top:${p.y + 6}%" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#cfe3f0" fill-opacity=".55" stroke="#8a6a44" stroke-width="3.5"/><path d="M23,23 L36,36" stroke="#6b4a2e" stroke-width="5" stroke-linecap="round"/><path d="M9,11 Q12,7 17,7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+  const n = advOpened(), m = advMode(), c = advCatPos();
+  let h = `<img class="xprop" src="img/advent/mop.webp" alt="" style="left:50.4%;top:59%;width:4.8%">`;
+  if (n >= 2) h += `<img class="xprop xboard" src="img/advent/board.webp" alt="" style="left:39.3%;top:21.5%;width:10%">`;
+  if (n >= 6) h += `<img class="xprop" src="img/advent/gifts.webp" alt="" style="left:17%;top:76%;width:11%">`;
+  if (m !== 'sledge') h += `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%;transform:rotate(-5deg)"><img src="img/advent/sledge.webp" alt=""></button>`;
+  h += `<button class="xbtn xcat" id="xcat" data-adv="cat" aria-label="Томек" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img src="img/advent/${c.src}.webp" alt=""></button>`;
   for (let i = 0; i < n; i++) h += advOrn(i);
   return h;
 }
@@ -205,7 +220,7 @@ function advHome(){
       <button class="xhit" data-adv="window" aria-label="Вікно" style="left:62%;top:15%;width:24%;height:38%"></button>
       <button class="xhit" data-adv="fire" aria-label="Камін" style="left:90%;top:56%;width:10%;height:28%"></button>
     </div>
-    <p class="xnow"><b>Томек зараз</b> ${esc(advPose().now)}</p>
+    <p class="xnow"><b>Томек зараз</b> ${esc(advNow())}</p>
     ${advEnv()}
   </section>`;
 }
@@ -219,7 +234,7 @@ function advLetter(i, mode){
   openSheet(`<div class="xletter">
     <div class="xlh"><div class="xava"><img src="img/advent/cat.webp" alt=""></div><div><small>${i + 1} грудня · лист ${i + 1} з 24</small><b>${esc(ADV_TITLES[i] || '')}</b></div></div>
     <div class="xtext">${L.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-    <div class="xsign">${esc(ADV_SIGN[person])}</div>${nav}</div>`);
+    <div class="xsignrow"><img class="xstamp" src="img/advent/s${i === 5 && person !== 'p2' ? 3 : i + 1}.webp" alt=""><div class="xsign">${esc(ADV_SIGN[person])}</div></div>${nav}</div>`);
   sheetEl.firstElementChild.classList.add('paper');
 }
 function advList(){
@@ -323,12 +338,12 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && do
 addEventListener('resize', () => { if (document.getElementById('xsnow')) advMount(); });
 setInterval(() => {
   const sc = document.getElementById('xscene'); if (!sc || document.hidden || !sheetEl.hidden || sc.querySelector('.xbub')) return;
-  const p = advPose(); advHop(document.getElementById('xcat'), false); if (Math.random() < .5) advBubble(p.x + p.w / 2, p.y, new Date().getHours() < 5 ? 'Хрр… 💤' : advPick(ADV_IDLE));
+  const p = advCatPos(); advHop(document.getElementById('xcat'), false); if (Math.random() < .5) advBubble(p.x + p.w / 2, p.y, new Date().getHours() < 5 ? 'Хрр… 💤' : advPick(ADV_IDLE));
 }, 14000);
 
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-adv]'); if (!t) return;
-  const a = t.dataset.adv, p = advPose();
+  const a = t.dataset.adv, p = advCatPos();
   if (a === 'open') advLetter(advOpened(), 'new');
   else if (a === 'hang') advHang();
   else if (a === 'list') advList();

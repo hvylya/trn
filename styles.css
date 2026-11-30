@@ -474,8 +474,6 @@ html.xmas:not([data-theme="mint"]):not([data-theme="paper"]):not([data-theme="da
 .xbtn img{display:block; width:100%; max-width:none}
 .xcat{z-index:3}
 .xbtn:focus-visible, .xhit:focus-visible{outline:2px dashed #fff; outline-offset:-3px; border-radius:10px}
-.xboard{left:39%; top:21%; width:9.5%; filter:drop-shadow(0 2px 2px rgba(60,40,20,.3))}
-.xgifts{left:16.5%; top:77%; width:13%}
 .xlens{width:4.2%; pointer-events:none; animation:xpeer 2.8s ease-in-out infinite}
 @keyframes xpeer{0%,100%{translate:0 0; rotate:-10deg}50%{translate:-30% 20%; rotate:8deg}}
 .xsnow{position:absolute; left:61%; top:15.3%; width:26%; height:51.5%; border-radius:50% 50% 0 0/24% 24% 0 0; pointer-events:none}
@@ -524,3 +522,8 @@ html.xmas:not([data-theme="mint"]):not([data-theme="paper"]):not([data-theme="da
 .xlist .more{margin:8px 0 0; text-align:center; font-size:13px; color:#b9a98f}
 .xreset{margin-top:14px; width:100%; justify-content:center; font-size:13px}
 @media (prefers-reduced-motion: reduce){ .xlay .o, .xlens, .xenvs, .xspark, .xbub{animation:none} }
+.xprop{pointer-events:none}
+.xboard{filter:drop-shadow(0 2px 2px rgba(60,40,20,.25))}
+.xsignrow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 0 16px}
+.xsignrow .xsign{margin:0}
+.xstamp{width:64px; height:auto; flex:none; transform:rotate(-8deg); filter:drop-shadow(0 2px 2px rgba(80,40,20,.2))}
