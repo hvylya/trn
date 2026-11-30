@@ -153,7 +153,7 @@ function advSay0(){
   advTaps = advTaps.filter(t => now - t < 2500); advTaps.push(now);
   if (advLast === 'Пошльопай мене 😼' && now - advLastT < 8000) return 'Так, ось тут 😼';
   if (advTaps.length >= 3) return 'Я шо, кнопка? 😾';
-  if (h < 5) return 'Хрр… 💤';
+  if (advNight()) return 'Хрр… 💤';
   if (h >= 19 && Math.random() < .3) return 'Всі за стіл!';
   const today = new Date().toDateString();
   if ((S.workouts || []).some(w => new Date(w.end || w.start).toDateString() === today) && Math.random() < .35) return 'Був у залі? Пишаюсь';
@@ -189,9 +189,12 @@ function advOrn(i){
   return `<img class="o" src="img/advent/${ADV_SPR[i]}.webp" alt="" data-i="${i}" style="left:${(x - w / 2).toFixed(2)}%;top:${(y - 1.4).toFixed(2)}%;width:${w}%;--t:${(3 + (i * 37 % 17) / 10).toFixed(1)}s;--dl:-${(i * .7 % 3).toFixed(1)}s">`;
 }
 /* сцена: що робить Томек зараз */
+const advNight = () => { const h = new Date().getHours(); return h < 5 || h >= 22; }; /* з 22:00 до 5:00 Томек спить у коробці */
+const advEnded = () => !ADV_TEST && new Date() >= ADV_END;
+const advReadMax = () => advEnded() ? advAvail() : advOpened(); /* після свята в архіві всі листи */
 function advMode(){
   const n = advOpened();
-  if (new Date().getHours() < 5) return 'box';
+  if (advNight()) return 'box';
   if (advAvail() - n > 0 && (!ADV_TEST || n === 0)) return 'env';
   if (n >= 6) return 'sledge';
   if (n >= 2) return 'det';
@@ -247,12 +250,18 @@ function advHome(){
   </section>`;
 }
 
+/* архів у «Домі» після 1 січня */
+function advArchive(){
+  if (!advEnded() || !ADV_L[person] || !advAvail()) return '';
+  return `<button class="big ghost" data-adv="list">${ic('book')} Листи від Томека</button>`;
+}
+
 /* лист */
 function advLetter(i, mode){
   const L = ADV_L[person][i]; if (!L) return;
   const nav = mode === 'new'
     ? `<button class="xhang" data-adv="hang"><img src="img/advent/${ADV_SPR[i]}.webp" alt=""> Повісити іграшку</button>`
-    : `<div class="xnav"><button class="btn" data-adv="read" data-n="${i - 1}" ${i ? '' : 'disabled'}>${ic('left')} Попередній</button><button class="btn" data-adv="list">Усі</button><button class="btn" data-adv="read" data-n="${i + 1}" ${i + 1 < advOpened() ? '' : 'disabled'}>Наступний ${ic('right')}</button></div>`;
+    : `<div class="xnav"><button class="btn" data-adv="read" data-n="${i - 1}" ${i ? '' : 'disabled'}>${ic('left')} Попередній</button><button class="btn" data-adv="list">Усі</button><button class="btn" data-adv="read" data-n="${i + 1}" ${i + 1 < advReadMax() ? '' : 'disabled'}>Наступний ${ic('right')}</button></div>`;
   openSheet(`<div class="xletter">
     <div class="xlh"><div class="xava"><img src="img/advent/cat.webp" alt=""></div><div><small>${i + 1} грудня · лист ${i + 1} з 24</small><b>${esc(ADV_TITLES[i] || '')}</b></div></div>
     <div class="xtext">${L.map(p => `<p>${esc(p)}</p>`).join('')}</div>
@@ -260,8 +269,8 @@ function advLetter(i, mode){
   sheetEl.firstElementChild.classList.add('paper');
 }
 function advList(){
-  const n = advOpened(), total = 24;
-  let h = `<h2 class="xlisth">Листи від Томека <small>${n} з ${total}</small></h2><div class="xlist">`;
+  const n = advReadMax(), total = advEnded() ? n : 24;
+  let h = `<h2 class="xlisth">Листи від Томека <small>${advEnded() ? 'архів' : `${n} з ${total}`}</small></h2><div class="xlist">`;
   for (let i = 0; i < n; i++) h += `<button data-adv="read" data-n="${i}"><i>${i + 1}</i><span>${esc(ADV_TITLES[i])}</span>${ic('right')}</button>`;
   for (let i = n; i < Math.min(n + 3, total); i++) h += `<div class="lock"><i>${i + 1}</i><span>${i + 1} грудня</span>${ic('lock')}</div>`;
   if (total - n > 3) h += `<p class="more">… ще ${total - n - 3}</p>`;
@@ -411,7 +420,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) advW
 addEventListener('resize', () => { if (document.getElementById('xsnow')) advMount(); });
 setInterval(() => {
   const sc = document.getElementById('xscene'); if (!sc || document.hidden || !sheetEl.hidden || sc.querySelector('.xbub')) return;
-  const p = advCatPos(); advHop(document.getElementById('xcat'), false); if (Math.random() < .5) advBubble(p.x + p.w / 2, p.y, new Date().getHours() < 5 ? 'Хрр… 💤' : advPick(ADV_IDLE));
+  const p = advCatPos(); advHop(document.getElementById('xcat'), false); if (Math.random() < .5) advBubble(p.x + p.w / 2, p.y, advNight() ? 'Хрр… 💤' : advPick(ADV_IDLE));
 }, 14000);
 
 document.addEventListener('click', e => {
@@ -420,7 +429,7 @@ document.addEventListener('click', e => {
   if (a === 'open') advLetter(advOpened(), 'new');
   else if (a === 'hang') advHang();
   else if (a === 'list') advList();
-  else if (a === 'read'){ const n = +t.dataset.n; if (n >= 0 && n < advOpened()) advLetter(n, 'read'); }
+  else if (a === 'read'){ const n = +t.dataset.n; if (n >= 0 && n < advReadMax()) advLetter(n, 'read'); }
   else if (a === 'reset'){ S.advent = {opened: 0}; save(); closeSheet(); render(); }
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(ADV_SLEDGE)); }

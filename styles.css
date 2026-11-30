@@ -83,15 +83,15 @@ h1,h2,h3,h4,h5,p{margin:0}
 .dose b{color:var(--ink)}
 
 .sets{margin-top:12px; display:flex; flex-direction:column; gap:8px}
-.set,.sethdr{display:grid; grid-template-columns:18px minmax(0,1.35fr) minmax(0,1fr) 50px; gap:6px; align-items:center; padding:8px; border-radius:14px; background:var(--surface2); border:1px solid transparent}
+.set,.sethdr{display:grid; grid-template-columns:18px minmax(0,1.15fr) minmax(0,1fr) 46px; gap:6px; align-items:center; padding:8px; border-radius:14px; background:var(--surface2); border:1px solid transparent}
 .set.done{border-color:color-mix(in srgb,var(--ok) 50%, transparent); background:color-mix(in srgb,var(--ok) 8%, var(--surface2))}
 .set .n{color:var(--muted); font-weight:700; text-align:center}
 .step{display:flex; align-items:center; background:var(--bg); border-radius:12px; overflow:hidden; min-width:0}
-.step button{width:34px; min-height:46px; border:0; background:none; font-size:22px; font-weight:600; color:var(--muted); cursor:pointer; flex:none}
+.step button{width:30px; min-height:46px; border:0; background:none; font-size:22px; font-weight:600; color:var(--muted); cursor:pointer; flex:none}
 .step input{width:100%; min-width:0; text-align:center; border:0; background:none; color:var(--ink); font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; padding:0}
 .step input:focus{outline:none}
 .step .u{font-size:12px; color:var(--muted); margin-left:-4px; margin-right:2px}
-.check{width:50px; height:46px; border-radius:12px; border:2px solid var(--line); background:none; font-size:22px; cursor:pointer; color:var(--muted)}
+.check{width:46px; height:46px; border-radius:12px; border:2px solid var(--line); background:none; font-size:22px; cursor:pointer; color:var(--muted)}
 .set.done .check{background:var(--ok); border-color:var(--ok); color:#06261a}
 .warmcheck{display:flex; align-items:center; gap:12px; padding:14px; border-radius:14px; background:var(--surface2); margin-top:12px; width:100%; border:2px solid transparent; text-align:left; cursor:pointer; font-size:17px; font-weight:600}
 .warmcheck.done{border-color:var(--ok)}
@@ -535,3 +535,4 @@ html.xmas .xpost{box-shadow:0 10px 26px rgba(0,0,0,.4); border-color:#d8c29d}
 
 #xbgsnow{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
 html.xmas #app{position:relative; z-index:1}
+.card > .big[data-act="start"]{margin-top:12px}

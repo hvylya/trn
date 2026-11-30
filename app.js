@@ -548,8 +548,8 @@ function todayScreen(){
         <div class="seg" role="group" aria-label="День">${isAB() ? ['mon', 'wed'].map(k => `<button data-day="${k}" aria-pressed="${k === day}">${dTab(k)}</button>`).join('') : DAY_ORDER.map(k => `<button data-day="${k}" aria-pressed="${k === day}">${DAY_TAB[k]}</button>`).join('')}</div>
       </div>
       <p class="muted small" style="margin-top:4px">${steps.filter(s => s.kind === 'main' || s.kind === 'core').length} вправ · ~${est} хв · ${S.settings.duration} хв у залі</p>
-      <ul class="preview">${names.map(n => `<li>${esc(nm(n))}</li>`).join('')}</ul>
       <button class="big" data-act="start" data-dayv="${day}">${S.active ? `${ic('play')} ПРОДОВЖИТИ${cont}` : `${ic('play')} ПОЧАТИ ТРЕНУВАННЯ`}</button>
+      <ul class="preview">${names.map(n => `<li>${esc(nm(n))}</li>`).join('')}</ul>
       <div class="dots">${slots.map(x => `<span class="dot ${x.st === 'done' ? 'done' : x.st === 'miss' ? 'miss' : ''}${x.late ? ' late' : ''}"><i></i>${DAY_TAB[x.k]}${isAB() && x.c ? ` · ${x.c}` : ''}</span>`).join('')}<span class="dot" style="margin-left:auto">цей тиждень</span></div>
     </div>
     <button class="big ghost" data-act="dayplan" data-dayv="${day}">${ic('book')} План дня й техніка</button>
@@ -1136,6 +1136,7 @@ function homeScreen(){
         <button class="warmcheck ${done ? 'done' : ''}" data-home="${h.id}"><i>${done ? '✓' : ''}</i>${done ? 'Сьогодні зроблено' : 'Зробила сьогодні'}</button>
         <div class="hweek">${days.map(d => `<span class="${homeDone(d.k, h.id) ? 'h' : ''} ${d.t ? 't' : ''}">${d.l}</span>`).join('')}</div>
         ${h.per === 7 ? `<p class="muted small" style="margin-top:8px">Днів поспіль: ${homeStreak(h.id)}</p>` : ''}</div>`; }).join('')}
+    ${typeof advArchive === 'function' ? advArchive() : ''}
     ${tabbar()}`;
 }
 
