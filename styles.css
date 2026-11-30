@@ -527,3 +527,5 @@ html.xmas:not([data-theme="mint"]):not([data-theme="paper"]):not([data-theme="da
 .xsignrow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 0 16px}
 .xsignrow .xsign{margin:0}
 .xstamp{width:64px; height:auto; flex:none; transform:rotate(-8deg); filter:drop-shadow(0 2px 2px rgba(80,40,20,.2))}
+.xgl{position:absolute; width:4px; height:4px; border-radius:50%; box-shadow:0 0 4px 1px rgba(255,230,150,.8); pointer-events:none; z-index:6}
+.xconf{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:7}

@@ -266,8 +266,42 @@ function advHang(){
     img.style.animation = '';
     const sp = document.createElement('i'); sp.className = 'xspark'; sp.style.left = tx + '%'; sp.style.top = (ty + 1) + '%';
     document.getElementById('xlay')?.appendChild(sp); setTimeout(() => sp.remove(), 950);
+    advGlitter(tx, ty + 1);
+    if (i + 1 === 6 || i + 1 === 24) setTimeout(advConfetti, 250);
     advHop(document.getElementById('xcat'), false); after();
   });
+}
+
+/* святкові моменти: блискітки біля нової іграшки, дощ із мішури й конфеті 6-го і 24-го */
+function advGlitter(x, y){
+  const lay = document.getElementById('xlay'); if (!lay || advStill()) return;
+  const cols = ['#f6d77a', '#fff4c8', '#e8c35a', '#ffffff', '#d9e6f2'];
+  for (let k = 0; k < 18; k++){
+    const g = document.createElement('i'); g.className = 'xgl'; g.style.left = x + '%'; g.style.top = y + '%'; g.style.background = cols[k % cols.length];
+    lay.appendChild(g);
+    const a = Math.random() * 6.283, d = 14 + Math.random() * 26;
+    g.animate([{transform: 'translate(-50%,-50%) scale(1)', opacity: 1}, {transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 10}px)) scale(.2)`, opacity: 0}], {duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)'}).finished.then(() => g.remove());
+  }
+}
+function advConfetti(){
+  const sc = document.getElementById('xscene'); if (!sc || advStill()) return;
+  const cv = document.createElement('canvas'); cv.className = 'xconf'; sc.appendChild(cv);
+  const r = sc.getBoundingClientRect(), dpr = devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height, cols = ['#e8c35a', '#b8433a', '#2d7a49', '#d9e2ea', '#f6d77a', '#c0392b'];
+  const P = Array.from({length: 70}, (_, k) => ({x: Math.random() * W, y: -Math.random() * H * .6, vy: 1 + Math.random() * 1.6, vx: (Math.random() - .5) * .6, a: Math.random() * 6.28, va: (Math.random() - .5) * .25, w: 3 + Math.random() * 4, h: 2 + Math.random() * 3, col: cols[k % cols.length], tin: k % 5 === 0}));
+  const t0 = performance.now();
+  (function f(t){
+    const el = t - t0; c.clearRect(0, 0, W, H); c.globalAlpha = el > 2600 ? Math.max(0, 1 - (el - 2600) / 600) : 1;
+    for (const p of P){
+      p.y += p.vy; p.x += p.vx + Math.sin(p.a * 2) * .4; p.a += p.va;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.fillStyle = p.col; c.strokeStyle = p.col;
+      if (p.tin){ c.lineWidth = 1.4; c.beginPath(); c.moveTo(-7, 0); c.quadraticCurveTo(-3, -4, 0, 0); c.quadraticCurveTo(3, 4, 7, 0); c.stroke(); }
+      else { c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.a))); }
+      c.restore();
+    }
+    if (el < 3200 && cv.isConnected) requestAnimationFrame(f); else cv.remove();
+  })(t0);
 }
 
 /* жива сцена: бульбашки, стрибки, мурчання, сніг, вогонь */
