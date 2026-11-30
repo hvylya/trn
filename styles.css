@@ -459,9 +459,10 @@ html[data-theme="paper"] .lvlup button{background:none; color:#7a5b12; border:1p
 
 /* ---------- адвент: грудневий головний екран і кімната-листівка ---------- */
 html.xmas{--bg:#1e3a2f; --surface:#264538; --surface2:#2e5243; --line:#386150; --ink:#f3ecdf; --muted:#b9c9bd; --accent:#d9534a; --accent-ink:#fff; --accent-soft:#4a2a26; --accent-dk:#f4a39b; --ok:#8fd0a5; --warn:#e8c35a; --ochre:#e8c35a; --coral:#d9534a; --body:#2e5243; --m0:#386150; color-scheme:dark}
-.xpost{margin:2px 2px 18px; padding:7px 7px 0; background:#fffdf8; border:1px solid #e9d7b9; border-radius:18px; box-shadow:0 8px 22px rgba(70,45,20,.13), 0 1px 2px rgba(70,45,20,.08); transform:rotate(-.6deg); color:#3b2f25}
+.xpost{margin:2px -10px 18px; padding:7px 7px 0; background:#fffdf8; border:1px solid #e9d7b9; border-radius:18px; box-shadow:0 8px 22px rgba(70,45,20,.13), 0 1px 2px rgba(70,45,20,.08); transform:rotate(-.6deg); color:#3b2f25}
 html.xmas .xpost{box-shadow:0 10px 26px rgba(0,0,0,.4); border-color:#d8c29d}
-.xscene{position:relative; aspect-ratio:1200/896; border-radius:12px; overflow:hidden; background:#e8d2b2}
+.xscene{position:relative; aspect-ratio:1.3755; border-radius:12px; overflow:hidden; background:#e8d2b2}
+.xzoom{position:absolute; left:-3.5%; width:107%; top:-7.7%; aspect-ratio:1200/896}
 .xbg{position:absolute; inset:0; width:100%; height:100%; display:block; max-width:none}
 .xlay{position:absolute; inset:0}
 .xlay > img, .xlay > svg{position:absolute; display:block; max-width:none}

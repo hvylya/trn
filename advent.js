@@ -212,14 +212,14 @@ function advEnv(){
 function advHome(){
   if (!advOn() || !ADV_L[person]) return '';
   return `<section class="xpost" aria-label="Адвент Томека">
-    <div class="xscene" id="xscene">
+    <div class="xscene" id="xscene"><div class="xzoom" id="xzoom">
       <img class="xbg" src="img/advent/room.jpg" alt="Святкова кімната з ялинкою, вікном і каміном">
       <div class="xglow" id="xglow"></div><canvas class="xfire" id="xfire"></canvas><canvas class="xsnow" id="xsnow"></canvas>
       <div class="xlay" id="xlay">${advLayer()}</div>
       <button class="xhit" data-adv="tree" aria-label="Ялинка" style="left:3%;top:12%;width:34%;height:58%"></button>
       <button class="xhit" data-adv="window" aria-label="Вікно" style="left:62%;top:15%;width:24%;height:38%"></button>
       <button class="xhit" data-adv="fire" aria-label="Камін" style="left:90%;top:56%;width:10%;height:28%"></button>
-    </div>
+    </div></div>
     <p class="xnow"><b>Томек зараз</b> ${esc(advNow())}</p>
     ${advEnv()}
   </section>`;
@@ -249,10 +249,10 @@ function advList(){
 function advHang(){
   closeSheet();
   const i = advOpened(); S.advent = {opened: i + 1}; save(); render();
-  const img = document.querySelector(`#xlay img[data-i="${i}"]`), sc = document.getElementById('xscene');
+  const img = document.querySelector(`#xlay img[data-i="${i}"]`), sc = document.getElementById('xzoom');
   const after = () => { if (advAvail() - advOpened() > 0) setTimeout(() => advLetter(advOpened(), 'new'), 700); };
   if (!img || !sc || advStill()){ after(); return; }
-  sc.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  document.getElementById('xscene').scrollIntoView({block: 'nearest', behavior: 'smooth'});
   const box = sc.getBoundingClientRect(), [tx, ty] = advPct(...ADV_SPOT[i]);
   const dx = (50 - tx) * box.width / 100, dy = (108 - ty) * box.height / 100;
   img.style.animation = 'none';
@@ -307,7 +307,7 @@ function advConfetti(){
 /* жива сцена: бульбашки, стрибки, мурчання, сніг, вогонь */
 let advBubT = 0;
 function advBubble(x, y, text){
-  const sc = document.getElementById('xscene'); if (!sc) return;
+  const sc = document.getElementById('xzoom'); if (!sc) return;
   sc.querySelectorAll('.xbub').forEach(b => b.remove()); clearTimeout(advBubT);
   const b = document.createElement('div'); b.className = 'xbub'; b.textContent = text; b.style.left = Math.min(78, Math.max(22, x)) + '%'; b.style.top = y + '%';
   sc.appendChild(b); advBubT = setTimeout(() => b.remove(), 2800);
