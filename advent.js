@@ -336,6 +336,11 @@ function advMount(){
   const sn = document.getElementById('xsnow'), fc = document.getElementById('xfire'); if (!sn || !fc) return;
   [ADV.sw, ADV.sh, ADV.sx] = advSize(sn); [ADV.fw, ADV.fh, ADV.fx] = advSize(fc);
   ADV.flakes = []; ADV.target = 14 + Math.min(advAvail(), 24) * 3;
+  /* легкий сніг надворі — на синьому фоні довкола листівки */
+  let bg = document.getElementById('xbgsnow');
+  if (!bg){ bg = document.createElement('canvas'); bg.id = 'xbgsnow'; bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg); }
+  const dpr = devicePixelRatio || 1; bg.width = innerWidth * dpr; bg.height = innerHeight * dpr; ADV.bx = bg.getContext('2d'); ADV.bx.setTransform(dpr, 0, 0, dpr, 0, 0); ADV.bw = innerWidth; ADV.bh = innerHeight;
+  if (!ADV.bf || !ADV.bf.length) ADV.bf = Array.from({length: 55}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.2, v: .18 + Math.random() * .32, a: Math.random() * 6.28, o: .25 + Math.random() * .3}));
   if (!ADV.run){ ADV.run = true; requestAnimationFrame(advTick); }
 }
 function advFlake(top){ return {x: Math.random() * ADV.sw, y: top ? -5 : Math.random() * ADV.sh, r: .7 + Math.random() * 1.9, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .4 + Math.random() * .8, tw: Math.random() * 6.28}; }
@@ -351,6 +356,10 @@ function advTick(){
     const gl = .55 + .45 * Math.sin(f.tw);
     cx.beginPath(); cx.fillStyle = `rgba(232,238,248,${.5 + .4 * gl})`; cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
     if (f.r > 2.1 && gl > .9){ cx.fillStyle = 'rgba(255,255,255,.9)'; cx.fillRect(f.x - .4, f.y - f.r * 1.8, .8, f.r * 3.6); cx.fillRect(f.x - f.r * 1.8, f.y - .4, f.r * 3.6, .8); }
+  }
+  if (ADV.bx && document.getElementById('xbgsnow')){
+    const b = ADV.bx; b.clearRect(0, 0, ADV.bw, ADV.bh);
+    for (const f of ADV.bf){ f.y += f.v; f.a += .008; f.x += Math.sin(f.a) * .2; if (f.y > ADV.bh + 3){ f.y = -3; f.x = Math.random() * ADV.bw; } b.beginPath(); b.fillStyle = `rgba(225,235,248,${f.o})`; b.arc(f.x, f.y, f.r, 0, 6.283); b.fill(); }
   }
   ADV.gust *= .97; if (ADV.gust < .02) ADV.gust = 0;
   const {fw: FW, fh: FH, fx} = ADV; ADV.ft++;

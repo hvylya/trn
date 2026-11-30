@@ -1386,7 +1386,7 @@ function render(){
   app.innerHTML = (map[screen] || todayScreen)();
   app.classList.toggle('inworkout', screen === 'workout');
   const xm = screen === 'today' && typeof advOn === 'function' && advOn();
-  if (document.documentElement.classList.contains('xmas') !== xm){ document.documentElement.classList.toggle('xmas', xm); const m = document.querySelector('meta[name="theme-color"]'), th = THEMES.find(x => x[0] === curTheme()) || THEMES[0]; if (m) m.content = xm ? '#1e3a2f' : th[2]; }
+  if (document.documentElement.classList.contains('xmas') !== xm){ document.documentElement.classList.toggle('xmas', xm); const m = document.querySelector('meta[name="theme-color"]'), th = THEMES.find(x => x[0] === curTheme()) || THEMES[0]; if (m) m.content = xm ? '#17233a' : th[2]; if (!xm) document.getElementById('xbgsnow')?.remove(); }
   if (typeof advMount === 'function') advMount();
   tick();
   if (S && S.active && S.active.hold && !holdIv){ holdIv = setInterval(holdTick, 250); holdTick(); }
