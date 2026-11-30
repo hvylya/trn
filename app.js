@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.22.3';
+const APP_VERSION = '1.23.0';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -533,6 +533,7 @@ function todayScreen(){
   const backupOld = S.workouts.length >= 3 && (!S.lastBackup || Date.now() - S.lastBackup > 30 * 864e5);
   const names = steps.filter(s => s.kind === 'main').map(s => s.en);
   return `<div class="top">${tom('logo','tomhead')}<h1>Привіт, ${esc(who())}</h1>${gear()}</div>
+    ${typeof advHome === 'function' ? advHome() : ''}
     <div class="row wrap" style="margin-bottom:14px">
       <span class="pill">${bw <= blockLen() ? `Тиждень ${bw} з ${blockLen()}` : `${ic('grad')} Блок завершено`}</span>
       <span class="pill">${ic('flame')} Серія: ${streak} ${streak === 1 ? 'тиждень' : streak >= 2 && streak <= 4 ? 'тижні' : 'тижнів'}${si.frozen ? ` · ${ic('snow')}` : ''}</span>
@@ -1384,6 +1385,8 @@ function render(){
   const map = {home: homeScreen, today: todayScreen, workout: workoutScreen, finish: finishScreen, history: historyScreen, progress: progressScreen, measure: measureScreen};
   app.innerHTML = (map[screen] || todayScreen)();
   app.classList.toggle('inworkout', screen === 'workout');
+  document.documentElement.classList.toggle('xmas', screen === 'today' && typeof advOn === 'function' && advOn());
+  if (typeof advMount === 'function') advMount();
   tick();
   if (S && S.active && S.active.hold && !holdIv){ holdIv = setInterval(holdTick, 250); holdTick(); }
 }

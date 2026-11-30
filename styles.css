@@ -456,3 +456,71 @@ html[data-theme="paper"] .hint{background:none; border-radius:0; border-left:2px
 .lvls button[aria-pressed="true"]{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent)}
 .lvls button[aria-pressed="true"] i{background:var(--accent); color:var(--accent-ink)}
 html[data-theme="paper"] .lvlup button{background:none; color:#7a5b12; border:1px solid currentColor}
+
+/* ---------- адвент: грудневий головний екран і кімната-листівка ---------- */
+html.xmas:is([data-theme="mint"],[data-theme="paper"],[data-theme="dawn"]){--bg:#f5ede1; --surface:#fffaf2; --surface2:#efe3d0; --line:#e5d2b5; --ink:#3b2f25; --muted:#84705b; --accent:#b8433a; --accent-ink:#fff; --accent-soft:#f6dcd6; --accent-dk:#8f2f28; --ok:#2d7a49; --warn:#a87a20; --ochre:#c9962e; --coral:#b8433a; --body:#efe3d0; --m0:#e5d2b5}
+html.xmas:not([data-theme="mint"]):not([data-theme="paper"]):not([data-theme="dawn"]){--bg:#1d1713; --surface:#28201a; --surface2:#33291f; --line:#463829; --ink:#f1e6d6; --muted:#b9a58c; --accent:#e0675b; --accent-ink:#1d1713; --accent-soft:#56271f; --ok:#7cc495; --warn:#e3b45a; --body:#33291f; --m0:#463829}
+.xpost{margin:2px 2px 18px; padding:7px 7px 0; background:#fffdf8; border:1px solid #e9d7b9; border-radius:18px; box-shadow:0 8px 22px rgba(70,45,20,.13), 0 1px 2px rgba(70,45,20,.08); transform:rotate(-.6deg); color:#3b2f25}
+html.xmas:not([data-theme="mint"]):not([data-theme="paper"]):not([data-theme="dawn"]) .xpost{box-shadow:0 10px 26px rgba(0,0,0,.45); border-color:#d8c29d}
+.xscene{position:relative; aspect-ratio:1200/896; border-radius:12px; overflow:hidden; background:#e8d2b2}
+.xbg{position:absolute; inset:0; width:100%; height:100%; display:block; max-width:none}
+.xlay{position:absolute; inset:0}
+.xlay > img, .xlay > svg{position:absolute; display:block; max-width:none}
+.xlay .o{transform-origin:50% 0; animation:xsway var(--t,3.6s) ease-in-out infinite; animation-delay:var(--dl,0s); pointer-events:none}
+@keyframes xsway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.xlay .o.jing{animation:xjing .7s ease}
+@keyframes xjing{0%{rotate:0}20%{rotate:16deg}45%{rotate:-12deg}70%{rotate:7deg}100%{rotate:0}}
+.xbtn, .xhit{position:absolute; padding:0; margin:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; color:inherit}
+.xbtn img{display:block; width:100%; max-width:none}
+.xcat{z-index:3}
+.xbtn:focus-visible, .xhit:focus-visible{outline:2px dashed #fff; outline-offset:-3px; border-radius:10px}
+.xboard{left:39%; top:21%; width:9.5%; filter:drop-shadow(0 2px 2px rgba(60,40,20,.3))}
+.xgifts{left:16.5%; top:77%; width:13%}
+.xlens{width:4.2%; pointer-events:none; animation:xpeer 2.8s ease-in-out infinite}
+@keyframes xpeer{0%,100%{translate:0 0; rotate:-10deg}50%{translate:-30% 20%; rotate:8deg}}
+.xsnow{position:absolute; left:61%; top:15.3%; width:26%; height:51.5%; border-radius:50% 50% 0 0/24% 24% 0 0; pointer-events:none}
+.xfire{position:absolute; left:91%; top:54%; width:9%; height:29%; pointer-events:none}
+.xglow{position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; background:radial-gradient(ellipse 55% 60% at 100% 78%, rgba(255,160,70,.42), rgba(255,140,60,.12) 45%, transparent 70%)}
+.xspark{position:absolute; width:14%; aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; background:radial-gradient(circle, #fff8 0 8%, #ffe9a855 25%, transparent 60%); animation:xsp .9s ease-out forwards}
+@keyframes xsp{from{opacity:1; transform:translate(-50%,-50%) scale(.3)} to{opacity:0; transform:translate(-50%,-50%) scale(1.4)}}
+.xbub{position:absolute; z-index:8; transform:translate(-50%,calc(-100% - 10px)); background:#fffaf1; color:#3b2f25; border:1px solid #e2cba6; border-radius:12px; padding:6px 10px; font-size:13px; font-weight:600; line-height:1.3; width:max-content; max-width:48%; text-align:center; pointer-events:none; animation:xpop .25s cubic-bezier(.3,1.6,.5,1)}
+.xbub::after{content:""; position:absolute; left:50%; bottom:-6px; width:10px; height:10px; background:#fffaf1; border-right:1px solid #e2cba6; border-bottom:1px solid #e2cba6; transform:translateX(-50%) rotate(45deg)}
+@keyframes xpop{from{opacity:0; transform:translate(-50%,calc(-100% - 2px)) scale(.6)}}
+.xnow{margin:8px 6px 0; font-size:13px; color:#7d6750; line-height:1.4}
+.xnow b{color:#3b2f25; font-weight:600}
+.xenv{display:flex; align-items:center; gap:12px; padding:8px 6px 12px}
+.xenv .t{flex:1; min-width:0; display:flex; flex-direction:column}
+.xenv small{font-size:12px; color:#b0574a}
+.xenv b{font-size:16px; font-weight:600; line-height:1.3; color:#3b2f25}
+.xenvs{flex:none; animation:xbob 2.6s ease-in-out infinite}
+@keyframes xbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.xenv .go{flex:none; border:0; border-radius:999px; padding:10px 16px; background:#b8433a; color:#fff; font:inherit; font-weight:600; font-size:15px; cursor:pointer}
+.xenv .re{flex:none; border:1px solid #2d7a49; border-radius:999px; padding:8px 14px; background:none; color:#2d7a49; font:inherit; font-weight:600; font-size:14px; cursor:pointer}
+.sh.paper{background:#fffaf1; color:#3b2f25; border-color:#eddcc0}
+.sh.paper .grab{background:#e4d6bf}
+.sh.paper .shx{color:#8a6a44}
+.sh.paper .btn{background:#f5ead8; color:#3b2f25; border-color:#e2cba6}
+.xlh{display:flex; align-items:center; gap:12px; margin:2px 40px 14px 0}
+.xlh small{display:block; font-size:12px; color:#b0574a}
+.xlh b{font-size:18px; font-weight:600; line-height:1.25}
+.xava{width:58px; height:58px; flex:none; border-radius:50%; background:#f1e4cf; border:2px solid #fff; box-shadow:0 0 0 1px #eddcc0; overflow:hidden; position:relative}
+.xava img{position:absolute; width:128px; max-width:none; left:-74px; top:-5px}
+.xtext p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:17px; line-height:1.6; margin:0 0 11px}
+.xsign{font-family:"Snell Roundhand","Bradley Hand","Segoe Script",cursive; font-size:24px; color:#8a4b3c; text-align:right; margin:4px 2px 16px}
+.xhang{width:100%; display:flex; align-items:center; justify-content:center; gap:10px; padding:13px; border:0; border-radius:14px; background:#2d7a49; color:#fff; font:inherit; font-weight:600; font-size:16px; cursor:pointer}
+.xhang img{width:22px; max-width:none}
+.xnav{display:flex; gap:8px; justify-content:space-between}
+.xnav .btn{flex:1; justify-content:center; padding-inline:8px; font-size:14px}
+.xnav .btn:disabled{opacity:.4}
+.xlisth{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:2px 40px 10px 2px; font-size:19px}
+.xlisth small{font-size:13px; color:#9a7a55; font-weight:500}
+.xlist{display:flex; flex-direction:column}
+.xlist > button, .xlist .lock{display:flex; align-items:center; gap:12px; padding:11px 4px; border:0; border-bottom:1px solid #f0e4d0; background:none; color:#3b2f25; font:inherit; font-size:15px; text-align:left; cursor:pointer}
+.xlist i{width:30px; height:30px; flex:none; display:grid; place-items:center; border-radius:9px; background:#e9f3ec; color:#2d7a49; font-style:normal; font-weight:600; font-size:14px}
+.xlist span{flex:1; min-width:0}
+.xlist .ic{width:18px; height:18px; color:#c9b393}
+.xlist .lock{color:#b9a98f; cursor:default}
+.xlist .lock i{background:#f3ece0; color:#c0ae92}
+.xlist .more{margin:8px 0 0; text-align:center; font-size:13px; color:#b9a98f}
+.xreset{margin-top:14px; width:100%; justify-content:center; font-size:13px}
+@media (prefers-reduced-motion: reduce){ .xlay .o, .xlens, .xenvs, .xspark, .xbub{animation:none} }
