@@ -358,9 +358,10 @@ function advMount(){
   ADV.flakes = []; ADV.target = 14 + Math.min(advAvail(), 24) * 3;
   /* легкий сніг надворі — на синьому фоні довкола листівки */
   let bg = document.getElementById('xbgsnow');
-  if (!bg){ bg = document.createElement('canvas'); bg.id = 'xbgsnow'; bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg); }
-  const dpr = devicePixelRatio || 1; bg.width = innerWidth * dpr; bg.height = innerHeight * dpr; ADV.bx = bg.getContext('2d'); ADV.bx.setTransform(dpr, 0, 0, dpr, 0, 0); ADV.bw = innerWidth; ADV.bh = innerHeight;
-  if (!ADV.bf || !ADV.bf.length) ADV.bf = Array.from({length: 55}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.2, v: .18 + Math.random() * .32, a: Math.random() * 6.28, o: .25 + Math.random() * .3}));
+  if (curTheme() !== 'blizzard'){ bg?.remove(); ADV.bx = null; }
+  else if (!bg){ bg = document.createElement('canvas'); bg.id = 'xbgsnow'; bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg); }
+  if (bg && bg.isConnected){ const dpr = devicePixelRatio || 1; bg.width = innerWidth * dpr; bg.height = innerHeight * dpr; ADV.bx = bg.getContext('2d'); ADV.bx.setTransform(dpr, 0, 0, dpr, 0, 0); ADV.bw = innerWidth; ADV.bh = innerHeight;
+  if (!ADV.bf || !ADV.bf.length) ADV.bf = Array.from({length: 55}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.2, v: .18 + Math.random() * .32, a: Math.random() * 6.28, o: .25 + Math.random() * .3})); }
   advTouch = Date.now();
   if (!ADV.run){ ADV.run = true; requestAnimationFrame(advTick); }
 }

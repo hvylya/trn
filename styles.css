@@ -9,7 +9,7 @@ html[data-theme="paper"]{--bg:#f6f5f1; --surface:#fdfcf9; --surface2:#f1efea; --
 html[data-theme="kanagawa"]{--bg:#16161d; --surface:#1f1f28; --surface2:#2a2a37; --line:#363646; --ink:#dcd7ba; --muted:#a6a69c; --accent:#d27e99; --accent-ink:#16161d; --accent-soft:#6a3f4d; --ok:#98bb6c; --warn:#e6c384; --body:#2a2a37; --m0:#363646}
 html[data-theme="dawn"]{--bg:#faf4ed; --surface:#fffaf3; --surface2:#f2e9e1; --line:#dfdad9; --ink:#575279; --muted:#797593; --accent:#d7827e; --accent-ink:#ffffff; --accent-soft:#efc5c2; --ok:#286983; --warn:#ea9d34; --body:#f2e9e1; --m0:#dfdad9; color-scheme:light}
 html[data-theme="nord"]{--bg:#2e3440; --surface:#3b4252; --surface2:#434c5e; --line:#4c566a; --ink:#eceff4; --muted:#b2bccc; --accent:#88c0d0; --accent-ink:#2e3440; --accent-soft:#4f6f7f; --ok:#a3be8c; --warn:#ebcb8b; --body:#434c5e; --m0:#4c566a}
-html[data-theme="gruvbox"]{--bg:#1d2021; --surface:#282828; --surface2:#3c3836; --line:#504945; --ink:#ebdbb2; --muted:#a89984; --accent:#fe8019; --accent-ink:#1d2021; --accent-soft:#7c4a22; --ok:#b8bb26; --warn:#fabd2f; --body:#3c3836; --m0:#504945}
+html[data-theme="blizzard"]{--bg:#17233a; --surface:#1f2f4a; --surface2:#283a58; --line:#334866; --ink:#eef3fa; --muted:#a9b8cc; --accent:#d9534a; --accent-ink:#fff; --accent-soft:#4a2a2e; --ok:#8fd0a5; --warn:#e8c35a; --body:#283a58; --m0:#334866}
 html[data-theme="mint"]{--bg:#e9f5f0; --surface:#f8fcfa; --surface2:#dcefe6; --line:#c9e4d8; --ink:#24443a; --muted:#5d7d72; --accent:#ef5f6a; --accent-ink:#ffffff; --accent-soft:#fde0e2; --ok:#2a9d8f; --warn:#c47d14; --body:#dcefe6; --m0:#c9e4d8; color-scheme:light}
 
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -458,7 +458,6 @@ html[data-theme="paper"] .hint{background:none; border-radius:0; border-left:2px
 html[data-theme="paper"] .lvlup button{background:none; color:#7a5b12; border:1px solid currentColor}
 
 /* ---------- адвент: грудневий головний екран і кімната-листівка ---------- */
-html.xmas{--bg:#17233a; --surface:#1f2f4a; --surface2:#283a58; --line:#334866; --ink:#eef3fa; --muted:#a9b8cc; --accent:#d9534a; --accent-ink:#fff; --accent-soft:#4a2a2e; --accent-dk:#f4a39b; --ok:#8fd0a5; --warn:#e8c35a; --ochre:#e8c35a; --coral:#d9534a; --body:#283a58; --m0:#334866; color-scheme:dark}
 .xpost{margin:2px -10px 18px; padding:7px 7px 0; background:#fffdf8; border:1px solid #e9d7b9; border-radius:18px; box-shadow:0 8px 22px rgba(70,45,20,.13), 0 1px 2px rgba(70,45,20,.08); transform:rotate(-.6deg); color:#3b2f25}
 html.xmas .xpost{box-shadow:0 10px 26px rgba(0,0,0,.4); border-color:#d8c29d}
 .xscene{position:relative; aspect-ratio:1.3755; border-radius:12px; overflow:hidden; background:#e8d2b2}

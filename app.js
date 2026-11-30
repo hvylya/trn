@@ -185,8 +185,10 @@ function migrateAch(){
 }
 function save(){ if (person) LS.set('trn:data:' + person, S); }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
-const THEMES = [['nord','Nord','#2e3440','#88c0d0'],['kanagawa','Kanagawa','#1f1f28','#d27e99'],['gruvbox','Gruvbox','#282828','#fe8019'],['dawn','Rosé Pine Dawn','#faf4ed','#d7827e'],['mint','Мʼята','#f8fcfa','#ef5f6a'],['paper','Папір','#fdfcf9','#3f6fc4']];
-const curTheme = () => { const t0 = LS.get('trn:theme', 'mint'), t = ({forest:'paper', tokyo:'nord'})[t0] || t0; return THEMES.some(x => x[0] === t) ? t : 'mint'; };
+const THEMES = [['blizzard','Хуртовина','#17233a','#d9534a'],['nord','Nord','#2e3440','#88c0d0'],['kanagawa','Kanagawa','#1f1f28','#d27e99'],['dawn','Rosé Pine Dawn','#faf4ed','#d7827e'],['mint','Мʼята','#f8fcfa','#ef5f6a'],['paper','Папір','#fdfcf9','#3f6fc4']];
+const curTheme = () => { const t0 = LS.get('trn:theme', 'blizzard'), t = ({forest:'paper', tokyo:'nord', gruvbox:'blizzard'})[t0] || t0; return THEMES.some(x => x[0] === t) ? t : 'blizzard'; };
+/* 1.23: один раз ставимо всім «Хуртовину»; далі кожна обирає сама */
+if (!LS.get('trn:blz1', 0)){ LS.set('trn:theme', 'blizzard'); LS.set('trn:blz1', 1); }
 function applyTheme(){ const t = curTheme(); document.documentElement.dataset.theme = t; document.documentElement.classList.toggle('f13', isF13()); const th = THEMES.find(x => x[0] === t) || THEMES[0]; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th[2]; try { tintToms(); } catch(e){} }
 applyTheme();
 
@@ -1386,7 +1388,7 @@ function render(){
   app.innerHTML = (map[screen] || todayScreen)();
   app.classList.toggle('inworkout', screen === 'workout');
   const xm = screen === 'today' && typeof advOn === 'function' && advOn();
-  if (document.documentElement.classList.contains('xmas') !== xm){ document.documentElement.classList.toggle('xmas', xm); const m = document.querySelector('meta[name="theme-color"]'), th = THEMES.find(x => x[0] === curTheme()) || THEMES[0]; if (m) m.content = xm ? '#17233a' : th[2]; if (!xm) document.getElementById('xbgsnow')?.remove(); }
+  document.documentElement.classList.toggle('xmas', xm); if (!xm) document.getElementById('xbgsnow')?.remove();
   if (typeof advMount === 'function') advMount();
   tick();
   if (S && S.active && S.active.hold && !holdIv){ holdIv = setInterval(holdTick, 250); holdTick(); }
