@@ -159,6 +159,8 @@ const advPick = a => a[Math.random() * a.length | 0];
 const advStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function advOn(){ return ADV_TEST; }
+/* щотижневий «Лист від Томека» ховаємо на час адвенту, до 25 грудня */
+function advHideWeekly(){ const d = new Date(); return ADV_TEST || (d.getMonth() === 11 && d.getDate() <= 24); }
 function advAvail(){ return ADV_TEST ? ADV_L[person].length : 0; }
 function advOpened(){ return Math.min((S && S.advent && S.advent.opened) || 0, advAvail()); }
 const advPose = () => ADV_POSE[Math.min(advOpened(), 6)];

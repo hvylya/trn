@@ -556,7 +556,7 @@ function todayScreen(){
 
 /* банери головного екрана за пріоритетом — показується лише перший */
 function bannersHtml(bw){
-  const list = [missBanner(), letterHtml()];
+  const list = [missBanner(), typeof advHideWeekly === 'function' && advHideWeekly() ? '' : letterHtml()];
   let h = '';
   if (isF13()) h += `<div class="banner f13">${tom('smug','tomban')}<span class="grow"><b>Пʼятниця, 13-те.</b> ${F13.ban[((person || 'p1').charCodeAt(1) + new Date().getMonth()) % F13.ban.length]}</span></div>`;
   const key = String(S.blockStart);
