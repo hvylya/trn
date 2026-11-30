@@ -1,5 +1,6 @@
 /* ---------- адвент Томека: листівка-кімната на головному, листи, ялинка ---------- */
-/* ADV_TEST: усі готові листи доступні одразу, без перевірки дати (для тестування).
+/* Дати (за годинником телефону): адвент видно з 30 листопада 22:00; лист N відкривається N грудня о 5:00;
+   пропущені можна відкрити пізніше, наперед — ні. ADV_TEST = true відкриває всі готові листи одразу (для тестування).
    Логіку дат (з 1 грудня, не наперед, з 5:00 за годинником телефону) додамо окремим комітом. */
 /* листи: p1 Kotyk, p2 Oksik, p3 Lin4ik – по одному масиву абзаців на день */
 const ADV_L = {
@@ -114,7 +115,11 @@ const ADV_L = {
 ]
 ]
 };
-const ADV_TEST = true;
+const ADV_TEST = false;
+const ADV_Y = 2026;
+const ADV_START = new Date(ADV_Y, 10, 30, 22, 0);       /* 30 листопада, 22:00 */
+const ADV_END = new Date(ADV_Y + 1, 0, 1, 0, 0);        /* до Нового року */
+const advUnlock = k => new Date(ADV_Y, 11, k, 5, 0);      /* лист k — k грудня о 5:00 */
 const ADV_TITLES = ['Пробне завдання', 'Справа відкрита', 'Місце події', 'Допит свідка №1', 'Допит свідка №2', 'Справу закрито'];
 const ADV_SIGN = {p1: 'Твій Томек 🐾', p2: 'Твій Томек 🐾', p3: 'Твій пиріжечок Томек 🐾'};
 /* точки на гілках у пікселях оригіналу 1200×896 і порядок іграшок */
@@ -158,10 +163,23 @@ function advSay0(){
 const advPick = a => a[Math.random() * a.length | 0];
 const advStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function advOn(){ return ADV_TEST; }
+function advOn(){ const t = new Date(); return ADV_TEST || (t >= ADV_START && t < ADV_END); }
 /* щотижневий «Лист від Томека» ховаємо на час адвенту, до 25 грудня */
-function advHideWeekly(){ const d = new Date(); return ADV_TEST || (d.getMonth() === 11 && d.getDate() <= 24); }
-function advAvail(){ return ADV_TEST ? ADV_L[person].length : 0; }
+function advHideWeekly(){ const t = new Date(); return ADV_TEST || (t >= ADV_START && t < new Date(ADV_Y, 11, 25, 0, 0)); }
+function advCal(){ const t = new Date(); let k = 0; while (k < 24 && t >= advUnlock(k + 1)) k++; return k; }
+function advAvail(){
+  const have = (ADV_L[person] || []).length;
+  return ADV_TEST ? have : Math.min(advCal(), have);
+}
+/* коли наступний лист: «сьогодні о 5:00», «завтра о 5:00» або «Томек ще пише», якщо лист ще не додано */
+function advNextLabel(){
+  const k = advCal(), have = (ADV_L[person] || []).length; if (k >= 24) return '';
+  if (k >= have) return 'Томек ще пише ✍️';
+  const u = advUnlock(k + 1), t = new Date();
+  if (u.toDateString() === t.toDateString()) return 'сьогодні о 5:00';
+  const tm = new Date(t); tm.setDate(t.getDate() + 1);
+  return u.toDateString() === tm.toDateString() ? 'завтра о 5:00' : `${u.getDate()} грудня о 5:00`;
+}
 function advOpened(){ return Math.min((S && S.advent && S.advent.opened) || 0, advAvail()); }
 const advPose = () => ADV_POSE[Math.min(advOpened(), 6)];
 const advPct = (x, y) => [x / 12, y / 8.96];
@@ -187,7 +205,8 @@ const ADV_CATPOS = {
   sledge: {src:'tsledge', x:37.5, y:55.5, w:24}
 };
 const ADV_NOW = {box:'спить у коробці 💤', env:'приніс лист. Тримає в зубах і чекає'};
-const advNow = () => ADV_NOW[advMode()] || advPose().now;
+const ADV_WAIT = 'чекає на перший лист. Сьогодні ще спокійно';
+const advNow = () => ADV_NOW[advMode()] || (advOpened() === 0 && advAvail() === 0 ? ADV_WAIT : advPose().now);
 const advCatPos = () => ADV_CATPOS[advMode()];
 function advLayer(){
   const n = advOpened(), m = advMode(), c = advCatPos();
@@ -209,7 +228,8 @@ const advPl = k => k % 10 === 1 && k % 100 !== 11 ? 'лист' : [2,3,4].include
 function advEnv(){
   const n = advOpened(), k = advAvail() - n;
   if (k > 0) return `<div class="xenv">${advEnvSvg(k)}<div class="t"><small>Адвент · лист ${n + 1} з 24</small><b>${k > 1 ? `Томек приніс ${k} ${advPl(k)}` : esc(ADV_TITLES[n])}</b></div><button class="go" data-adv="open">${k > 1 ? `Відкрити · ${k}` : 'Відкрити'}</button></div>`;
-  return `<div class="xenv"><div class="t"><small>Адвент · ${n} з 24</small><b>Наступний лист – завтра</b></div>${n ? `<button class="re" data-adv="list">Перечитати</button>` : ''}</div>`;
+  const nx = advNextLabel();
+  return `<div class="xenv"><div class="t"><small>Адвент · ${n} з 24</small><b>${nx ? `${n ? 'Наступний лист' : 'Перший лист'} – ${nx}` : 'Адвент завершено 🎄'}</b></div>${n ? `<button class="re" data-adv="list">Перечитати</button>` : ''}</div>`;
 }
 function advHome(){
   if (!advOn() || !ADV_L[person]) return '';
@@ -341,12 +361,19 @@ function advMount(){
   if (!bg){ bg = document.createElement('canvas'); bg.id = 'xbgsnow'; bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg); }
   const dpr = devicePixelRatio || 1; bg.width = innerWidth * dpr; bg.height = innerHeight * dpr; ADV.bx = bg.getContext('2d'); ADV.bx.setTransform(dpr, 0, 0, dpr, 0, 0); ADV.bw = innerWidth; ADV.bh = innerHeight;
   if (!ADV.bf || !ADV.bf.length) ADV.bf = Array.from({length: 55}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.2, v: .18 + Math.random() * .32, a: Math.random() * 6.28, o: .25 + Math.random() * .3}));
+  advTouch = Date.now();
   if (!ADV.run){ ADV.run = true; requestAnimationFrame(advTick); }
 }
 function advFlake(top){ return {x: Math.random() * ADV.sw, y: top ? -5 : Math.random() * ADV.sh, r: .7 + Math.random() * 1.9, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .4 + Math.random() * .8, tw: Math.random() * 6.28}; }
-function advTick(){
+let advTouch = Date.now(), advLastF = 0;
+function advWake(){ advTouch = Date.now(); if (!ADV.run && document.getElementById('xsnow') && !document.hidden && !advStill()){ ADV.run = true; requestAnimationFrame(advTick); } }
+['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, advWake, {passive: true}));
+function advTick(ts){
   const sn = document.getElementById('xsnow'), fc = document.getElementById('xfire');
   if (!sn || !fc || document.hidden){ ADV.run = false; return; }
+  if (Date.now() - advTouch > 60000){ ADV.run = false; return; }          /* хвилину без дотиків — завмираємо */
+  if (ts && ts - advLastF < 31){ requestAnimationFrame(advTick); return; } /* ~30 кадрів на секунду */
+  advLastF = ts || 0;
   const {sw: W, sh: H, sx: cx} = ADV;
   while (ADV.flakes.length < ADV.target) ADV.flakes.push(advFlake(false));
   cx.clearRect(0, 0, W, H);
@@ -379,7 +406,7 @@ function advTick(){
   if (advStill()){ ADV.run = false; return; }
   requestAnimationFrame(advTick);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.getElementById('xsnow') && !ADV.run){ ADV.run = true; requestAnimationFrame(advTick); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) advWake(); });
 addEventListener('resize', () => { if (document.getElementById('xsnow')) advMount(); });
 setInterval(() => {
   const sc = document.getElementById('xscene'); if (!sc || document.hidden || !sheetEl.hidden || sc.querySelector('.xbub')) return;
