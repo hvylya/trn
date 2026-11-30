@@ -141,10 +141,12 @@ const ADV_SAY = {
 };
 const ADV_SLEDGE = ['Не сідати! Я в ремонті.', 'Це був не кіт.', 'Закручена штука болить 🤕'];
 const ADV_IDLE = ['Хтось сказав «В»?', '…шо то було?', 'Мняв.', 'Санта ще не їде?'];
-let advTaps = [];
-function advSay(){
+let advTaps = [], advLast = '', advLastT = 0;
+function advSay(){ const t = advSay0(); advLast = t; advLastT = Date.now(); return t; }
+function advSay0(){
   const now = Date.now(), h = new Date().getHours(), n = advOpened();
   advTaps = advTaps.filter(t => now - t < 2500); advTaps.push(now);
+  if (advLast === 'Пошльопай мене 😼' && now - advLastT < 8000) return 'Так, ось тут 😼';
   if (advTaps.length >= 3) return 'Я шо, кнопка? 😾';
   if (h < 5) return 'Хрр… 💤';
   if (h >= 19 && Math.random() < .3) return 'Всі за стіл!';
