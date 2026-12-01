@@ -213,7 +213,7 @@ const advNow = () => ADV_NOW[advMode()] || (advOpened() === 0 && advAvail() === 
 const advCatPos = () => ADV_CATPOS[advMode()];
 function advLayer(){
   const n = advOpened(), m = advMode(), c = advCatPos();
-  let h = `<img class="xprop" src="img/advent/mop.webp" alt="" style="left:50.4%;top:59%;width:4.8%">`;
+  let h = `<img class="xprop" src="img/advent/mop.webp" alt="" style="left:44.5%;top:59%;width:4.8%">`;
   if (n >= 2) h += `<img class="xprop xboard" src="img/advent/board.webp" alt="" style="left:39.3%;top:21.5%;width:10%">`;
   if (n >= 6) h += `<img class="xprop" src="img/advent/gifts.webp" alt="" style="left:17%;top:76%;width:11%">`;
   if (m !== 'sledge') h += `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%;transform:rotate(-5deg)"><img src="img/advent/sledge.webp" alt=""></button>`;
