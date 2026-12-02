@@ -235,8 +235,11 @@ const advPl = k => k % 10 === 1 && k % 100 !== 11 ? 'лист' : [2,3,4].include
 function advEnv(){
   const n = advOpened(), k = advAvail() - n;
   if (k > 0) return `<div class="xenv">${advEnvSvg(k)}<div class="t"><small>Адвент · лист ${n + 1} з 24</small><b>${k > 1 ? `Томек приніс ${k} ${advPl(k)}` : esc(ADV_TITLES[n])}</b></div><button class="go" data-adv="open">${k > 1 ? `Відкрити · ${k}` : 'Відкрити'}</button></div>`;
-  const nx = advNextLabel();
-  return `<div class="xenv"><div class="t"><small>Адвент · ${n} з 24</small><b>${nx ? `${n ? 'Наступний лист' : 'Перший лист'} – ${nx}` : 'Адвент завершено 🎄'}</b></div>${n ? `<button class="re" data-adv="list">Перечитати</button>` : ''}</div>`;
+  const nx = advNextLabel(), wait = !!nx && !nx.startsWith('Томек');
+  /* час — головне, тож він великим; «о 5:00» не розриваємо */
+  const big = !nx ? 'Адвент завершено 🎄' : wait ? `${nx[0].toUpperCase()}${nx.slice(1).replace(' о ', ' о\u00a0')} ✉️` : nx;
+  const sm = n ? `Адвент · ${n} з 24${wait ? ' · наступний лист' : ''}` : 'Адвент · перший лист';
+  return `<div class="xenv"><div class="t"><small>${sm}</small><b>${big}</b></div>${n ? `<button class="re" data-adv="list">Перечитати</button>` : ''}</div>`;
 }
 function advHome(){
   if (!advOn() || !ADV_L[person]) return '';
