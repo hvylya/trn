@@ -146,6 +146,7 @@ const ADV_SAY = {
 };
 const ADV_SLEDGE = ['В ремонті 🔧', 'Це був не кіт.'];
 const ADV_FIRE = ['Тепленько 🔥', 'Грію пузо'];
+const ADV_BOX = ['Моя коробка 📦', 'Ввечері займу 😼'];
 const ADV_WIN = ['Санта? Нє, сніг ❄️', 'Сніжок!'];
 /* друга репліка, якщо тицьнути ще раз протягом 8 с */
 const ADV_NEXT = {'Пошльопай мене 😼': 'Так, ось тут 😼', 'Гладь 😌': 'На руки – ні!', 'Був у залі?': 'Пишаюсь 💪'};
@@ -209,18 +210,20 @@ const ADV_CATPOS = {
   box:    {src:'tbox',    x:53.5, y:57.6, w:15},
   env:    {src:'tenv',    x:62,   y:68,   w:14},
   det:    {src:'tdet',    x:30.5, y:66,   w:10},
-  sledge: {src:'tsledge', x:37.5, y:55.5, w:24}
+  sledge: {src:'tsledge', x:37.5, y:55.5, w:24},
+  boxw:   {src:'tbox',    x:-27.5, y:3.6, w:18}   /* на шафі — видно лише на весь екран */
 };
 const ADV_NOW = {box:'спить у коробці 💤', env:'приніс лист. Тримає в зубах і чекає'};
 const ADV_WAIT = 'чекає на перший лист. Сьогодні ще спокійно';
 const advNow = () => ADV_NOW[advMode()] || (advOpened() === 0 && advAvail() === 0 ? ADV_WAIT : advPose().now);
-const advCatPos = () => ADV_CATPOS[advMode()];
+const advCatPos = () => { const m = advMode(); return m === 'box' && advFS ? ADV_CATPOS.boxw : ADV_CATPOS[m]; };
 function advLayer(){
   const n = advOpened(), m = advMode(), c = advCatPos();
   let h = '';
   if (n >= 2) h += `<img class="xprop xboard" src="img/advent/board.webp" alt="" style="left:39.3%;top:21.5%;width:10%">`;
   if (n >= 6) h += `<img class="xprop" src="img/advent/gifts.webp" alt="" style="left:17%;top:76%;width:11%">`;
   if (m !== 'sledge') h += `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%;transform:rotate(-5deg)"><img src="img/advent/sledge.webp" alt=""></button>`;
+  if (!(m === 'box' && advFS)) h += `<button class="xbtn" data-adv="box" aria-label="Коробка" style="left:-27%;top:5.1%;width:17%"><img src="img/advent/boxe.webp" alt=""></button>`;
   h += `<button class="xbtn xcat" id="xcat" data-adv="cat" aria-label="Томек" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img src="img/advent/${c.src}.webp" alt=""></button>`;
   for (let i = 0; i < n; i++) h += advOrn(i);
   return h;
@@ -244,7 +247,7 @@ function advEnv(){
 function advHome(){
   if (!advOn() || !ADV_L[person]) return '';
   return `<section class="xpost" aria-label="Адвент Томека">
-    <div class="xscene" id="xscene"><div class="xzoom" id="xzoom">
+    <div class="xscene" id="xscene"><img class="xwide" src="img/advent/room_wide.jpg" alt="" loading="lazy"><div class="xzoom" id="xzoom">
       <img class="xbg" src="img/advent/room.jpg" alt="Святкова кімната з ялинкою, вікном і каміном">
       <div class="xglow" id="xglow"></div><canvas class="xfire" id="xfire"></canvas><canvas class="xsnow" id="xsnow"></canvas>
       <div class="xlay" id="xlay">${advLayer()}</div>
@@ -418,14 +421,15 @@ function advTick(ts){
   }
   ADV.gust *= .97; if (ADV.gust < .02) ADV.gust = 0;
   const {fw: FW, fh: FH, fx} = ADV; ADV.ft++;
-  for (let k = 0; k < 4; k++) ADV.parts.push({x: FW * (.25 + Math.random() * .7), y: FH * .9, vx: (Math.random() - .5) * .25, vy: -(.35 + Math.random() * .6), r: FW * (.09 + Math.random() * .1), life: 1, d: .018 + Math.random() * .02});
+  const FB = Math.min(FW, FH * .45), FN = Math.max(4, Math.round(4 * FW / FB * .6));   /* розмір язиків від висоти: на широкому каміні вогонь не роздувається */
+  for (let k = 0; k < FN; k++) ADV.parts.push({x: FW * (.2 + Math.random() * .72), y: FH * .9, vx: (Math.random() - .5) * .25, vy: advFS ? -(.5 + Math.random() * .7) : -(.35 + Math.random() * .6), r: FB * (.09 + Math.random() * .1), life: 1, d: advFS ? .011 + Math.random() * .012 : .018 + Math.random() * .02, soft: !!advFS});
   if (ADV.burst > 0){ ADV.burst--; for (let k = 0; k < 2; k++) ADV.parts.push({x: FW * (.3 + Math.random() * .6), y: FH * .85, vx: (Math.random() - .5) * 1.4, vy: -(1.2 + Math.random() * 1.6), r: 1.2 + Math.random() * 1.2, life: 1, d: .008 + Math.random() * .008, em: 1}); }
   if (Math.random() < .06) ADV.parts.push({x: FW * (.3 + Math.random() * .6), y: FH * .82, vx: (Math.random() - .5) * .5, vy: -(.6 + Math.random() * .7), r: 1 + Math.random() * .9, life: 1, d: .006 + Math.random() * .006, em: 1});
   fx.globalCompositeOperation = 'source-over'; fx.clearRect(0, 0, FW, FH); fx.globalCompositeOperation = 'lighter';
   for (const p of ADV.parts){
     p.x += p.vx + (p.em ? Math.sin((ADV.ft + p.y) * .05) * .3 : 0); p.y += p.vy; p.life -= p.d;
     if (p.em){ fx.fillStyle = `rgba(255,${180 + 60 * p.life | 0},120,${Math.max(0, p.life)})`; fx.beginPath(); fx.arc(p.x, p.y, p.r, 0, 6.283); fx.fill(); continue; }
-    const rr = Math.max(.1, p.r * (.4 + p.life * .7)), g = fx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr), a = Math.max(0, p.life) * .5;
+    const rr = Math.max(.1, p.r * (.4 + p.life * .7)), g = fx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr), a = Math.max(0, p.life) * (p.soft ? .3 : .5);
     g.addColorStop(0, `rgba(255,${200 + 40 * p.life | 0},${110 * p.life | 0},${a})`); g.addColorStop(.5, `rgba(255,${110 + 60 * p.life | 0},30,${a * .55})`); g.addColorStop(1, 'rgba(200,40,0,0)');
     fx.fillStyle = g; fx.beginPath(); fx.arc(p.x, p.y, rr, 0, 6.283); fx.fill();
   }
@@ -454,7 +458,8 @@ document.addEventListener('click', e => {
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(ADV_SLEDGE)); }
   else if (a === 'tree'){ const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
-  else if (a === 'fire'){ ADV.burst = 40; advBubble(93, 62, advPick(ADV_FIRE)); }
+  else if (a === 'box'){ if (!advStill()) t.animate([{translate: '0 0'}, {translate: '0 -4px'}, {translate: '0 0'}], {duration: 300}); advBubble(-18.5, 6, advPick(ADV_BOX)); }
+  else if (a === 'fire'){ ADV.burst = 40; advBubble(advFS ? 100.5 : 93, 62, advPick(ADV_FIRE)); }
   else if (a === 'window'){ ADV.gust = 4; advHop(document.getElementById('xcat'), false); advBubble(74, 22, advPick(ADV_WIN)); }
 });
 
@@ -462,7 +467,8 @@ document.addEventListener('click', e => {
    Сцену не копіюємо, а переносимо в оверлей: так працюють усі тапи, сніг і вогонь.
    Якщо телефон вертикально, сцена лягає боком — повертати екран у налаштуваннях не треба. */
 let advFS = null;
-const ADV_AR = 1200 / 896, ADV_ZMAX = 3;
+function advRelayer(){ const l = document.getElementById('xlay'); if (l) l.innerHTML = advLayer(); }
+const ADV_AR = 2111 / 896, ADV_ZMAX = 3;   /* широка кімната (панорама) */
 function advFull(){
   const sc = document.getElementById('xscene'); if (!sc || advFS) return;
   const ov = document.createElement('div'); ov.className = 'xfs'; ov.id = 'xfs';
@@ -470,8 +476,9 @@ function advFull(){
   LS.set('trn:fsh', LS.get('trn:fsh', 0) + 1);
   const ph = document.createElement('div'); ph.id = 'xscph'; ph.className = 'xscph'; sc.before(ph);
   document.body.appendChild(ov); ov.querySelector('#xfz').appendChild(sc); sc.classList.add('full');
+  advFS = {s: 1, tx: 0, ty: 0, rot: false, w: 0, h: 0, sw: 0, sh: 0, p: new Map(), moved: false, tap: 0, tp: null};
+  advRelayer();
   document.documentElement.classList.add('xfsopen');
-  advFS = {s: 1, tx: 0, ty: 0, rot: false, w: 0, h: 0, p: new Map(), moved: false, tap: 0, tp: null};
   ov.addEventListener('pointerdown', advFsDown); ov.addEventListener('pointermove', advFsMove);
   ['pointerup', 'pointercancel'].forEach(ev => ov.addEventListener(ev, advFsUp));
   ov.addEventListener('click', e => { if (advFS?.moved){ e.stopPropagation(); e.preventDefault(); advFS.moved = false; } }, true);
@@ -483,21 +490,22 @@ function advFsClose(stale){
   const sc = ov.querySelector('#xscene'), ph = document.getElementById('xscph');
   if (!stale && sc && ph){ sc.classList.remove('full'); ph.replaceWith(sc); } else ph?.remove();
   ov.remove(); advFS = null; document.documentElement.classList.remove('xfsopen');
-  if (!stale) advMount();
+  if (!stale){ advRelayer(); advMount(); }
 }
 function advFsLayout(){
   const st = document.getElementById('xfst'), z = document.getElementById('xfz'); if (!st || !advFS) return;
   const W = innerWidth, H = innerHeight, rot = H > W * 1.05;
-  const sw = rot ? H : W, sh = rot ? W : H, pad = 14;
+  const sw = rot ? H : W, sh = rot ? W : H;
   st.style.width = sw + 'px'; st.style.height = sh + 'px';
   st.style.transform = `translate(-50%, -50%)${rot ? ' rotate(90deg)' : ''}`;
-  let w = sw - pad * 2, h = w / ADV_AR; if (h > sh - pad * 2){ h = sh - pad * 2; w = h * ADV_AR; }
+  /* заповнюємо весь екран; зайве (декор по боках) обрізається, його можна підтягнути пальцем */
+  let h = sh, w = h * ADV_AR; if (w < sw){ w = sw; h = w / ADV_AR; }
   z.style.width = w + 'px'; z.style.height = h + 'px';
-  Object.assign(advFS, {rot, w, h, s: 1, tx: 0, ty: 0}); advFsApply();
+  Object.assign(advFS, {rot, w, h, sw, sh, s: 1, tx: 0, ty: 0}); advFsApply();
 }
 function advFsApply(){
   const f = advFS, z = document.getElementById('xfz'); if (!f || !z) return;
-  const mx = (f.s - 1) * f.w / 2, my = (f.s - 1) * f.h / 2;
+  const mx = Math.max(0, (f.w * f.s - f.sw) / 2), my = Math.max(0, (f.h * f.s - f.sh) / 2);
   f.tx = Math.max(-mx, Math.min(mx, f.tx)); f.ty = Math.max(-my, Math.min(my, f.ty));
   z.style.transform = `translate(${f.tx}px, ${f.ty}px) scale(${f.s})`;
 }
@@ -523,7 +531,7 @@ function advFsMove(e){
   } else if (f.p.size === 1 && f.st){
     const q = advFsPt(e), dx = q.x - f.st.p.x, dy = q.y - f.st.p.y;
     if (Math.hypot(dx, dy) > 8) f.moved = true;
-    if (f.moved && f.s > 1){ f.tx = f.st.tx + dx; f.ty = f.st.ty + dy; advFsApply(); }
+    if (f.moved){ f.tx = f.st.tx + dx; f.ty = f.st.ty + dy; advFsApply(); }
   }
 }
 function advFsUp(e){
