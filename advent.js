@@ -211,7 +211,7 @@ const ADV_CATPOS = {
   env:    {src:'tenv',    x:62,   y:68,   w:14},
   det:    {src:'tdet',    x:30.5, y:66,   w:10},
   sledge: {src:'tsledge', x:37.5, y:55.5, w:24},
-  boxw:   {src:'tbox',    x:-27.5, y:3.6, w:18}   /* на шафі — видно лише на весь екран */
+  boxw:   {src:'boxcat',  x:-26.38, y:0.893, w:20.656}   /* латка з панорами: кіт у коробці на шафі, лише на весь екран */
 };
 const ADV_NOW = {box:'спить у коробці 💤', env:'приніс лист. Тримає в зубах і чекає'};
 const ADV_WAIT = 'чекає на перший лист. Сьогодні ще спокійно';
@@ -223,7 +223,6 @@ function advLayer(){
   if (n >= 2) h += `<img class="xprop xboard" src="img/advent/board.webp" alt="" style="left:39.3%;top:21.5%;width:10%">`;
   if (n >= 6) h += `<img class="xprop" src="img/advent/gifts.webp" alt="" style="left:17%;top:76%;width:11%">`;
   if (m !== 'sledge') h += `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%;transform:rotate(-5deg)"><img src="img/advent/sledge.webp" alt=""></button>`;
-  if (!(m === 'box' && advFS)) h += `<button class="xbtn" data-adv="box" aria-label="Коробка" style="left:-27%;top:5.1%;width:17%"><img src="img/advent/boxe.webp" alt=""></button>`;
   h += `<button class="xbtn xcat" id="xcat" data-adv="cat" aria-label="Томек" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img src="img/advent/${c.src}.webp" alt=""></button>`;
   for (let i = 0; i < n; i++) h += advOrn(i);
   return h;
@@ -253,6 +252,7 @@ function advHome(){
       <div class="xlay" id="xlay">${advLayer()}</div>
       <button class="xhit" data-adv="tree" aria-label="Ялинка" style="left:3%;top:12%;width:34%;height:58%"></button>
       <button class="xhit" data-adv="window" aria-label="Вікно" style="left:62%;top:15%;width:24%;height:38%"></button>
+      <button class="xhit" data-adv="box" aria-label="Коробка на шафі" style="left:-26.8%;top:3%;width:22.5%;height:21%"></button>
       <button class="xhit" data-adv="fire" aria-label="Камін" style="left:90%;top:56%;width:10%;height:28%"></button>
     </div><button class="xfsb" data-adv="full" aria-label="Кімната на весь екран"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></button></div>
     <p class="xnow"><b>Томек зараз</b> ${esc(advNow())}</p>
@@ -363,7 +363,7 @@ function advBubble(x, y, text){
   b.classList.toggle('dn', dn); b.style.visibility = '';
   advBubT = setTimeout(() => b.remove(), 2800);
 }
-function advHop(el, big){ if (advStill() || !el) return; el.animate([{transform: 'none'}, {transform: `translateY(${big ? -22 : -10}px) scale(1.04,.96)`, offset: .4}, {transform: 'translateY(0) scale(1.06,.92)', offset: .8}, {transform: 'none'}], {duration: big ? 650 : 450, easing: 'ease-out'}); }
+function advHop(el, big){ if (advStill() || !el) return; if (el.id === 'xcat' && advFS && advMode() === 'box') return;   /* кіт намальований у панорамі — не стрибає */ el.animate([{transform: 'none'}, {transform: `translateY(${big ? -22 : -10}px) scale(1.04,.96)`, offset: .4}, {transform: 'translateY(0) scale(1.06,.92)', offset: .8}, {transform: 'none'}], {duration: big ? 650 : 450, easing: 'ease-out'}); }
 let advAC = null;
 function advPurr(){
   try {
@@ -458,7 +458,7 @@ document.addEventListener('click', e => {
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(ADV_SLEDGE)); }
   else if (a === 'tree'){ const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
-  else if (a === 'box'){ if (!advStill()) t.animate([{translate: '0 0'}, {translate: '0 -4px'}, {translate: '0 0'}], {duration: 300}); advBubble(-18.5, 6, advPick(ADV_BOX)); }
+  else if (a === 'box'){ advBubble(-15.7, 6, advPick(ADV_BOX)); }
   else if (a === 'fire'){ ADV.burst = 40; advBubble(advFS ? 100.5 : 93, 62, advPick(ADV_FIRE)); }
   else if (a === 'window'){ ADV.gust = 4; advHop(document.getElementById('xcat'), false); advBubble(74, 22, advPick(ADV_WIN)); }
 });
