@@ -137,26 +137,30 @@ const ADV_POSE = [
   {x:43, y:57.5, w:10, now:'сидить на санчатах. Не провалились. Доведено'}
 ];
 const ADV_SAY = {
-  all: ['Мур.', 'Гладь. На руки – ні.', 'Я не важкий 😾', 'Літерка «В»?', 'Метлю дасте?'],
-  case: ['Свідків не підказувати', 'Все записую 🔍', 'Підозрюю всіх'],
-  won: ['Я ж казав 😼', 'Не важкий. Доведено'],
-  p1: ['Досить працювати 😾', 'Архів, відкрийся', 'Свідок №3, привіт'],
+  all: ['Мур.', 'Гладь 😌', 'Я не важкий 😾', 'Літерка «В»?', 'Метлю дасте?', 'Я булочка 🥐', 'Їсти? 🐟'],
+  case: ['Без підказок! 🔍', 'Підозрюю всіх'],
+  won: ['Я ж казав 😼'],
+  p1: ['Перерва! 😾', 'Архів, відкрийся', 'Свідок №3, привіт'],
   p2: ['Пошльопай мене 😼'],
-  p3: ['Мамо, «В»?', 'Твій пиріжечок тут']
+  p3: ['Мамо, «В»?', 'Пиріжечок тут 🥐']
 };
-const ADV_SLEDGE = ['Не сідати! Я в ремонті.', 'Це був не кіт.', 'Закручена штука болить 🤕'];
-const ADV_IDLE = ['Хтось сказав «В»?', '…шо то було?', 'Мняв.', 'Санта ще не їде?'];
+const ADV_SLEDGE = ['В ремонті 🔧', 'Це був не кіт.'];
+const ADV_FIRE = ['Тепленько 🔥', 'Грію пузо'];
+const ADV_WIN = ['Санта? Нє, сніг ❄️', 'Сніжок!'];
+/* друга репліка, якщо тицьнути ще раз протягом 8 с */
+const ADV_NEXT = {'Пошльопай мене 😼': 'Так, ось тут 😼', 'Гладь 😌': 'На руки – ні!', 'Був у залі?': 'Пишаюсь 💪'};
+const ADV_IDLE = ['Хтось сказав «В»?', '…шо то було?', 'Мняв.', 'Санта їде?'];
 let advTaps = [], advLast = '', advLastT = 0;
 function advSay(){ const t = advSay0(); advLast = t; advLastT = Date.now(); return t; }
 function advSay0(){
   const now = Date.now(), h = new Date().getHours(), n = advOpened();
   advTaps = advTaps.filter(t => now - t < 2500); advTaps.push(now);
-  if (advLast === 'Пошльопай мене 😼' && now - advLastT < 8000) return 'Так, ось тут 😼';
+  if (ADV_NEXT[advLast] && now - advLastT < 8000) return ADV_NEXT[advLast];
   if (advTaps.length >= 3) return 'Я шо, кнопка? 😾';
   if (advNight()) return 'Хрр… 💤';
   if (h >= 19 && Math.random() < .3) return 'Всі за стіл!';
   const today = new Date().toDateString();
-  if ((S.workouts || []).some(w => new Date(w.end || w.start).toDateString() === today) && Math.random() < .35) return 'Був у залі? Пишаюсь';
+  if ((S.workouts || []).some(w => new Date(w.end || w.start).toDateString() === today) && Math.random() < .35) return 'Був у залі?';
   const pool = [...ADV_SAY.all, ...(ADV_SAY[person] || []), ...(n >= 6 ? ADV_SAY.won : n >= 2 ? ADV_SAY.case : [])];
   return advPick(pool);
 }
@@ -443,7 +447,7 @@ document.addEventListener('click', e => {
   else if (a === 'reset'){ S.advent = {opened: 0}; save(); closeSheet(); render(); }
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(ADV_SLEDGE)); }
-  else if (a === 'tree'){ const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Тут поки порожньо. Відкрий лист.'); }
-  else if (a === 'fire') ADV.burst = 40;
-  else if (a === 'window'){ ADV.gust = 4; advHop(document.getElementById('xcat'), false); }
+  else if (a === 'tree'){ const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
+  else if (a === 'fire'){ ADV.burst = 40; advBubble(93, 62, advPick(ADV_FIRE)); }
+  else if (a === 'window'){ ADV.gust = 4; advHop(document.getElementById('xcat'), false); advBubble(74, 22, advPick(ADV_WIN)); }
 });
