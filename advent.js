@@ -221,7 +221,8 @@ function advLayer(){
   const n = advOpened(), m = advMode(), c = advCatPos();
   let h = '';
   if (n >= 2) h += `<img class="xprop xboard" src="img/advent/board.webp" alt="" style="left:39.3%;top:21.5%;width:10%">`;
-  if (n >= 6) h += `<img class="xprop" src="img/advent/gifts.webp" alt="" style="left:17%;top:76%;width:11%">`;
+  if (n >= 6) h += `<img class="xprop xgifts" src="img/advent/gifts.webp" alt="" style="left:16%;top:79.5%;width:12%">`;
+  if (m === 'box') h += `<img class="xprop xmop" src="img/advent/mop.webp" alt="" style="left:-3.2%;top:38.8%;width:12.7%">`;   /* вночі «пульт управління» спирається на шафу (видно на весь екран) */
   if (m !== 'sledge') h += `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%;transform:rotate(-5deg)"><img src="img/advent/sledge.webp" alt=""></button>`;
   h += `<button class="xbtn xcat" id="xcat" data-adv="cat" aria-label="Томек" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img src="img/advent/${c.src}.webp" alt=""></button>`;
   for (let i = 0; i < n; i++) h += advOrn(i);
