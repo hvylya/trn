@@ -166,7 +166,7 @@ function advSay0(){
   return advPick(pool);
 }
 const advPick = a => a[Math.random() * a.length | 0];
-const advStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const advStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;   /* «Зменшення руху»: без стрибків і польотів; сніг і вогонь лишаються — вони спокійні */
 
 function advOn(){ const t = new Date(); return ADV_TEST || (t >= ADV_START && t < ADV_END); }
 /* щотижневий «Лист від Томека» ховаємо на час адвенту, до 25 грудня */
@@ -398,7 +398,7 @@ function advMount(){
 }
 function advFlake(top){ return {x: Math.random() * ADV.sw, y: top ? -5 : Math.random() * ADV.sh, r: .7 + Math.random() * 1.9, v: .25 + Math.random() * .45, a: Math.random() * 6.28, w: .4 + Math.random() * .8, tw: Math.random() * 6.28}; }
 let advTouch = Date.now(), advLastF = 0;
-function advWake(){ advTouch = Date.now(); if (!ADV.run && document.getElementById('xsnow') && !document.hidden && !advStill()){ ADV.run = true; requestAnimationFrame(advTick); } }
+function advWake(){ advTouch = Date.now(); if (!ADV.run && document.getElementById('xsnow') && !document.hidden){ ADV.run = true; requestAnimationFrame(advTick); } }
 ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, advWake, {passive: true}));
 function advTick(ts){
   const sn = document.getElementById('xsnow'), fc = document.getElementById('xfire');
@@ -436,7 +436,6 @@ function advTick(ts){
   }
   ADV.parts = ADV.parts.filter(p => p.life > 0 && p.y > -10);
   const gl = document.getElementById('xglow'); if (gl) gl.style.opacity = (.72 + .18 * Math.sin(ADV.ft * .13) + .1 * Math.sin(ADV.ft * .37) + .06 * (Math.random() - .5)).toFixed(3);
-  if (advStill()){ ADV.run = false; return; }
   requestAnimationFrame(advTick);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) advWake(); });
@@ -506,6 +505,7 @@ function advFsLayout(){
 }
 function advFsApply(){
   const f = advFS, z = document.getElementById('xfz'); if (!f || !z) return;
+  if (f.s <= 1.02){ f.s = 1; f.tx = 0; f.ty = 0; }
   const mx = Math.max(0, (f.w * f.s - f.sw) / 2), my = Math.max(0, (f.h * f.s - f.sh) / 2);
   f.tx = Math.max(-mx, Math.min(mx, f.tx)); f.ty = Math.max(-my, Math.min(my, f.ty));
   z.style.transform = `translate(${f.tx}px, ${f.ty}px) scale(${f.s})`;
@@ -532,7 +532,7 @@ function advFsMove(e){
   } else if (f.p.size === 1 && f.st){
     const q = advFsPt(e), dx = q.x - f.st.p.x, dy = q.y - f.st.p.y;
     if (Math.hypot(dx, dy) > 8) f.moved = true;
-    if (f.moved){ f.tx = f.st.tx + dx; f.ty = f.st.ty + dy; advFsApply(); }
+    if (f.moved && f.s > 1.02){ f.tx = f.st.tx + dx; f.ty = f.st.ty + dy; advFsApply(); }   /* без наближення кімната стоїть на місці */
   }
 }
 function advFsUp(e){
