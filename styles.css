@@ -559,3 +559,4 @@ html.xfsopen, html.xfsopen body{overflow:hidden}
 .xscene.full{border-radius:0; box-shadow:none}
 .xscene.full .xfire{left:94%; top:60%; width:13.5%; height:19%}
 .xscene.full .xglow{right:-30%; background:radial-gradient(ellipse 34% 55% at 77.3% 72%, rgba(255,160,70,.42), rgba(255,140,60,.12) 45%, transparent 70%)}
+.xscene.full .xhit[data-adv="fire"]{left:93%; top:58%; width:16%; height:24%}
