@@ -251,7 +251,7 @@ function advHome(){
       <button class="xhit" data-adv="tree" aria-label="Ялинка" style="left:3%;top:12%;width:34%;height:58%"></button>
       <button class="xhit" data-adv="window" aria-label="Вікно" style="left:62%;top:15%;width:24%;height:38%"></button>
       <button class="xhit" data-adv="fire" aria-label="Камін" style="left:90%;top:56%;width:10%;height:28%"></button>
-    </div></div>
+    </div><button class="xfsb" data-adv="full" aria-label="Кімната на весь екран"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></button></div>
     <p class="xnow"><b>Томек зараз</b> ${esc(advNow())}</p>
     ${advEnv()}
   </section>`;
@@ -377,8 +377,9 @@ function advPurr(){
   } catch(e){}
 }
 const ADV = {flakes: [], parts: [], gust: 0, burst: 0, ft: 0, run: false, sw: 0, sh: 0, fw: 0, fh: 0};
-function advSize(cv, dims){ const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1; cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr); const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return [r.width, r.height, c]; }
+function advSize(cv, dims){ const r = {width: cv.offsetWidth, height: cv.offsetHeight}, dpr = devicePixelRatio || 1; /* розмір без поворотів і зуму */ cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr); const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return [r.width, r.height, c]; }
 function advMount(){
+  if (advFS && document.querySelectorAll('#xscene').length > 1) advFsClose(true);   /* екран перемалювався, поки була відкрита кімната */
   const sn = document.getElementById('xsnow'), fc = document.getElementById('xfire'); if (!sn || !fc) return;
   [ADV.sw, ADV.sh, ADV.sx] = advSize(sn); [ADV.fw, ADV.fh, ADV.fx] = advSize(fc);
   ADV.flakes = []; ADV.target = 14 + Math.min(advAvail(), 24) * 3;
@@ -434,7 +435,7 @@ function advTick(ts){
   requestAnimationFrame(advTick);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) advWake(); });
-addEventListener('resize', () => { if (document.getElementById('xsnow')) advMount(); });
+addEventListener('resize', () => { if (advFS) advFsLayout(); if (document.getElementById('xsnow')) advMount(); });
 setInterval(() => {
   const sc = document.getElementById('xscene'); if (!sc || document.hidden || !sheetEl.hidden || sc.querySelector('.xbub')) return;
   const p = advCatPos(); advHop(document.getElementById('xcat'), false); if (Math.random() < .5) advBubble(p.x + p.w / 2, p.y, advNight() ? 'Хрр… 💤' : advPick(ADV_IDLE));
@@ -447,6 +448,8 @@ document.addEventListener('click', e => {
   else if (a === 'hang') advHang();
   else if (a === 'list') advList();
   else if (a === 'read'){ const n = +t.dataset.n; if (n >= 0 && n < advReadMax()) advLetter(n, 'read'); }
+  else if (a === 'full') advFull();
+  else if (a === 'fsclose') advFsClose();
   else if (a === 'reset'){ S.advent = {opened: 0}; save(); closeSheet(); render(); }
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(ADV_SLEDGE)); }
@@ -454,3 +457,88 @@ document.addEventListener('click', e => {
   else if (a === 'fire'){ ADV.burst = 40; advBubble(93, 62, advPick(ADV_FIRE)); }
   else if (a === 'window'){ ADV.gust = 4; advHop(document.getElementById('xcat'), false); advBubble(74, 22, advPick(ADV_WIN)); }
 });
+
+/* ── кімната на весь екран ──
+   Сцену не копіюємо, а переносимо в оверлей: так працюють усі тапи, сніг і вогонь.
+   Якщо телефон вертикально, сцена лягає боком — повертати екран у налаштуваннях не треба. */
+let advFS = null;
+const ADV_AR = 1200 / 896, ADV_ZMAX = 3;
+function advFull(){
+  const sc = document.getElementById('xscene'); if (!sc || advFS) return;
+  const ov = document.createElement('div'); ov.className = 'xfs'; ov.id = 'xfs';
+  ov.innerHTML = `<div class="xfst" id="xfst"><div class="xfz" id="xfz"></div><button class="xfx" data-adv="fsclose" aria-label="Закрити"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>${LS.get('trn:fsh', 0) < 2 ? '<p class="xfh">Двічі тапни або розведи пальці, щоб наблизити</p>' : ''}</div>`;
+  LS.set('trn:fsh', LS.get('trn:fsh', 0) + 1);
+  const ph = document.createElement('div'); ph.id = 'xscph'; ph.className = 'xscph'; sc.before(ph);
+  document.body.appendChild(ov); ov.querySelector('#xfz').appendChild(sc); sc.classList.add('full');
+  document.documentElement.classList.add('xfsopen');
+  advFS = {s: 1, tx: 0, ty: 0, rot: false, w: 0, h: 0, p: new Map(), moved: false, tap: 0, tp: null};
+  ov.addEventListener('pointerdown', advFsDown); ov.addEventListener('pointermove', advFsMove);
+  ['pointerup', 'pointercancel'].forEach(ev => ov.addEventListener(ev, advFsUp));
+  ov.addEventListener('click', e => { if (advFS?.moved){ e.stopPropagation(); e.preventDefault(); advFS.moved = false; } }, true);
+  ov.addEventListener('gesturestart', e => e.preventDefault());
+  advFsLayout(); advMount();
+}
+function advFsClose(stale){
+  const ov = document.getElementById('xfs'); if (!ov) { advFS = null; return; }
+  const sc = ov.querySelector('#xscene'), ph = document.getElementById('xscph');
+  if (!stale && sc && ph){ sc.classList.remove('full'); ph.replaceWith(sc); } else ph?.remove();
+  ov.remove(); advFS = null; document.documentElement.classList.remove('xfsopen');
+  if (!stale) advMount();
+}
+function advFsLayout(){
+  const st = document.getElementById('xfst'), z = document.getElementById('xfz'); if (!st || !advFS) return;
+  const W = innerWidth, H = innerHeight, rot = H > W * 1.05;
+  const sw = rot ? H : W, sh = rot ? W : H, pad = 14;
+  st.style.width = sw + 'px'; st.style.height = sh + 'px';
+  st.style.transform = `translate(-50%, -50%)${rot ? ' rotate(90deg)' : ''}`;
+  let w = sw - pad * 2, h = w / ADV_AR; if (h > sh - pad * 2){ h = sh - pad * 2; w = h * ADV_AR; }
+  z.style.width = w + 'px'; z.style.height = h + 'px';
+  Object.assign(advFS, {rot, w, h, s: 1, tx: 0, ty: 0}); advFsApply();
+}
+function advFsApply(){
+  const f = advFS, z = document.getElementById('xfz'); if (!f || !z) return;
+  const mx = (f.s - 1) * f.w / 2, my = (f.s - 1) * f.h / 2;
+  f.tx = Math.max(-mx, Math.min(mx, f.tx)); f.ty = Math.max(-my, Math.min(my, f.ty));
+  z.style.transform = `translate(${f.tx}px, ${f.ty}px) scale(${f.s})`;
+}
+/* точка на екрані → координати сцени від її центру (з урахуванням повороту) */
+function advFsPt(e){ const dx = e.clientX - innerWidth / 2, dy = e.clientY - innerHeight / 2; return advFS.rot ? {x: dy, y: -dx} : {x: dx, y: dy}; }
+function advFsZoom(s2, p, s0 = advFS.s, t0 = {x: advFS.tx, y: advFS.ty}){
+  const f = advFS; s2 = Math.max(1, Math.min(ADV_ZMAX, s2));
+  f.tx = p.x - (p.x - t0.x) * s2 / s0; f.ty = p.y - (p.y - t0.y) * s2 / s0; f.s = s2;
+}
+function advFsDown(e){
+  const f = advFS; if (!f) return; advWake();
+  f.p.set(e.pointerId, advFsPt(e));
+  if (f.p.size === 1){ f.st = {p: advFsPt(e), tx: f.tx, ty: f.ty}; f.moved = false; }
+  if (f.p.size === 2){ const [a, b] = [...f.p.values()]; f.pin = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1, m: {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2}, s: f.s, t: {x: f.tx, y: f.ty}}; f.moved = true; }
+}
+function advFsMove(e){
+  const f = advFS; if (!f || !f.p.has(e.pointerId)) return;
+  f.p.set(e.pointerId, advFsPt(e));
+  if (f.p.size >= 2 && f.pin){
+    const [a, b] = [...f.p.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
+    const s2 = Math.max(1, Math.min(ADV_ZMAX, f.pin.s * d / f.pin.d)), c = {x: (f.pin.m.x - f.pin.t.x) / f.pin.s, y: (f.pin.m.y - f.pin.t.y) / f.pin.s};
+    f.s = s2; f.tx = m.x - c.x * s2; f.ty = m.y - c.y * s2; advFsApply();
+  } else if (f.p.size === 1 && f.st){
+    const q = advFsPt(e), dx = q.x - f.st.p.x, dy = q.y - f.st.p.y;
+    if (Math.hypot(dx, dy) > 8) f.moved = true;
+    if (f.moved && f.s > 1){ f.tx = f.st.tx + dx; f.ty = f.st.ty + dy; advFsApply(); }
+  }
+}
+function advFsUp(e){
+  const f = advFS; if (!f || !f.p.has(e.pointerId)) return;
+  const q = f.p.get(e.pointerId); f.p.delete(e.pointerId);
+  if (f.p.size === 1){ const r = [...f.p.values()][0]; f.st = {p: r, tx: f.tx, ty: f.ty}; f.pin = null; return; }
+  if (f.p.size) return;
+  f.pin = null;
+  if (f.moved) return;
+  /* подвійний тап: наблизити до точки або повернути як було */
+  const now = Date.now();
+  if (now - f.tap < 320 && f.tp && Math.hypot(q.x - f.tp.x, q.y - f.tp.y) < 40){
+    f.tap = 0; const z = document.getElementById('xfz'); z.classList.add('anim');
+    if (f.s > 1.05){ f.s = 1; f.tx = 0; f.ty = 0; } else advFsZoom(2.2, q);
+    advFsApply(); setTimeout(() => z.classList.remove('anim'), 260);
+  } else { f.tap = now; f.tp = q; }
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && advFS) advFsClose(); });
