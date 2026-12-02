@@ -208,7 +208,7 @@ const ADV_CATPOS = {
   sill:   {src:'cat',     x:52.8, y:53.3, w:8.7},
   box:    {src:'tbox',    x:53.5, y:57.6, w:15},
   env:    {src:'tenv',    x:62,   y:68,   w:14},
-  det:    {src:'tdet',    x:27,   y:64.5, w:10},
+  det:    {src:'tdet',    x:30.5, y:66,   w:10},
   sledge: {src:'tsledge', x:37.5, y:55.5, w:24}
 };
 const ADV_NOW = {box:'спить у коробці 💤', env:'приніс лист. Тримає в зубах і чекає'};
@@ -217,7 +217,7 @@ const advNow = () => ADV_NOW[advMode()] || (advOpened() === 0 && advAvail() === 
 const advCatPos = () => ADV_CATPOS[advMode()];
 function advLayer(){
   const n = advOpened(), m = advMode(), c = advCatPos();
-  let h = `<img class="xprop" src="img/advent/mop.webp" alt="" style="left:44.5%;top:59%;width:4.8%">`;
+  let h = '';
   if (n >= 2) h += `<img class="xprop xboard" src="img/advent/board.webp" alt="" style="left:39.3%;top:21.5%;width:10%">`;
   if (n >= 6) h += `<img class="xprop" src="img/advent/gifts.webp" alt="" style="left:17%;top:76%;width:11%">`;
   if (m !== 'sledge') h += `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%;transform:rotate(-5deg)"><img src="img/advent/sledge.webp" alt=""></button>`;
