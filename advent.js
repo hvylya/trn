@@ -214,7 +214,7 @@ const ADV_CATPOS = {
   sill:   {src:'cat',     x:52.8, y:53.3, w:8.7},
   box:    {src:'tbox',    x:53.5, y:57.6, w:15},
   env:    {src:'tenv',    x:62,   y:68,   w:14},
-  det:    {src:'tdet',    x:30.5, y:66,   w:10},
+  det:    {src:'tdet',    x:30.8, y:60.6, w:13},
   sledge: {src:'tsledge', x:37.5, y:55.5, w:24},
   boxw:   {src:'boxcat',  x:-26.38, y:0.893, w:20.656}   /* латка з панорами: кіт у коробці на шафі, лише на весь екран */
 };
