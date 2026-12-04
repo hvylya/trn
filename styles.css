@@ -565,3 +565,4 @@ html.xfsopen, html.xfsopen body{overflow:hidden}
 .xtrip{z-index:4; transform-origin:50% 100%}
 .xtrip[data-adv="treat"]{transform-origin:50% 100%}
 .xtable{filter:drop-shadow(2px 6px 4px rgba(60,35,15,.3))}
+.xstamp.xbellst{width:40px; transform:rotate(-6deg)}
