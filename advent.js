@@ -226,13 +226,65 @@ function advLayer(){
   const n = advOpened(), m = advMode(), c = advCatPos();
   let h = '';
   if (n >= 2 && n < 6) h += `<img class="xprop xboard" src="img/advent/board.webp" alt="" style="left:39.3%;top:21.5%;width:10%">`;
-  if (n >= 6) h += `<img class="xprop xgifts" src="img/advent/gifts.webp" alt="" style="left:16%;top:79.5%;width:12%">`;
+  if (n >= 6) h += `<img class="xprop xgifts" src="img/advent/gifts.webp" alt="" style="left:18.5%;top:80.5%;width:12%">`;
   if (m === 'box') h += `<img class="xprop xmop" src="img/advent/mop.webp" alt="" style="left:-3.2%;top:38.8%;width:12.7%">`;   /* вночі «пульт управління» спирається на шафу (видно на весь екран) */
   if (m !== 'sledge') h += `<button class="xbtn" data-adv="sledge" aria-label="Санчата" style="left:39%;top:70.5%;width:21%${n < 6 ? ';transform:rotate(-5deg)' : ''}"><img src="img/advent/sledge.webp" alt=""></button>`;
   h += `<button class="xbtn xcat" id="xcat" data-adv="cat" aria-label="Томек" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img src="img/advent/${c.src}.webp" alt=""></button>`;
   for (let i = 0; i < n; i++) h += advOrn(i);
+  h += advTripLayer(n);
   return h;
 }
+
+/* ── вікно 2: пробні польоти. Дзвоники Лінчик на полиці, вкусняшки Oksik на столику ── */
+const ADV_TRIP = [
+  {city:'Ротенбург', tn:'Ротенбурзька «сніжка» ❄️'},
+  {city:'Кольмар',   tn:'Ельзаський кугельгопф'},
+  {city:'Відень',    tn:'Віденський Захер 🍰'},
+  {city:'Таллінн',   tn:'Таллінський марципан'},
+  {city:'Брюгге',    tn:'Бельгійські праліне 🍫'},
+  {city:'Рованіемі', tn:'Шматочок зорі ✨'}
+];
+const ADV_BELL_W = [95, 94, 94, 97, 97, 99];          /* ширина спрайтів при висоті 200 */
+const ADV_TREAT = {t1:[160,155], t2:[160,137], t3:[160,122], t4:[160,136], t5:[160,123], t6:[129,126]};
+/* полиця: дошки на y 266 і 348 (з 896), центри дзвоників x 395/455/515 (з 1200), висота дзвоника 60 */
+function advBellPos(i){
+  const h = 60, w = h * ADV_BELL_W[i] / 200, cx = [395, 455, 515][i % 3], base = i < 3 ? 266 : 348;
+  return {x: (cx - w / 2) / 12, y: (base - h) / 8.96, w: w / 12};
+}
+/* столик на передньому плані зліва: x 1.5%, y 66%, ширина 13% (спрайт 243×420) */
+const ADV_TABLE = {x: 0.5, y: 69, w: 17}, ADV_TABLE_H = 17 * (1200 / 896) * 420 / 243;
+const ADV_TIER = [[42, 200, 188], [55, 185, 132], [74, 169, 80]];   /* ярус: ліво/право тарілки й висота поверхні в px спрайта */
+function advTreatPos(i){
+  const tier = ADV_TIER[Math.floor(i / 2)], side = i % 2, k = 't' + (i + 1), [sw, sh] = ADV_TREAT[k];
+  const plate = tier[1] - tier[0], tw = plate * (Math.floor(i / 2) === 2 ? .44 : .42), th = tw * sh / sw;
+  const cx = tier[0] + plate * (side ? .73 : .27), sx = ADV_TABLE.w / 243;
+  return {x: ADV_TABLE.x + (cx - tw / 2) * sx, y: ADV_TABLE.y + (tier[2] - th * .88) / 420 * ADV_TABLE_H, w: tw * sx};
+}
+function advTripLayer(n){
+  if (n < 7) return '';
+  let h = `<img class="xprop xshelf" src="img/advent/shelf.webp" alt="" style="left:28.167%;top:26.786%;width:19.167%">`;
+  h += `<img class="xprop xtable" src="img/advent/table.webp" alt="" style="left:${ADV_TABLE.x}%;top:${ADV_TABLE.y}%;width:${ADV_TABLE.w}%">`;
+  for (let i = 0; i < 6 && i < n - 6; i++){
+    const b = advBellPos(i), t = advTreatPos(i);
+    h += `<button class="xbtn xtrip" data-adv="bell" data-i="${i}" aria-label="Дзвоник: ${ADV_TRIP[i].city}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%"><img src="img/advent/b${i + 1}.webp" alt=""></button>`;
+    h += `<button class="xbtn xtrip" data-adv="treat" data-i="${i}" aria-label="${ADV_TRIP[i].tn}" style="left:${t.x}%;top:${t.y}%;width:${t.w}%"><img src="img/advent/t${i + 1}.webp" alt=""></button>`;
+  }
+  return h;
+}
+function advBell(i){
+  try {
+    advAC = advAC || new (window.AudioContext || window.webkitAudioContext)(); if (advAC.state === 'suspended') advAC.resume();
+    const AC = advAC, t0 = AC.currentTime + .01, f = [1318, 1175, 1568, 1046, 1397, 1760][i] || 1318;
+    const out = AC.createGain(); out.gain.value = .16; out.connect(AC.destination);
+    [[1, 1, 1.6], [2.76, .45, .9], [5.4, .25, .5], [.5, .3, 1.2]].forEach(([m, a, d]) => {
+      const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(a, t0 + .005); g.gain.exponentialRampToValueAtTime(.0008, t0 + d);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + .05);
+    });
+  } catch(e){}
+}
+let advTreatTap = {i: -1, t: 0};
+const ADV_TREAT_P2 = ['Половину я вже перевірив 😼', 'Смачного!', 'Я лише понюхав. Майже.'];
 const advEnvSvg = k => {
   const one = (dx, dy, r) => `<g transform="translate(${dx} ${dy}) rotate(${r} 20 14)"><rect x="1" y="1" width="40" height="27" rx="3" fill="#fffdf8" stroke="#d8bf96"/><path d="M1,3 L21,17 L41,3" fill="none" stroke="#d8bf96"/></g>`;
   let s = ''; if (k > 2) s += one(9, 2, 9); if (k > 1) s += one(5, 5, -7);
@@ -463,6 +515,14 @@ document.addEventListener('click', e => {
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(advOpened() >= 6 ? ADV_SLEDGE_OK : ADV_SLEDGE)); }
   else if (a === 'tree'){ const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
+  else if (a === 'bell'){ const i = +t.dataset.i, p = advBellPos(i); advBell(i); if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-14deg'}, {rotate: '11deg'}, {rotate: '-7deg'}, {rotate: '4deg'}, {rotate: '0deg'}], {duration: 900, easing: 'ease-out'}); advBubble(p.x + p.w / 2, p.y, `${ADV_TRIP[i].city} 🔔`); }
+  else if (a === 'treat'){
+    const i = +t.dataset.i, p = advTreatPos(i), now = Date.now(), again = advTreatTap.i === i && now - advTreatTap.t < 8000;
+    advTreatTap = again ? {i: -1, t: 0} : {i, t: now};
+    const say = !again ? ADV_TRIP[i].tn : person === 'p2' ? advPick(ADV_TREAT_P2) : person === 'p3' ? 'Це для Oksik. Не чіпати 😼' : 'Твій сувенір у листі 😉';
+    if (!advStill()) t.animate([{translate: '0 0'}, {translate: '0 -4px'}, {translate: '0 0'}], {duration: 300});
+    advBubble(p.x + p.w / 2, p.y, say);
+  }
   else if (a === 'box'){ advBubble(-15.7, 6, advPick(ADV_BOX)); }
   else if (a === 'fire'){ ADV.burst = 40; advBubble(advFS ? 100.5 : 93, 62, advPick(ADV_FIRE)); }
   else if (a === 'window'){ ADV.gust = 4; advHop(document.getElementById('xcat'), false); advBubble(74, 22, advPick(ADV_WIN)); }
