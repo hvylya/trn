@@ -67,7 +67,7 @@ const ADV_L = {
 "Сьогодні я злітав у Таллінн. Там на ратуші вже майже п'ятсот років стоїть флюгер Старий Томас, охоронець міста. Томас і Томек, чуєш? Ми тезки 😼",
 "Кажуть, дітям у Таллінні досі розповідають, шо Томас згори дивиться, як вони себе поводять. Зовсім як я з шафи.",
 "А ще там є вежа, яка називається «Зазирни на кухню», бо з неї колись було видно кухні сусідніх будинків. Я одразу згадав, хто в нас стояв у засідці на кухні 😏",
-"Дзвоник з Таллінна мідний і дуже гарно блищить. Як ти 🔔"
+"Дзвоник з Таллінна мідний і гарно сяє. Як ти 🔔"
 ],
 [
 "Привіт, мамо!",
@@ -368,7 +368,7 @@ const ADV_BELL_W = [95, 94, 94, 97, 97, 99];          /* ширина спрай
 const ADV_TREAT = {t1:[160,155], t2:[160,137], t3:[160,122], t4:[160,136], t5:[160,123], t6:[129,126]};
 /* полиця: дошки на y 266 і 348 (з 896), центри дзвоників x 395/455/515 (з 1200), висота дзвоника 60 */
 function advBellPos(i){
-  const h = 60, w = h * ADV_BELL_W[i] / 200, cx = [395, 455, 515][i % 3], base = i < 3 ? 266 : 348;
+  const h = 60, w = h * ADV_BELL_W[i] / 200, cx = [405, 455, 505][i % 3], base = i < 3 ? 266 : 348;
   return {x: (cx - w / 2) / 12, y: (base - h) / 8.96, w: w / 12};
 }
 /* столик на передньому плані зліва: x 1.5%, y 66%, ширина 13% (спрайт 243×420) */
@@ -404,20 +404,50 @@ function advBell(i){
   } catch(e){}
 }
 let advTreatTap = {i: -1, t: 0};
-/* «ням-ням»: два короткі м'які «ковтки» */
+/* «ням»: м'яке «мм» → «ня» → «м» з легким «плям» у кінці (голосові форманти) */
 function advYum(){
   try {
     advAC = advAC || new (window.AudioContext || window.webkitAudioContext)(); if (advAC.state === 'suspended') advAC.resume();
-    const AC = advAC, out = AC.createGain(); out.gain.value = .28; out.connect(AC.destination);
-    const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; lp.Q.value = 3; lp.connect(out);
-    [0, .17].forEach((dt, k) => {
-      const t0 = AC.currentTime + .01 + dt, o = AC.createOscillator(), g = AC.createGain();
-      o.type = 'triangle'; o.frequency.setValueAtTime(k ? 360 : 420, t0); o.frequency.exponentialRampToValueAtTime(k ? 190 : 230, t0 + .11);
-      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + .015); g.gain.exponentialRampToValueAtTime(.001, t0 + .12);
-      o.connect(g); g.connect(lp); o.start(t0); o.stop(t0 + .14);
-    });
+    const AC = advAC, t0 = AC.currentTime + .02, out = AC.createGain(); out.gain.value = .5; out.connect(AC.destination);
+    const src = AC.createOscillator(); src.type = 'sawtooth';
+    src.frequency.setValueAtTime(330, t0); src.frequency.linearRampToValueAtTime(390, t0 + .1); src.frequency.linearRampToValueAtTime(300, t0 + .3);
+    const f1 = AC.createBiquadFilter(), f2 = AC.createBiquadFilter(); f1.type = f2.type = 'bandpass'; f1.Q.value = 6; f2.Q.value = 8;
+    /* «н/м» — закритий звук, «я» — відкритий: F1 300→750→300, F2 2000→1300→1000 */
+    f1.frequency.setValueAtTime(300, t0); f1.frequency.linearRampToValueAtTime(750, t0 + .09); f1.frequency.setValueAtTime(750, t0 + .17); f1.frequency.linearRampToValueAtTime(280, t0 + .26);
+    f2.frequency.setValueAtTime(2000, t0); f2.frequency.linearRampToValueAtTime(1300, t0 + .09); f2.frequency.linearRampToValueAtTime(1000, t0 + .26);
+    const g1 = AC.createGain(), g2 = AC.createGain(); g1.gain.value = 1; g2.gain.value = .45;
+    const env = AC.createGain(), e = env.gain; e.setValueAtTime(0, t0); e.linearRampToValueAtTime(.35, t0 + .03); e.linearRampToValueAtTime(1, t0 + .1);
+    e.setValueAtTime(1, t0 + .17); e.linearRampToValueAtTime(.3, t0 + .25); e.exponentialRampToValueAtTime(.001, t0 + .36);
+    src.connect(f1); src.connect(f2); f1.connect(g1); f2.connect(g2); g1.connect(env); g2.connect(env); env.connect(out);
+    src.start(t0); src.stop(t0 + .4);
+    /* «плям»: м'який клац губами */
+    const n = AC.createBufferSource(), b = AC.createBuffer(1, AC.sampleRate * .03, AC.sampleRate), d = b.getChannelData(0);
+    for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 3);
+    const nl = AC.createBiquadFilter(); nl.type = 'lowpass'; nl.frequency.value = 1400; const ng = AC.createGain(); ng.gain.value = .5;
+    n.buffer = b; n.connect(nl); nl.connect(ng); ng.connect(out); n.start(t0 + .3);
   } catch(e){}
 }
+/* поява сувенірів: 7-го спершу полиця й столик, потім дзвоник і вкусняшка */
+function advTripHide(k, first){
+  const q = sel => document.querySelector(sel);
+  [q(`[data-adv="bell"][data-i="${k}"]`), q(`[data-adv="treat"][data-i="${k}"]`)].forEach(el => { if (el) el.style.opacity = 0; });
+  if (first) ['.xshelf', '.xtable'].forEach(c => { const el = q(c); if (el) el.style.opacity = 0; });
+}
+function advTripShow(k){
+  const q = sel => document.querySelector(sel);
+  const furn = [q('.xshelf'), q('.xtable')].filter(el => el && el.style.opacity === '0');
+  furn.forEach(el => el.animate([{opacity: 0, transform: 'translateY(-6px)'}, {opacity: 1, transform: 'none'}], {duration: 500, easing: 'ease-out'}).finished.then(() => el.style.opacity = ''));
+  setTimeout(() => {
+    [q(`[data-adv="bell"][data-i="${k}"]`), q(`[data-adv="treat"][data-i="${k}"]`)].forEach(el => {
+      if (!el) return;
+      el.animate([{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, transform: 'scale(1.15)', offset: .7}, {opacity: 1, transform: 'none'}], {duration: 450, easing: 'ease-out'}).finished.then(() => el.style.opacity = '');
+      const b = advTripCenter(el); if (b) advGlitter(b.x, b.y);
+    });
+  }, furn.length ? 450 : 0);
+}
+function advTripCenter(el){ const l = parseFloat(el.style.left), t = parseFloat(el.style.top), w = parseFloat(el.style.width); return isNaN(l) ? null : {x: l + w / 2, y: t + 2}; }
+/* картинки сувенірів підвантажуємо заздалегідь, щоб полиця не запізнювалась */
+(function advPreload(){ try { ['shelf', 'table', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 't1', 't2', 't3', 't4', 't5', 't6'].forEach(f => { const im = new Image(); im.src = `img/advent/${f}.webp`; }); } catch(e){} })();
 const ADV_TREAT_P2 = ['Половину я вже перевірив 😼', 'Смачного!', 'Я лише понюхав. Майже.'];
 const advEnvSvg = k => {
   const one = (dx, dy, r) => `<g transform="translate(${dx} ${dy}) rotate(${r} 20 14)"><rect x="1" y="1" width="40" height="27" rx="3" fill="#fffdf8" stroke="#d8bf96"/><path d="M1,3 L21,17 L41,3" fill="none" stroke="#d8bf96"/></g>`;
@@ -467,7 +497,7 @@ function advLetter(i, mode){
   openSheet(`<div class="xletter">
     <div class="xlh"><div class="xava"><img src="img/advent/cat.webp" alt=""></div><div><small>${i + 1} грудня · лист ${i + 1} з 24</small><b>${esc(ADV_TITLES[i] || '')}</b></div></div>
     <div class="xtext">${L.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-    <div class="xsignrow"><img class="xstamp${i >= 6 ? ' xbellst' : ''}" src="img/advent/${i >= 6 ? 'b' + (i - 5) : 's' + (i === 5 && person !== 'p2' ? 3 : i + 1)}.webp" alt=""><div class="xsign">${esc(ADV_SIGN[person])}</div></div>${nav}</div>`);
+    <div class="xsignrow"><img class="xstamp${i >= 6 ? ' xbellst' : ''}" src="img/advent/${i >= 6 ? (person === 'p2' ? 't' : 'b') + (i - 5) : 's' + (i === 5 && person !== 'p2' ? 3 : i + 1)}.webp" alt=""><div class="xsign">${esc(ADV_SIGN[person])}</div></div>${nav}</div>`);
   sheetEl.firstElementChild.classList.add('paper');
 }
 function advList(){
@@ -483,6 +513,7 @@ function advHang(){
   closeSheet();
   const i = advOpened(); S.advent = {opened: i + 1}; save(); render();
   const img = document.querySelector(`#xlay img[data-i="${i}"]`), sc = document.getElementById('xzoom');
+  if (i >= 6) advTripHide(i - 6, i === 6);
   const after = () => { if (advAvail() - advOpened() > 0) setTimeout(() => advLetter(advOpened(), 'new'), 700); };
   if (!img || !sc || advStill()){ after(); return; }
   document.getElementById('xscene').scrollIntoView({block: 'nearest', behavior: 'smooth'});
@@ -501,6 +532,7 @@ function advHang(){
     document.getElementById('xlay')?.appendChild(sp); setTimeout(() => sp.remove(), 950);
     advGlitter(tx, ty + 1);
     if (i + 1 === 6 || i + 1 === 24) setTimeout(advConfetti, 250);
+    if (i >= 6) advTripShow(i - 6);
     advHop(document.getElementById('xcat'), false); after();
   });
 }
@@ -649,7 +681,7 @@ document.addEventListener('click', e => {
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(advOpened() >= 6 ? ADV_SLEDGE_OK : ADV_SLEDGE)); }
   else if (a === 'tree'){ const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
-  else if (a === 'bell'){ const i = +t.dataset.i, p = advBellPos(i); advBell(i); if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-14deg'}, {rotate: '11deg'}, {rotate: '-7deg'}, {rotate: '4deg'}, {rotate: '0deg'}], {duration: 900, easing: 'ease-out'}); advBubble(p.x + p.w / 2, p.y, `${ADV_TRIP[i].city} 🔔`); }
+  else if (a === 'bell'){ const i = +t.dataset.i, p = advBellPos(i); advBell(i); if (!advStill()) t.animate([{transform: 'none'}, {transform: 'scale(1.28) rotate(-12deg)', offset: .2}, {transform: 'scale(1.28) rotate(10deg)', offset: .45}, {transform: 'scale(1.2) rotate(-6deg)', offset: .7}, {transform: 'none'}], {duration: 950, easing: 'ease-out'}); advBubble(p.x + p.w / 2, p.y, `${ADV_TRIP[i].city} 🔔`); }
   else if (a === 'treat'){
     const i = +t.dataset.i, p = advTreatPos(i), now = Date.now(), again = advTreatTap.i === i && now - advTreatTap.t < 8000;
     advTreatTap = again ? {i: -1, t: 0} : {i, t: now};
