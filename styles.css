@@ -575,3 +575,15 @@ html.xfsopen, html.xfsopen body{overflow:hidden}
 .xch small{display:block; font-size:13px; opacity:.75}
 .xch b{display:block; font-size:20px; line-height:1.2; margin-top:2px}
 .xcard p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:17px; line-height:1.55; margin:0 0 16px}
+/* 14-те: кіт за вікном — живе в склі, рамка вікна поверх нього */
+.xwin{position:absolute; overflow:hidden; pointer-events:none; clip-path:polygon(0.6% 100%, 0.6% 75%, 5.5% 46.7%, 12.9% 25.8%, 21% 15%, 33.9% 6.7%, 49.7% 3.3%, 66.1% 6.7%, 79% 16.7%, 87.1% 28.3%, 94.2% 46.7%, 99% 75%, 99% 100%)}
+.xwcat{position:absolute; transform:translateY(var(--down))}
+.xwcat.xup{transform:none}
+.xwcat img{display:block; width:100%; max-width:none}
+.xeye{position:absolute; width:12%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(255,222,120,.9) 0 26%, rgba(255,190,70,.4) 50%, transparent 70%); animation:xeyeglow 2.6s ease-in-out infinite}
+@keyframes xeyeglow{0%,100%{opacity:.75} 50%{opacity:1}}
+.xwcat.xup .xeye{background:none; animation:none}
+.xwcat.blink .xeye{width:10%; aspect-ratio:1.4; background:radial-gradient(ellipse, #1b1a1f 0 60%, transparent 64%); transform:translate(-50%,-50%) scaleY(0); animation:xblink 3.6s ease-in-out infinite}
+@keyframes xblink{0%,84%,100%{transform:translate(-50%,-50%) scaleY(0)} 90%{transform:translate(-50%,-50%) scaleY(1)}}
+.xpaws{position:absolute; fill:rgba(40,56,98,.5); pointer-events:none}
+.xlay [data-adv="guest"], .xlay [data-adv="gcard"]{z-index:3}
