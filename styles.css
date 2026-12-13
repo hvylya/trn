@@ -566,3 +566,12 @@ html.xfsopen, html.xfsopen body{overflow:hidden}
 .xtrip[data-adv="treat"]{transform-origin:50% 100%}
 .xtable{filter:drop-shadow(2px 6px 4px rgba(60,35,15,.3))}
 .xstamp.xbellst{width:40px; transform:rotate(-6deg)}
+/* вікно 3: гість дня і його картка */
+.xlay .xguest{transform-origin:50% 100%}
+.xlay > .xguest img{transform-origin:50% 100%}
+.xcard{padding:4px 8px 4px}
+.xch{display:flex; align-items:center; gap:14px; margin:4px 0 12px}
+.xch img{width:76px; height:76px; object-fit:contain; flex:none; filter:drop-shadow(0 2px 3px rgba(80,40,20,.25))}
+.xch small{display:block; font-size:13px; opacity:.75}
+.xch b{display:block; font-size:20px; line-height:1.2; margin-top:2px}
+.xcard p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:17px; line-height:1.55; margin:0 0 16px}
