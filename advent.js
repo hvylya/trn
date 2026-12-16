@@ -102,6 +102,26 @@ const ADV_L = {
 "Я пішов по сліду, як справжній детектив. Гість маленький, біленький, у червоних цяточках, і прилетів аж зі Сходу. Дуже ввічливий, но сором'язливий. Шукай там, де світиться 🏮",
 "Бажаю тобі тиждень, як цей гість: легкий, солодкий і з ягідкою зверху 🍓",
 "Завтра прийде хтось дерев'яний, але дуже добрий 🪵"
+],
+[
+"Привіт, мамо!",
+"Вночі біля мене хтось тихенько тупотів на чотирьох паличках 🪵 Я думав, це стілець вирішив прогулятись. А це гість! Дерев'яний, у червоній шапочці, і всміхається так, шо й сам починаєш.",
+"Він змерз з дороги, тож я вкрив його пледом і сховав. Шукай там, де я сиджу 🛷",
+"Кажуть, хто взимку про когось подбав, до того добро повертається з горочкою. Тож тобі, мамо, ціла гора 🤍",
+"Завтра чекаю когось солом'яного 🌾"
+],
+[
+"Привіт, мамо!",
+"Вночі зашаруділо, наче хтось ходить по сіну 🌾 Я визирнув, а там гість: солом'яний, з червоними стрічками й закрученими ріжками. Маленький, но поважний.",
+"Біля каміна він трохи нервує, тож я сховав його подалі від вогню. Шукай там, де живуть книжки 📚",
+"Кажуть, солома в хаті на свята – до достатку. Хай у тебе весь рік буде всього вдосталь, як соломинок у цьому гостеві 🤍",
+"Завтра гість, який уже давно тут. Просто ти його не помічаєш 👀"
+],
+[
+"Привіт, мамо!",
+"Сьогодні гість не прийшов. Бо він уже тут з 8 грудня! Висить собі на ялинці, зелененький, скляний і дуже скромний 🎄 Шукай зелене серед зеленого 👀",
+"А ще третє завдання Санти виконано ✅ Я обійшов увесь світ і зрозумів: найтепліше вдома. Особливо там, де ти 🤍",
+"Завтра Санта дасть останнє завдання. Кажуть, найважливіше 🎅"
 ]
 ],
 "p2": [
@@ -199,6 +219,27 @@ const ADV_L = {
 "Слід привів до гостя зі Сходу. Він летів через пів світу, тож тепер трохи сором'язливий. Шукай там, де світиться 🏮",
 "Перший шматочок я відклав тобі. Не питай, чого він трохи менший 😼 А якшо серйозно, ти заслуговуєш на цілий торт. І не тіки сьогодні 🤍",
 "Завтра прийде хтось дерев'яний, але дуже добрий 🪵"
+],
+[
+"Мрр, привіт, Oksik 🐾",
+"Вночі хтось тупотів по підлозі на чотирьох паличках 🪵 Я приготувався до бою. А це гість: дерев'яний, у червоній шапочці й з такою усмішкою, шо битись якось незручно.",
+"Він змерз з дороги, тож я вкрив його пледом і сховав. Шукай там, де я сиджу 🛷",
+"Каже, шо вдома його на свята б'ють палицями, і йому це подобається. Я вирішив не уточнювати 😼 До речі, у нас з тобою теж є схожа традиція 😉 Тіки з мене замість цукерок сиплеться шерсть. Зате від щирого серця 🤍",
+"Завтра чекаю когось солом'яного 🌾"
+],
+[
+"Мрр, привіт, Oksik 🐾",
+"Вночі зашаруділо, наче хтось ходить по сіну 🌾 Гість солом'яний, з ріжками й червоними стрічками. Каже, шо вдома на нього постійно хтось полює з сірниками.",
+"Тож я поставив його подалі від каміна і став на варту. Шукай там, де живуть книжки 📚",
+"Він питав, хто в нас командує пожежною охороною. Я, звісно. А ти в мене заступниця: відповідаєш за обійми й пледи 😼🤍",
+"Завтра гість, який уже давно тут. Просто ти його не помічаєш 👀"
+],
+[
+"Мрр, привіт, Oksik 🐾",
+"Сьогодні гість не прийшов. Бо він уже тут з 8 грудня! Висить на ялинці й ховається так, шо я сам шукав його пів ночі 🎄",
+"Він зелений, скляний і родом нібито з Німеччини. Нібито, бо історія в нього складна. Шукай зелене серед зеленого 👀",
+"Третє завдання Санти виконано ✅ Я обійшов увесь світ: бачив курку замість індички, цапа під охороною і колоду, яку лупцюють палицями. І зрозумів: найтепліше вдома. Особливо коли ти поруч 🤍",
+"Завтра Санта дасть останнє завдання. Кажуть, найважливіше 🎅"
 ]
 ],
 "p1": [
@@ -291,23 +332,44 @@ const ADV_L = {
 "Слід привів до гостя зі Сходу. Він летів через пів світу, тож тепер трохи сором'язливий. Шукай там, де світиться 🏮",
 "Перший шматочок я відклав тобі. Ну, як відклав… понюхав і відклав 😼 А якшо серйозно, ти стільки всього тримаєш на собі, шо тобі положений цілий торт. З полуничкою 🤍",
 "Завтра прийде хтось дерев'яний, але дуже добрий 🪵"
+],
+[
+"Привіт, Kotyk!",
+"Вночі хтось тупотів по підлозі на чотирьох паличках 🪵 Я приготувався до бою. А це гість: дерев'яний, у червоній шапочці й усміхнений.",
+"Він змерз з дороги, тож я вкрив його пледом і сховав. Шукай там, де я сиджу 🛷",
+"Каже, шо вдома його на свята б'ють палицями, і йому це подобається. Я вирішив не уточнювати 😼 А ти в нас головна по традиціях: без тебе не було б ні ялинки, ні шапок на дверях горища 🤍",
+"Завтра чекаю когось солом'яного 🌾"
+],
+[
+"Привіт, Kotyk!",
+"Вночі зашаруділо, наче хтось ходить по сіну 🌾 Гість солом'яний, з ріжками й червоними стрічками. Каже, шо вдома на нього постійно хтось полює з сірниками.",
+"Тож я поставив його подалі від каміна і став на варту. Шукай там, де живуть книжки 📚",
+"Я тут начальник пожежної охорони. А ти головний інженер: усе в цьому домі працює, бо ти його налаштувала. Навіть цей календар 😼🤍",
+"Завтра гість, який уже давно тут. Просто ти його не помічаєш 👀"
+],
+[
+"Привіт, Kotyk!",
+"Сьогодні гість не прийшов. Бо він уже тут з 8 грудня! Висить на ялинці й ховається так, шо я сам шукав його пів ночі 🎄",
+"Він зелений, скляний і родом нібито з Німеччини. Нібито, бо історія в нього складна. Шукай зелене серед зеленого 👀",
+"Третє завдання Санти виконано ✅ Я обійшов увесь світ і зрозумів: найтепліше вдома. А вдома тепло, бо ти його таким робиш 🤍",
+"Завтра Санта дасть останнє завдання. Кажуть, найважливіше 🎅"
 ]
 ]
 };
-const ADV_TEST = false;
+const ADV_TEST = false;   /* true: усі написані листи доступні, а тест починається з сьогоднішнього листа (попередні дні вважаються відкритими) */
 const ADV_Y = 2026;
 const ADV_START = new Date(ADV_Y, 10, 30, 22, 0);       /* 30 листопада, 22:00 */
 const ADV_END = new Date(ADV_Y + 1, 0, 1, 0, 0);        /* до Нового року */
 const advUnlock = k => new Date(ADV_Y, 11, k, 5, 0);      /* лист k — k грудня о 5:00 */
 const ADV_TITLES = ['Пробне завдання', 'Справа відкрита', 'Місце події', 'Допит свідка №1', 'Допит свідка №2', 'Справу закрито',
   'Політ №1. Ротенбург', 'Політ №2. Кольмар', 'Політ №3. Відень', 'Політ №4. Таллінн', 'Політ №5. Брюгге', 'Політ №6. Рованіемі',
-  'Метля знайшлась', 'Хтось за вікном', 'Солодкий гість'];
+  'Метля знайшлась', 'Хтось за вікном', 'Солодкий гість', 'Гість на паличках', 'Солом\'яний гість', 'Гість, який завжди був тут'];
 const ADV_SIGN = {p1: 'Твій Томек 🐾', p2: 'Твій Томек 🐾', p3: 'Твій пиріжечок Томек 🐾'};
 /* точки на гілках у пікселях оригіналу 1200×896 і порядок іграшок */
 const ADV_SPOT = [[215,205],[245,262],[182,268],[150,330],[222,320],[290,335],[120,402],[192,392],[262,405],[330,410],[95,470],[160,465],[232,478],[300,468],[365,482],[70,548],[138,540],[208,556],[280,546],[350,552],[405,566],[115,612],[330,618],[230,600]];
-const ADV_SPR = ['o0','o1','o2','o10','o25','o6','o24','o20','o22','o23','o26','o19','g13','g14','g15','o13','o8','o17','o18','o0','o1','o2','o15','o12'];
+const ADV_SPR = ['o0','o1','o2','o10','o25','o6','o24','o20','o22','o23','o26','o19','g13','g14','g15','g16','g17','g18','o18','o0','o1','o2','o15','o12'];
 const ADV_TALL = ['o8','o9','o13','o17'];
-const ADV_OW = {o19:60, o20:51, o21:71, o22:88, o23:64, o24:84, o25:66, o26:71, g13:78, g14:58, g15:94};   /* ретро-іграшки: ширина при висоті 110, щоб висота була як у куль */
+const ADV_OW = {o19:60, o20:51, o21:71, o22:88, o23:64, o24:84, o25:66, o26:71, g13:78, g14:58, g15:94, g16:111, g17:67, g18:88};   /* ретро-іграшки: ширина при висоті 110, щоб висота була як у куль */
 /* де Томек і що робить – за останнім відкритим листом */
 const ADV_POSE = [
   {x:52.8, y:53.3, w:8.7, now:'чергує на підвіконні: раптом Санта проїде'},
@@ -325,7 +387,10 @@ const ADV_POSE = [
   {now:'здав звіт Санті й думає, де метля'},
   {now:'знайшов метлю і чекає гостей'},
   {now:'досі визирає у вікно: раптом дядько повернеться'},
-  {now:'облизується. Каже, шо тортик тут ні до чого'}
+  {now:'облизується. Каже, шо тортик тут ні до чого'},
+  {now:'рахує цукерки. Каже, шо всі на місці'},
+  {now:'на варті. Сірники сховав'},
+  {now:'обійшов світ і радий, шо вдома'}
 ];
 const ADV_SAY = {
   all: ['Мур.', 'Гладь 😌', 'Я не важкий 😾', 'Літерка «В»?', 'Метлю дасте?', 'Я булочка 🥐', 'Їсти? 🐟'],
@@ -381,7 +446,9 @@ function advNextLabel(){
   const tm = new Date(t); tm.setDate(t.getDate() + 1);
   return u.toDateString() === tm.toDateString() ? 'завтра о 5:00' : `${u.getDate()} грудня о 5:00`;
 }
-function advOpened(){ return Math.min((S && S.advent && S.advent.opened) || 0, advAvail()); }
+/* у тесті дні до сьогоднішнього вважаються відкритими: тестуємо з сьогоднішнього листа, а не з 1 грудня */
+function advTestBase(){ return ADV_TEST ? Math.max(0, Math.min(advCal() - 1, (ADV_L[person] || []).length)) : 0; }
+function advOpened(){ return Math.min(Math.max((S && S.advent && S.advent.opened) || 0, advTestBase()), advAvail()); }
 const advPose = () => ADV_POSE[Math.min(advOpened(), ADV_POSE.length - 1)];
 const advPct = (x, y) => [x / 12, y / 8.96];
 
@@ -396,7 +463,7 @@ const advReadMax = () => advEnded() ? advAvail() : advOpened(); /* після с
 function advMode(){
   const n = advOpened();
   if (advNight()) return 'box';
-  if (advAvail() - n > 0 && !advHunt() && (!ADV_TEST || n === 0)) return 'env';
+  if (advAvail() - n > 0 && !advHunt() && (!ADV_TEST || n === advTestBase())) return 'env';
   if (n >= 6) return 'sledge';
   if (n >= 2) return 'det';
   return 'sill';
@@ -562,34 +629,81 @@ const ADV_GUEST = {
       p3: 'У Японії на Різдво їдять полуничний тортик. Червоне з білим там здавна вважають щасливим поєднанням, як на їхньому прапорі, а червоне ще й відганяє злих духів. Тож такий тортик на свята приносить щастя 🍓',
       p2: 'У Японії на Різдво стоять у чергах… по смажену курку з фастфуду. Усе почалося 1974 року з фрази іноземця, який не знайшов індички. Тепер святкову курку замовляють ще з листопада. А на десерт полуничний тортик. Тобто я 😼'
     }
+  },
+  15: {
+    spr: 'g16', big: 'g16cov', open: 'g16big', btn: 'Шукати гостя', wait: 'Гість десь у кімнаті 🔍', now: 'гріє гостя, але нікому не каже',
+    hide: {x: 50.5, y: 64.5, w: 12, r: 0}, show: {x: 64, y: 69, w: 15, r: 0},   /* за санчатами: видно лише шапочку */
+    hit: {x: 54, y: 61, w: 8, h: 11},
+    taps: {n: 3, fx: 'knock', first: 'Стукни його! 🥢', done: 'Ось це гостинність! 🍬', candy: ['g16c1', 'g16c2', 'g16c3', 'g16c4']},
+    hints: ['Біля санчат 👀', 'Видно червону шапочку'],
+    tag: 'Тіо з Каталонії 🪵', flag: '🇪🇸', from: 'Гість з Каталонії', title: 'Колода Тіо',
+    text: {
+      p3: 'У Каталонії з 8 грудня в домі живе колода Тіо. Її щодня годують і вкривають пледом, шоб не змерзла. А на Святвечір співають пісеньку, легенько стукають паличками, і з-під пледу з\'являються солодощі й подарунки 🍬 Повне ім\'я колоди Caga Tió. Як перекладається, краще не питай. Скажу тіки, шо цукерки вона дістає не з кишені 😼',
+      p2: 'Три тижні Тіо їсть горіхи й спить під пледом, а на Святвечір діти лупцюють його палицями з піснею. Пісня чемно просить: оселедців не треба, давай туррони. Повне ім\'я колоди Caga Tió, і пристойно я його не перекладу 😼'
+    }
+  },
+  16: {
+    spr: 'g17', big: 'g17big', btn: 'Шукати гостя', wait: 'Гість десь у кімнаті 🔍', now: 'охороняє гостя від сірників 🧯',
+    hide: {x: 88, y: 74.4, w: 4.4, r: 0}, show: {x: 80.5, y: 74, w: 9, r: 0},
+    occ: {src: 'occ_bench', x: 87, y: 76.786, w: 7.167},               /* камінна лава біля книжкової полиці */
+    hit: {x: 86, y: 72, w: 8, h: 9},
+    taps: {n: 2, fx: 'wobble', lines: ['Не підпалювати! 🔥🚫', 'Я на посту 🧯']},
+    hints: ['Там, де книжки 👀', 'Між книжками внизу'],
+    tag: 'Цапик зі Швеції 🌾', flag: '🇸🇪', from: 'Гість зі Швеції', title: 'Солом\'яний цапик',
+    text: {
+      p3: 'У Швеції цапик – один з найдавніших різдвяних символів. Ще до Санти подарунки приносив саме він. А його історія, кажуть, іде від цапів, які возили колісницю бога грому Тора. Тепер солом\'яного цапика з червоними стрічками вішають на ялинку 🌾',
+      p2: 'У шведському місті Євле з 1966 року на площі ставлять велетенського солом\'яного цапа. Першого збудував начальник пожежної частини, і в новорічну ніч цапа спалили. Відтоді на нього нападали понад 30 разів, і це вже окрема «традиція». Тому я свого охороняю 🧯'
+    }
+  },
+  17: {
+    kind: 'tree', orn: 7, spr: 'g18', big: 'o20', btn: 'Шукати гостя', wait: 'Гість десь у кімнаті 🔍', now: 'загадково дивиться на ялинку',
+    show: {x: 14.5, y: 43.75, w: 3}, hang: 'Повісити кульку', found: 'Ти перша відкриваєш подарунки! 🎁',
+    hints: ['На ялинці 👀', 'Зелене серед зеленого'],
+    tag: 'Кулька з Лауші ✨', flag: '🇩🇪', from: 'Гість з Німеччини', title: 'Скляний огірок',
+    text: {
+      p3: 'Кажуть, хто першим знайде на ялинці скляний огірок, той першим відкриває подарунки і весь рік буде щасливий 🥒 А ти знайшла! На згадку гість лишає кульку з Лауші. Саме там, у Німеччині, колись видули перші скляні ялинкові іграшки ✨',
+      p2: 'В Америці огірок на ялинці називають німецькою традицією. А в Німеччині про неї не чули 91% людей. Зате справжня німецька історія поруч: 1847 року бідний склодув з Лауші не мав грошей на яблука й горіхи для ялинки і видув їх зі скла. Так з\'явились скляні іграшки. Одну таку кульку гість лишив тобі 🎄'
+    }
   }
 };
 let advHintK = 0, advOrnLast = {i: -1, t: 0};
+/* у повному екрані не перемальовуємо весь екран (інакше він закривається) — лише шар кімнати; решту оновимо, коли кімнату закриють */
+function advRefresh(){ if (advFS){ advRelayer(); advFS.dirty = true; } else render(); }
 /* гість, якого зараз шукають: лист відкрито кнопкою «Шукати», іграшку ще не повішено */
 function advHunt(){ const n = advOpened(); return S && S.advent && S.advent.hunt === n && n < advAvail() ? ADV_GUEST[n] || null : null; }
 const advFound = () => !!(advHunt() && S.advent.found);
 function advGuestLayer(){
   const g = advHunt(); if (!g) return '';
   if (g.kind === 'win') return advWinLayer(g, advFound());
-  const src = g.bite && S.advent.bit ? g.bite : g.big || g.spr;
-  if (advFound()) return `<button class="xbtn xguest" data-adv="gcard" aria-label="${esc(g.title)}" style="left:${g.show.x}%;top:${g.show.y}%;width:${g.show.w}%"><img src="img/advent/${src}.webp" alt="" style="transform:rotate(${g.show.r}deg)"></button>`;
+  if (g.kind === 'tree') return '';   /* гість уже висить на ялинці */
+  const k = S.advent.taps || 0;
+  const src = g.bite && S.advent.bit ? g.bite : g.open && g.taps && k >= g.taps.n ? g.open : g.big || g.spr;
+  const candy = g.taps && g.taps.candy ? g.taps.candy.slice(0, k).map((c, j) => { const [ox, oy] = ADV_CANDY[j]; return `<img class="xprop xcandy" src="img/advent/${c}.webp" alt="" style="left:${g.show.x + ox}%;top:${g.show.y + oy}%;width:4%">`; }).join('') : '';
+  if (advFound()) return candy + `<button class="xbtn xguest" data-adv="gcard" aria-label="${esc(g.title)}" style="left:${g.show.x}%;top:${g.show.y}%;width:${g.show.w}%"><img src="img/advent/${src}.webp" alt="" style="transform:rotate(${g.show.r}deg)"></button>`;
   return `<img class="xprop xguest" src="img/advent/${src}.webp" alt="" style="left:${g.hide.x}%;top:${g.hide.y}%;width:${g.hide.w}%;transform:rotate(${g.hide.r}deg)">`
-    + `<img class="xprop xocc" src="img/advent/${g.occ.src}.webp" alt="" style="left:${g.occ.x}%;top:${g.occ.y}%;width:${g.occ.w}%">`
+    + (g.occ ? `<img class="xprop xocc" src="img/advent/${g.occ.src}.webp" alt="" style="left:${g.occ.x}%;top:${g.occ.y}%;width:${g.occ.w}%">` : '')
     + `<button class="xhit" data-adv="guest" aria-label="Схованка" style="left:${g.hit.x}%;top:${g.hit.y}%;width:${g.hit.w}%;height:${g.hit.h}%"></button>`;
 }
 function advHuntStart(){
   const n = advOpened(); if (!ADV_GUEST[n]) return;
   if (!(S.advent && S.advent.hunt === n)){ S.advent = {opened: n, hunt: n}; save(); }
-  closeSheet(); render(); advHintK = 0;
-  document.getElementById('xscene')?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  closeSheet(); advRefresh(); advHintK = 0;
+  if (!advFS) document.getElementById('xscene')?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   if (!advFound()) setTimeout(() => { const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, 'Ну, шукай 😼'); }, 700);
 }
 function advGuestFind(){
   const g = advHunt(); if (!g) return;
-  if (advFound()){ advCard(advOpened(), 'new'); return; }
-  S.advent.found = true; save(); render();
+  if (advFound()){ advGuestTap(g); return; }
+  S.advent.found = true; save(); advRefresh();
   const el = document.querySelector('#xlay .xguest'), z = document.getElementById('xzoom');
   const cx = g.show.x + g.show.w / 2, cy = g.show.y + 3, i = advOpened();
+  if (g.kind === 'tree'){   /* огірок дзенькає на ялинці */
+    const o = document.querySelector(`#xlay img.o[data-i="${g.orn}"]`);
+    if (o){ o.classList.remove('jing'); void o.offsetWidth; o.classList.add('jing'); }
+    advBell(2); advGlitter(cx, cy); advSceneConfetti(cx, cy);
+    setTimeout(() => advBubble(cx, g.show.y, g.found), advStill() ? 0 : 300);
+    setTimeout(() => advCard(i, 'new'), advStill() ? 1400 : 2400); return;
+  }
   if (g.kind === 'win'){ advWinRise(g); setTimeout(() => { const p = advCatPos(); advHop(document.getElementById('xcat'), true); advBubble(p.x + p.w / 2, p.y, 'Дядьку, привіт! 👋'); }, advStill() ? 0 : 900);   /* бульбашка над вікном закрила б кота — вітається Томек */ setTimeout(() => advCard(i, 'new'), advStill() ? 1000 : 2600); return; }
   if (el && z && !advStill()){
     const dx = (g.hide.x - g.show.x) * z.offsetWidth / 100, dy = (g.hide.y - g.show.y) * z.offsetHeight / 100, k = g.hide.w / g.show.w;
@@ -607,7 +721,61 @@ function advGuestFind(){
     setTimeout(() => { S.advent.bit = true; save(); const im = document.querySelector('#xlay .xguest img'); if (im) im.src = `img/advent/${g.bite}.webp`; advYum(); const p = advCatPos(); advHop(document.getElementById('xcat'), true); advBubble(p.x + p.w / 2, p.y, 'Я лише понюхав. Майже.'); }, advStill() ? 1100 : 1900);
     setTimeout(() => advCard(i, 'new'), advStill() ? 2600 : 3500); return;
   }
+  if (g.taps){ setTimeout(() => { const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, g.taps.first || g.taps.lines[0]); }, advStill() ? 700 : 1500); return; }   /* далі гостя тапають самі */
   setTimeout(() => advCard(i, 'new'), advStill() ? 900 : 1700);
+}
+/* тап по знайденому гостю: Тіо — «тук» і цукерка, цапик гойдається; після кількох тапів — картка */
+const ADV_CANDY = [[-3, 9], [13, 10], [4, 12], [16, 3]];
+function advGuestTap(g){
+  const i = advOpened(), k = S.advent.taps || 0;
+  if (!g.taps || k >= g.taps.n){ advCard(i, 'new'); return; }
+  S.advent.taps = k + 1; save();
+  const el = document.querySelector('#xlay .xguest'), p = advCatPos(), cx = g.show.x + g.show.w / 2;
+  if (g.taps.fx === 'knock'){
+    advKnock();
+    if (el && !advStill()) el.animate([{transform: 'none'}, {transform: 'translateX(-4px) rotate(-3deg)'}, {transform: 'translateX(4px) rotate(3deg)'}, {transform: 'none'}], {duration: 260});
+    const c = g.taps.candy[k], [ox, oy] = ADV_CANDY[k], lay = document.getElementById('xlay');
+    if (lay){
+      const im = document.createElement('img'); im.className = 'xprop xcandy'; im.src = `img/advent/${c}.webp`; im.alt = '';
+      Object.assign(im.style, {left: g.show.x + ox + '%', top: g.show.y + oy + '%', width: '4%'}); lay.prepend(im);
+      if (!advStill()){ const z = document.getElementById('xzoom'); const dx = (g.show.x + g.show.w * .3 - g.show.x - ox) * z.offsetWidth / 100, dy = (g.show.y + 6 - g.show.y - oy) * z.offsetHeight / 100;
+        im.animate([{transform: `translate(${dx}px, ${dy}px) scale(.4)`, opacity: 0}, {transform: `translate(${dx / 2}px, ${dy / 2 - 30}px) scale(1.1)`, opacity: 1, offset: .5}, {transform: 'none'}], {duration: 600, easing: 'ease-out'}); }
+    }
+    if (k + 1 >= g.taps.n){
+      setTimeout(() => { const im = el && el.querySelector('img'); if (im) im.src = `img/advent/${g.open}.webp`; advGlitter(cx, g.show.y + 4); advBubble(p.x + p.w / 2, p.y, g.taps.done); }, 500);
+      setTimeout(() => advCard(i, 'new'), advStill() ? 1500 : 2200);
+    }
+    return;
+  }
+  if (el && !advStill()) el.animate([{rotate: '0deg'}, {rotate: '-8deg'}, {rotate: '7deg'}, {rotate: '-4deg'}, {rotate: '0deg'}], {duration: 650, easing: 'ease-out'});
+  advHop(document.getElementById('xcat'), true); advBubble(p.x + p.w / 2, p.y, g.taps.lines[k % g.taps.lines.length]);
+  if (k + 1 >= g.taps.n) setTimeout(() => advCard(i, 'new'), 1600);
+}
+/* фінал вікна 3: по черзі спалахують усі шість гостей на ялинці */
+function advFinale3(){
+  for (let j = 12; j <= 17; j++) setTimeout(() => {
+    const o = document.querySelector(`#xlay img.o[data-i="${j}"]`); if (!o) return;
+    o.classList.remove('jing'); void o.offsetWidth; o.classList.add('jing'); const [x, y] = advPct(...ADV_SPOT[j]); advGlitter(x, y + 1); advBell(j % 6);
+  }, 400 + (j - 12) * 380);
+  setTimeout(() => { const p = advCatPos(); advHop(document.getElementById('xcat'), true); advBubble(p.x + p.w / 2, p.y, 'Обійшов світ, а найтепліше вдома 🤍'); }, 2900);
+}
+function advKnock(){   /* дерев'яне «тук» */
+  try {
+    advAC = advAC || new (window.AudioContext || window.webkitAudioContext)(); if (advAC.state === 'suspended') advAC.resume();
+    const ac = advAC; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(110, t + .08);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .14);
+  } catch(e){}
+}
+function advSceneConfetti(x, y){
+  if (advStill()) return; const lay = document.getElementById('xlay'); if (!lay) return;
+  const cols = ['#e0483e', '#f2c14e', '#3e9b5b', '#4a7fd6', '#fff6e0'];
+  for (let k = 0; k < 18; k++){
+    const d = document.createElement('i'); d.className = 'xcf'; d.style.left = x + '%'; d.style.top = y + '%'; d.style.background = cols[k % cols.length];
+    lay.appendChild(d); const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 50;
+    d.animate([{transform: 'translate(0,0) rotate(0)', opacity: 1}, {transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r + 40}px) rotate(${Math.random() * 540}deg)`, opacity: 0}], {duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)'}).finished.then(() => d.remove());
+  }
 }
 /* картка гостя: шторка, як у листа */
 function advCard(i, mode){
@@ -616,12 +784,17 @@ function advCard(i, mode){
   openSheet(`<div class="xcard">
     <div class="xch"><img src="img/advent/${g.big || g.spr}.webp" alt=""><div><small>${g.flag} ${esc(g.from)}</small><b>${esc(g.title)}</b></div></div>
     <p>${esc(txt)}</p>
-    ${mode === 'new' ? `<button class="xhang" data-adv="hang"><img src="img/advent/${g.spr}.webp" alt=""> Повісити на ялинку</button>` : ''}</div>`);
+    ${mode === 'new' ? `<button class="xhang" data-adv="hang"><img src="img/advent/${g.spr}.webp" alt=""> ${g.hang || 'Повісити на ялинку'}</button>` : ''}</div>`);
   sheetEl.firstElementChild.classList.add('paper');
 }
 /* тап по іграшці гостя на ялинці: перший — хто це, другий — картка ще раз */
 function advOrnTap(e){
-  const n = advOpened(), now = Date.now();
+  const n = advOpened(), now = Date.now(), h = advHunt();
+  if (h && h.kind === 'tree' && !advFound()){   /* шукаємо огірок: тап поруч з ним = знайшла */
+    const im = document.querySelector(`#xlay img.o[data-i="${h.orn}"]`);
+    if (im){ const r = im.getBoundingClientRect(), m = 14; if (e.clientX >= r.left - m && e.clientX <= r.right + m && e.clientY >= r.top - m && e.clientY <= r.bottom + m){ advGuestFind(); return true; } }
+  }
+  if (h && h.kind === 'tree' && advFound()){ const im = document.querySelector(`#xlay img.o[data-i="${h.orn}"]`); if (im){ const r = im.getBoundingClientRect(); if (e.clientX >= r.left - 14 && e.clientX <= r.right + 14 && e.clientY >= r.top - 14 && e.clientY <= r.bottom + 14){ advCard(n, 'new'); return true; } } }
   for (let i = 0; i < n; i++){
     const g = ADV_GUEST[i]; if (!g) continue;
     const im = document.querySelector(`#xlay img.o[data-i="${i}"]`); if (!im) continue;
@@ -651,7 +824,7 @@ function advWinRise(g){
   c.animate([{transform: `translateY(${g.cat.down}%)`}, {transform: 'translateY(-4%)', offset: .75}, {transform: 'none'}], {duration: 1000, easing: 'cubic-bezier(.3,.7,.3,1)'});
   setTimeout(() => c.classList.add('blink'), 1300);
 }
-(function(){ try { ['g13', 'occ_pot', 'g14big', 'occ_win', 'g15big', 'g15bit', 'occ_lamp'].forEach(f => { const im = new Image(); im.src = `img/advent/${f}.webp`; }); } catch(e){} })();
+(function(){ try { ['g13', 'occ_pot', 'g14big', 'occ_win', 'g15big', 'g15bit', 'occ_lamp', 'g16cov', 'g16big', 'g16c1', 'g16c2', 'g16c3', 'g16c4', 'g17big', 'occ_bench'].forEach(f => { const im = new Image(); im.src = `img/advent/${f}.webp`; }); } catch(e){} })();
 const ADV_TREAT_P2 = ['Половину я вже перевірив 😼', 'Смачного!', 'Я лише понюхав. Майже.'];
 const advEnvSvg = k => {
   const one = (dx, dy, r) => `<g transform="translate(${dx} ${dy}) rotate(${r} 20 14)"><rect x="1" y="1" width="40" height="27" rx="3" fill="#fffdf8" stroke="#d8bf96"/><path d="M1,3 L21,17 L41,3" fill="none" stroke="#d8bf96"/></g>`;
@@ -662,7 +835,7 @@ const advEnvSvg = k => {
 const advPl = k => k % 10 === 1 && k % 100 !== 11 ? 'лист' : [2,3,4].includes(k % 10) && ![12,13,14].includes(k % 100) ? 'листи' : 'листів';
 function advEnv(){
   const n = advOpened(), k = advAvail() - n, g = advHunt();
-  if (g) return `<div class="xenv"><div class="t"><small>Адвент · лист ${n + 1} з 24</small><b>${(advFound() ? 'Знайшла! Тепер на ялинку 🎄' : g.wait).replace(/ (\S+)$/, '\u00a0$1')}</b></div>${advFound() ? `<button class="go" data-adv="gcard">Відкрити</button>` : `<button class="re" data-adv="open">Перечитати лист</button>`}</div>`;
+  if (g) return `<div class="xenv"><div class="t"><small>Адвент · лист ${n + 1} з 24</small><b>${(advFound() ? 'Знайшла! Тепер на ялинку 🎄' : g.wait).replace(/ (\S+)$/, '\u00a0$1')}</b></div>${advFound() ? `<button class="go" data-adv="gopen">Відкрити</button>` : `<button class="re" data-adv="open">Перечитати лист</button>`}</div>`;
   if (k > 0) return `<div class="xenv">${advEnvSvg(k)}<div class="t"><small>Адвент · лист ${n + 1} з 24</small><b>${k > 1 ? `Томек приніс ${k} ${advPl(k)}` : esc(ADV_TITLES[n])}</b></div><button class="go" data-adv="open">${k > 1 ? `Відкрити · ${k}` : 'Відкрити'}</button></div>`;
   const nx = advNextLabel(), wait = !!nx && !nx.startsWith('Томек');
   /* час — головне, тож він великим; «о 5:00» не розриваємо */
@@ -712,18 +885,18 @@ function advList(){
   for (let i = 0; i < n; i++) h += `<button data-adv="read" data-n="${i}"><i>${i + 1}</i><span>${esc(ADV_TITLES[i])}</span>${ic('right')}</button>`;
   for (let i = n; i < Math.min(n + 3, total); i++) h += `<div class="lock"><i>${i + 1}</i><span>${i + 1} грудня</span>${ic('lock')}</div>`;
   if (total - n > 3) h += `<p class="more">… ще ${total - n - 3}</p>`;
-  h += `</div>${ADV_TEST ? `<button class="btn xreset" data-adv="reset">Почати адвент спочатку (тест)</button>` : ''}`;
+  h += `</div>${ADV_TEST ? `<button class="btn xreset" data-adv="reset">Почати з сьогоднішнього листа (тест)</button>` : ''}`;
   openSheet(h); sheetEl.firstElementChild.classList.add('paper');
 }
 function advHang(){
   closeSheet();
-  const i = advOpened(), g = advFound() ? ADV_GUEST[i] : null; S.advent = {opened: i + 1}; save(); render();
+  const i = advOpened(), g = advFound() ? ADV_GUEST[i] : null; S.advent = {opened: i + 1}; save(); advRefresh();
   const img = document.querySelector(`#xlay img[data-i="${i}"]`), sc = document.getElementById('xzoom');
   if (i >= 6 && i < 12) advTripHide(i - 6, i === 6);
   const after = () => { if (advAvail() - advOpened() > 0) setTimeout(() => advLetter(advOpened(), 'new'), 700); };
   if (!img || !sc || advStill()){ after(); return; }
-  document.getElementById('xscene').scrollIntoView({block: 'nearest', behavior: 'smooth'});
-  const box = sc.getBoundingClientRect(), [tx, ty] = advPct(...ADV_SPOT[i]);
+  if (!advFS) document.getElementById('xscene').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  const box = {width: sc.offsetWidth, height: sc.offsetHeight}, [tx, ty] = advPct(...ADV_SPOT[i]);   /* локальні розміри: у повному екрані сцена масштабована й повернута */
   const [fx, fy] = g ? [g.show.x + g.show.w / 2, g.show.y + 4] : [50, 108];   /* гість летить на ялинку зі свого місця */
   const dx = (fx - tx) * box.width / 100, dy = (fy - ty) * box.height / 100;
   img.style.animation = 'none';
@@ -740,7 +913,8 @@ function advHang(){
     advGlitter(tx, ty + 1);
     if (i + 1 === 6 || i + 1 === 24) setTimeout(advConfetti, 250);
     if (i >= 6 && i < 12) advTripShow(i - 6);
-    advHop(document.getElementById('xcat'), false); after();
+    advHop(document.getElementById('xcat'), false);
+    if (i === 17){ advFinale3(); setTimeout(after, 3600); } else after();
   });
 }
 
@@ -882,12 +1056,13 @@ document.addEventListener('click', e => {
   else if (a === 'hang') advHang();
   else if (a === 'hunt') advHuntStart();
   else if (a === 'guest') advGuestFind();
-  else if (a === 'gcard') advCard(advOpened(), 'new');
+  else if (a === 'gcard') advGuestFind();
+  else if (a === 'gopen') advCard(advOpened(), 'new');
   else if (a === 'list') advList();
   else if (a === 'read'){ const n = +t.dataset.n; if (n >= 0 && n < advReadMax()) advLetter(n, 'read'); }
   else if (a === 'full') advFull();
   else if (a === 'fsclose') advFsClose();
-  else if (a === 'reset'){ S.advent = {opened: 0}; save(); closeSheet(); render(); }
+  else if (a === 'reset'){ S.advent = {opened: advTestBase()}; save(); closeSheet(); render(); }
   else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(advOpened() >= 6 ? ADV_SLEDGE_OK : ADV_SLEDGE)); }
   else if (a === 'tree'){ if (advOrnTap(e)) return; const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
@@ -928,10 +1103,11 @@ function advFull(){
 }
 function advFsClose(stale){
   const ov = document.getElementById('xfs'); if (!ov) { advFS = null; return; }
+  const dirty = advFS && advFS.dirty;
   const sc = ov.querySelector('#xscene'), ph = document.getElementById('xscph');
   if (!stale && sc && ph){ sc.classList.remove('full'); ph.replaceWith(sc); } else ph?.remove();
   ov.remove(); advFS = null; document.documentElement.classList.remove('xfsopen');
-  if (!stale){ advRelayer(); advMount(); }
+  if (!stale){ if (dirty) render(); else { advRelayer(); advMount(); } }
 }
 function advFsLayout(){
   const st = document.getElementById('xfst'), z = document.getElementById('xfz'); if (!st || !advFS) return;

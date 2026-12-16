@@ -587,3 +587,7 @@ html.xfsopen, html.xfsopen body{overflow:hidden}
 @keyframes xblink{0%,84%,100%{transform:translate(-50%,-50%) scaleY(0)} 90%{transform:translate(-50%,-50%) scaleY(1)}}
 .xpaws{position:absolute; fill:rgba(40,56,98,.5); pointer-events:none}
 .xlay [data-adv="guest"], .xlay [data-adv="gcard"]{z-index:3}
+/* повний екран: шторки (лист, картка гостя) мають бути над кімнатою */
+html.xfsopen #sheet{z-index:66}
+.xlay [data-adv="guest"]{z-index:5}
+.xcf{position:absolute; width:5px; height:8px; border-radius:1px; pointer-events:none; z-index:7}
