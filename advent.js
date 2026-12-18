@@ -521,8 +521,8 @@ const ADV_CATPOS = {
 };
 const ADV_NOW = {box:'спить у коробці 💤', env:'приніс лист. Тримає в зубах і чекає'};
 const ADV_WAIT = 'чекає на перший лист. Сьогодні ще спокійно';
-const advNow = () => ADV_NOW[advMode()] || (advHunt() ? (advFound() ? 'радіє гостю 🎉' : advHunt().now) : advOpened() === 0 && advAvail() === 0 ? ADV_WAIT : advPose().now);
-const advCatPos = () => { const m = advMode(); return m === 'box' && advFS ? ADV_CATPOS.boxw : m === 'env' && advOpened() >= 19 ? {...ADV_CATPOS.env, x: 67} : m === 'v4' ? {...ADV_CATPOS.v4, src: 'tv_' + ADV_TOM[advTom]} : ADV_CATPOS[m]; };
+const advNow = () => (advMode() === 'env' && advOpened() >= 19 ? 'приніс лист і чекає на підвіконні ✉️' : ADV_NOW[advMode()]) || (advHunt() ? (advFound() ? 'радіє гостю 🎉' : advHunt().now) : advOpened() === 0 && advAvail() === 0 ? ADV_WAIT : advPose().now);
+const advCatPos = () => { const m = advMode(); return m === 'box' && advFS ? ADV_CATPOS.boxw : m === 'env' && advOpened() >= 19 ? {...ADV_CATPOS.v4, src: 'tv_calm'} : m === 'v4' ? {...ADV_CATPOS.v4, src: 'tv_' + ADV_TOM[advTom]} : ADV_CATPOS[m]; };
 const ADV_TOM = ['calm', 'laugh', 'sing']; let advTom = 0;   /* береза: спокійний, сміється, співає «Мяу!» */
 function advTomSet(k){ advTom = k; const im = document.querySelector('#xcat img'); if (im && advMode() === 'v4') im.src = `img/advent/tv_${ADV_TOM[k]}.webp`; }
 function advLayer(){
@@ -915,8 +915,8 @@ function advArchive(){
 
 /* ── вікно 4: ватага Томека. Колядники приходять по одному й лишаються в хаті до Святвечора ── */
 const ADV_V4 = [
-  {k:'hen', from:19, name:'Курочка', x:34.5, y:58.5, w:13.5, say:['Ко-ко-коляда!', 'Я заводжу!']},
-  {k:'pig', from:20, name:'Поросятко-звіздар', x:52.5, y:67.5, w:13, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:-24.3, y:-20, w:60}}
+  {k:'hen', from:19, name:'Курочка', x:35.25, y:61.3, w:12, say:['Ко-ко-коляда!', 'Я заводжу!']},
+  {k:'pig', from:20, name:'Поросятко-звіздар', x:52.5, y:67.5, w:13, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:-41.9, y:-67.4, w:60}, pole:{x:4, y:-48.1, w:3.3, h:67.5, r:-9.2}, bub:-14}
 ];
 const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_a'};
 let advV4S = {}, advRehOn = false;   /* поза кожного (A/B) живе до перезапуску — це просто гра */
@@ -932,7 +932,8 @@ function advV4Layer(n){
   if (n < 19) return '';
   let h = `<div class="xlights" aria-hidden="true">${ADV_GL.map(([x, y, t, d, c]) => `<i class="c${c}" style="left:${x}%;top:${y}%;--t:${t}s;--dl:-${d}s"></i>`).join('')}</div>`;
   for (const c of ADV_V4) if (n >= c.from)
-    h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.star ? `<img class="xstar" src="img/advent/v_star.webp" alt="" style="left:${c.star.x}%;top:${c.star.y}%;width:${c.star.w}%">` : ''}</button>`;
+    h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.pole ? `<i class="xpole" style="left:${c.pole.x}%;top:${c.pole.y}%;width:${c.pole.w}%;height:${c.pole.h}%;transform:rotate(${c.pole.r}deg)"></i>` : ''}${c.star ? `<img class="xstar" src="img/advent/v_star.webp" alt="" style="left:${c.star.x}%;top:${c.star.y}%;width:${c.star.w}%">` : ''}</button>`;
+  if (advMode() === 'env') h += advEnvSvg(1).replace('<svg class="xenvs"', '<svg class="xenvs xenv4" style="left:62.5%;top:62.8%;width:7%;height:auto"');   /* вранці лист лежить біля берези на підвіконні — підлога для ватаги */
   if (!advNight()) h += `<button class="xreh xin" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція</button>`;   /* у повному екрані — в кутку кімнати */
   return h;
 }
@@ -942,21 +943,24 @@ const advRug = n => n >= 20 ? `<img class="xprop" src="img/advent/v_rug.webp" al
 const advRehRow = () => advOpened() >= 19 && !advNight() ? `<button class="xreh xout" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція ватаги</button>` : '';
 const advV4El = k => document.querySelector(`#xlay .xv4[data-k="${k}"]`);
 function advV4Hop(el, big){ if (el && !advStill()) el.animate([{transform: 'none'}, {transform: `translateY(${big ? -6 : -3}%) scale(1.04)`, offset: .35}, {transform: 'none'}], {duration: 420, easing: 'ease-out'}); }
-function advStarSpin(el){ const s = el && el.querySelector('.xstar'); if (!s) return; s.classList.remove('glint'); void s.offsetWidth; s.classList.add('glint'); if (!advStill()) s.animate([{transform: 'none'}, {transform: 'rotate(72deg) scale(1.12)', offset: .5}, {transform: 'rotate(144deg)'}], {duration: 700, easing: 'ease-in-out'}); }
+/* зірка-колядниця крутиться довкола свого кола: на тап — повний оберт, на репетиції — повільно весь час, а на дзвін спалахує */
+function advStarSpin(el){ const s = el && el.querySelector('.xstar'); if (!s || advStill()) return; s.animate([{transform: 'rotate(0)'}, {transform: 'rotate(360deg)'}], {duration: 1100, easing: 'cubic-bezier(.3,.6,.3,1)'}); }
+function advStarGlint(el){ const s = el && el.querySelector('.xstar'); if (!s) return; s.animate([{filter: 'drop-shadow(0 0 2px rgba(255,220,120,.6)) brightness(1)'}, {filter: 'drop-shadow(0 0 12px rgba(255,225,130,1)) brightness(1.4)', offset: .25}, {filter: 'drop-shadow(0 0 2px rgba(255,220,120,.6)) brightness(1)'}], {duration: 900, easing: 'ease-out'}); }
+const advV4Top = c => c.y + (c.bub || 0) + 2;   /* бульбашка над головою, а в Поросятка — над зіркою */
 function advV4Tap(k, el){
   const c = ADV_V4.find(v => v.k === k); if (!c || advRehOn) return;
-  if (advNight()){ advBubble(c.x + c.w / 2, c.y + 2, k === 'pig' ? 'Хрр… 🐷' : 'Тсс… 💤'); return; }
+  if (advNight()){ advBubble(c.x + c.w / 2, advV4Top(c), k === 'pig' ? 'Хрр… 🐷' : 'Тсс… 💤'); return; }
   advV4S[k] = !advV4S[k];
   const im = el.querySelector('img.spr'); if (im) im.src = `img/advent/v_${k}_${advV4S[k] ? 'b' : 'a'}.webp`;
   if (k === 'hen') advPlay('hen', [[0, 560 / ADV_KO_F0[0], 0], [.16, 600 / ADV_KO_F0[2], 2]]);
   if (k === 'pig'){ advPlay('pig', [[0, 1, 0], [.22, 1.05, 1]]); advStarSpin(el); }
   advV4Hop(el, true);
-  advBubble(c.x + c.w / 2, c.y + 2, c.say[advV4S[k] ? 0 : 1]);
+  advBubble(c.x + c.w / 2, advV4Top(c), c.say[advV4S[k] ? 0 : 1]);
 }
 /* новий колядник заходить після того, як іграшка повисла */
 function advV4Enter(n){
   const c = ADV_V4.find(v => v.from === n), el = c && advV4El(c.k); if (!el) return;
-  setTimeout(() => advBubble(c.x + c.w / 2, c.y + 2, c.say[1]), advStill() ? 300 : 900);
+  setTimeout(() => advBubble(c.x + c.w / 2, advV4Top(c), c.say[1]), advStill() ? 300 : 900);
   if (advStill()) return;
   el.animate([{transform: 'translateX(60%)', opacity: 0}, {transform: 'translateX(0) translateY(-5%)', opacity: 1, offset: .7}, {transform: 'none'}], {duration: 850, easing: 'cubic-bezier(.3,.7,.3,1)'});
 }
@@ -1018,10 +1022,10 @@ async function advReh(){
   const lag = Math.max(0, (t0 - advAC.currentTime) * 1000), hen = ADV_V4[0], at = (e, fn) => setTimeout(() => { if (advRehOn) fn(); }, lag + e * ADV_8TH * 1000);
   ADV_KAR.forEach(([e, w], q) => at(e, () => {
     const el = document.querySelector('#xlay .xv4[data-k="hen"] img.spr'); if (el) el.src = `img/advent/v_hen_${q % 2 ? 'a' : 'b'}.webp`;
-    advBubble(hen.x + hen.w / 2, hen.y + 2, w);
+    advBubble(hen.x + (advOpened() >= 20 ? 1 : hen.w / 2), hen.y + 2, w);   /* з 20-го зсуваємо вліво, щоб не закривати зірку */
   }));
   if (pig){
-    ADV_STAR.forEach(([e, f]) => { advChime(t0 + e * ADV_8TH, f); at(e, () => advStarSpin(advV4El('pig'))); });
+    ADV_STAR.forEach(([e, f]) => { advChime(t0 + e * ADV_8TH, f); at(e, () => advStarGlint(advV4El('pig'))); });
     advPlay('pig', ADV_OINK.map(([e, k]) => [e * ADV_8TH, 1, k, .9]), t0);
     ADV_OINK.forEach(([e]) => at(e, () => advV4Hop(advV4El('pig'))));
   }
