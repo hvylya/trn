@@ -916,7 +916,7 @@ function advArchive(){
 /* ── вікно 4: ватага Томека. Колядники приходять по одному й лишаються в хаті до Святвечора ── */
 const ADV_V4 = [
   {k:'hen', from:19, name:'Курочка', x:44.5, y:59, w:13.8, say:['Ко-ко-коляда!', 'Я заводжу!']},
-  {k:'pig', from:20, name:'Поросятко-звіздар', x:33.3, y:56.3, w:18, say:['Коли кутя? 🐷', 'Зірку – Високій!'], shine:{x:67.8, y:20.4, d:24}, bub:-1}
+  {k:'pig', from:20, name:'Поросятко-звіздар', x:33.3, y:56.3, w:18, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:35.24, y:0.36, w:64}, bub:-1}
 ];
 const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_a'};
 let advV4S = {}, advRehOn = false;   /* поза кожного (A/B) живе до перезапуску — це просто гра */
@@ -932,7 +932,7 @@ function advV4Layer(n){
   if (n < 19) return '';
   let h = `<div class="xlights" aria-hidden="true">${ADV_GL.map(([x, y, t, d, c]) => `<i class="c${c}" style="left:${x}%;top:${y}%;--t:${t}s;--dl:-${d}s"></i>`).join('')}</div>`;
   for (const c of ADV_V4) if (n >= c.from)
-    h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.shine ? `<i class="xshine" style="left:${c.shine.x - c.shine.d / 2}%;top:${c.shine.y}%;width:${c.shine.d}%"></i>` : ''}</button>`;
+    h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.star ? `<img class="xstar" src="img/advent/v_star.webp" alt="" style="left:${c.star.x}%;top:${c.star.y}%;width:${c.star.w}%">` : ''}</button>`;
   if (advMode() === 'env') h += advEnvSvg(1).replace('<svg class="xenvs"', '<svg class="xenvs xenv4" style="left:62.5%;top:62.8%;width:7%;height:auto"');   /* вранці лист лежить біля берези на підвіконні — підлога для ватаги */
   if (!advNight()) h += `<button class="xreh xin" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція</button>`;   /* у повному екрані — в кутку кімнати */
   return h;
@@ -943,9 +943,9 @@ const advRug = n => n >= 20 ? `<img class="xprop" src="img/advent/v_rug.webp" al
 const advRehRow = () => advOpened() >= 19 && !advNight() ? `<button class="xreh xout" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція ватаги</button>` : '';
 const advV4El = k => document.querySelector(`#xlay .xv4[data-k="${k}"]`);
 function advV4Hop(el, big){ if (el && !advStill()) el.animate([{transform: 'none'}, {transform: `translateY(${big ? -6 : -3}%) scale(1.04)`, offset: .35}, {transform: 'none'}], {duration: 420, easing: 'ease-out'}); }
-/* зірка спалахує: на тап і на кожен дзвін під час репетиції */
-function advStarGlint(el){ const s = el && el.querySelector('.xshine'); if (!s) return; s.animate([{opacity: 0, transform: 'translateY(-50%) scale(.6)'}, {opacity: 1, transform: 'translateY(-50%) scale(1.15)', offset: .3}, {opacity: 0, transform: 'translateY(-50%) scale(1)'}], {duration: 1000, easing: 'ease-out'}); }
-const advStarSpin = advStarGlint;
+/* зірка-колядниця крутиться довкола свого кола (палиця йде до центру, тож щілини немає): на тап — повний оберт, на репетиції — весь час повільно, а на кожен дзвін спалахує */
+function advStarSpin(el){ const s = el && el.querySelector('.xstar'); if (!s) return; advStarGlint(el); if (!advStill()) s.animate([{transform: 'rotate(0)'}, {transform: 'rotate(360deg)'}], {duration: 1200, easing: 'cubic-bezier(.3,.6,.3,1)'}); }
+function advStarGlint(el){ const s = el && el.querySelector('.xstar'); if (!s) return; s.animate([{filter: 'drop-shadow(0 0 0 rgba(255,215,110,0)) brightness(1)'}, {filter: 'drop-shadow(0 0 14px rgba(255,220,120,1)) brightness(1.4)', offset: .25}, {filter: 'drop-shadow(0 0 0 rgba(255,215,110,0)) brightness(1)'}], {duration: 1000, easing: 'ease-out'}); }
 const advV4Top = c => c.y + (c.bub || 0) + 2;   /* бульбашка над головою, а в Поросятка — над зіркою */
 function advV4Tap(k, el){
   const c = ADV_V4.find(v => v.k === k); if (!c || advRehOn) return;

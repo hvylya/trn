@@ -608,7 +608,11 @@ html.xfsopen #sheet{z-index:66}
 .xreh.xout{display:flex; width:calc(100% - 12px); margin:10px 6px 2px; justify-content:center; padding:12px; border-radius:14px; background:#2d5f8a; color:#fff; font-size:16px; font-weight:600}
 .xreh:disabled{opacity:.45}
 .xstamp.xv4st{width:50px; transform:rotate(-6deg)}
-@media (prefers-reduced-motion: reduce){ .xlights i, .xv4.sing, .xv4.sing{animation:xsing .62s ease-in-out infinite; transform-origin:50% 100%}
+.xv4.sing{animation:xsing .62s ease-in-out infinite; transform-origin:50% 100%}
+.xv4 .xstar{position:absolute; display:block; max-width:none; transform-origin:50.82% 55.11%}
+.xv4.sing .xstar{animation:xspin 6s linear infinite}
+@keyframes xspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .xlights i, .xv4.sing, .xv4.sing .xstar{animation:none} }
 
 /* ── тема «Іній»: морозний ранок, сніжинки у фоні й іній у кутах карток ── */
 html[data-theme="frost"] body{background:linear-gradient(180deg,#dfeaf6 0%,#edf3f9 40%,#f4f8fc 100%) fixed; }
