@@ -512,7 +512,7 @@ function advMode(){
 }
 const ADV_CATPOS = {
   sill:   {src:'cat',     x:51.9, y:49.8, w:10.5},
-  v4:     {src:'tv_calm', x:68.5, y:51.2, w:10.5},
+  v4:     {src:'tv_calm', x:66.25, y:47.9, w:13.75},
   box:    {src:'tbox',    x:52.5, y:56.1, w:17},
   env:    {src:'tenv',    x:60.5, y:64.6, w:17},
   det:    {src:'tdet',    x:30.8, y:60.6, w:13},
@@ -915,8 +915,8 @@ function advArchive(){
 
 /* ── вікно 4: ватага Томека. Колядники приходять по одному й лишаються в хаті до Святвечора ── */
 const ADV_V4 = [
-  {k:'hen', from:19, name:'Курочка', x:46.5, y:65.7, w:11, say:['Ко-ко-коляда!', 'Я заводжу!']},
-  {k:'pig', from:20, name:'Поросятко-звіздар', x:40, y:68.5, w:11, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:63.6, y:-16.9, w:65}, bub:-6}
+  {k:'hen', from:19, name:'Курочка', x:44.5, y:59, w:13.8, say:['Ко-ко-коляда!', 'Я заводжу!']},
+  {k:'pig', from:20, name:'Поросятко-звіздар', x:34.15, y:60.1, w:16.3, say:['Коли кутя? 🐷', 'Зірку – Високій!'], shine:{x:67.8, y:20.4, d:24}, bub:-1}
 ];
 const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_a'};
 let advV4S = {}, advRehOn = false;   /* поза кожного (A/B) живе до перезапуску — це просто гра */
@@ -932,7 +932,7 @@ function advV4Layer(n){
   if (n < 19) return '';
   let h = `<div class="xlights" aria-hidden="true">${ADV_GL.map(([x, y, t, d, c]) => `<i class="c${c}" style="left:${x}%;top:${y}%;--t:${t}s;--dl:-${d}s"></i>`).join('')}</div>`;
   for (const c of ADV_V4) if (n >= c.from)
-    h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.pole ? `<i class="xpole" style="left:${c.pole.x}%;top:${c.pole.y}%;width:${c.pole.w}%;height:${c.pole.h}%;transform:rotate(${c.pole.r}deg)"></i>` : ''}${c.star ? `<img class="xstar" src="img/advent/v_star.webp" alt="" style="left:${c.star.x}%;top:${c.star.y}%;width:${c.star.w}%">` : ''}</button>`;
+    h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.shine ? `<i class="xshine" style="left:${c.shine.x - c.shine.d / 2}%;top:${c.shine.y}%;width:${c.shine.d}%"></i>` : ''}</button>`;
   if (advMode() === 'env') h += advEnvSvg(1).replace('<svg class="xenvs"', '<svg class="xenvs xenv4" style="left:62.5%;top:62.8%;width:7%;height:auto"');   /* вранці лист лежить біля берези на підвіконні — підлога для ватаги */
   if (!advNight()) h += `<button class="xreh xin" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція</button>`;   /* у повному екрані — в кутку кімнати */
   return h;
@@ -943,9 +943,9 @@ const advRug = n => n >= 20 ? `<img class="xprop" src="img/advent/v_rug.webp" al
 const advRehRow = () => advOpened() >= 19 && !advNight() ? `<button class="xreh xout" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція ватаги</button>` : '';
 const advV4El = k => document.querySelector(`#xlay .xv4[data-k="${k}"]`);
 function advV4Hop(el, big){ if (el && !advStill()) el.animate([{transform: 'none'}, {transform: `translateY(${big ? -6 : -3}%) scale(1.04)`, offset: .35}, {transform: 'none'}], {duration: 420, easing: 'ease-out'}); }
-/* зірка-колядниця крутиться довкола свого кола: на тап — повний оберт, на репетиції — повільно весь час, а на дзвін спалахує */
-function advStarSpin(el){ const s = el && el.querySelector('.xstar'); if (!s || advStill()) return; s.animate([{transform: 'rotate(0)'}, {transform: 'rotate(360deg)'}], {duration: 1100, easing: 'cubic-bezier(.3,.6,.3,1)'}); }
-function advStarGlint(el){ const s = el && el.querySelector('.xstar'); if (!s) return; s.animate([{filter: 'drop-shadow(0 0 2px rgba(255,220,120,.6)) brightness(1)'}, {filter: 'drop-shadow(0 0 12px rgba(255,225,130,1)) brightness(1.4)', offset: .25}, {filter: 'drop-shadow(0 0 2px rgba(255,220,120,.6)) brightness(1)'}], {duration: 900, easing: 'ease-out'}); }
+/* зірка спалахує: на тап і на кожен дзвін під час репетиції */
+function advStarGlint(el){ const s = el && el.querySelector('.xshine'); if (!s) return; s.animate([{opacity: 0, transform: 'translateY(-50%) scale(.6)'}, {opacity: 1, transform: 'translateY(-50%) scale(1.15)', offset: .3}, {opacity: 0, transform: 'translateY(-50%) scale(1)'}], {duration: 1000, easing: 'ease-out'}); }
+const advStarSpin = advStarGlint;
 const advV4Top = c => c.y + (c.bub || 0) + 2;   /* бульбашка над головою, а в Поросятка — над зіркою */
 function advV4Tap(k, el){
   const c = ADV_V4.find(v => v.k === k); if (!c || advRehOn) return;
