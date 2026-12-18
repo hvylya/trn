@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.28.0';
+const APP_VERSION = '1.29.0';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -186,9 +186,11 @@ function migrateAch(){
 function save(){ if (person) LS.set('trn:data:' + person, S); }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
 const THEMES = [['frost','Іній','#eaf1f8','#c23b4f'],['blizzard','Хуртовина','#17233a','#d9534a'],['nord','Nord','#2e3440','#88c0d0'],['kanagawa','Kanagawa','#1f1f28','#d27e99'],['dawn','Rosé Pine Dawn','#faf4ed','#d7827e'],['mint','Мʼята','#f8fcfa','#ef5f6a'],['paper','Папір','#fdfcf9','#3f6fc4']];
-const curTheme = () => { const t0 = LS.get('trn:theme', 'blizzard'), t = ({forest:'paper', tokyo:'nord', gruvbox:'blizzard'})[t0] || t0; return THEMES.some(x => x[0] === t) ? t : 'blizzard'; };
+const curTheme = () => { const t0 = LS.get('trn:theme', 'frost'), t = ({forest:'paper', tokyo:'nord', gruvbox:'blizzard'})[t0] || t0; return THEMES.some(x => x[0] === t) ? t : 'blizzard'; };
 /* 1.23: один раз ставимо всім «Хуртовину»; далі кожна обирає сама */
 if (!LS.get('trn:blz1', 0)){ LS.set('trn:theme', 'blizzard'); LS.set('trn:blz1', 1); }
+/* 1.28: один раз ставимо всім «Іній»; хто хоче — поміняє в налаштуваннях */
+if (!LS.get('trn:frost1', 0)){ LS.set('trn:theme', 'frost'); LS.set('trn:frost1', 1); }
 function applyTheme(){ const t = curTheme(); document.documentElement.dataset.theme = t; document.documentElement.classList.toggle('f13', isF13()); const th = THEMES.find(x => x[0] === t) || THEMES[0]; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th[2]; try { tintToms(); } catch(e){} }
 applyTheme();
 
