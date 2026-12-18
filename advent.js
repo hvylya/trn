@@ -512,7 +512,7 @@ function advMode(){
 }
 const ADV_CATPOS = {
   sill:   {src:'cat',     x:51.9, y:49.8, w:10.5},
-  v4:     {src:'tv_calm', x:67.75, y:48.5, w:12},
+  v4:     {src:'tv_calm', x:68.5, y:51.2, w:10.5},
   box:    {src:'tbox',    x:52.5, y:56.1, w:17},
   env:    {src:'tenv',    x:60.5, y:64.6, w:17},
   det:    {src:'tdet',    x:30.8, y:60.6, w:13},
@@ -915,8 +915,8 @@ function advArchive(){
 
 /* ── вікно 4: ватага Томека. Колядники приходять по одному й лишаються в хаті до Святвечора ── */
 const ADV_V4 = [
-  {k:'hen', from:19, name:'Курочка', x:35.75, y:63.1, w:11, say:['Ко-ко-коляда!', 'Я заводжу!']},
-  {k:'pig', from:20, name:'Поросятко-звіздар', x:53.1, y:70.2, w:11.8, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:-41.9, y:-67.4, w:60}, pole:{x:4, y:-48.1, w:3.3, h:67.5, r:-9.2}, bub:-14}
+  {k:'hen', from:19, name:'Курочка', x:46.5, y:65.7, w:11, say:['Ко-ко-коляда!', 'Я заводжу!']},
+  {k:'pig', from:20, name:'Поросятко-звіздар', x:40.5, y:70.7, w:11, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:77.7, y:-71.8, w:66}, pole:{x:94.2, y:-53.9, w:3.13, h:54.2, r:8.87}, bub:-17}
 ];
 const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_a'};
 let advV4S = {}, advRehOn = false;   /* поза кожного (A/B) живе до перезапуску — це просто гра */
@@ -1022,7 +1022,7 @@ async function advReh(){
   const lag = Math.max(0, (t0 - advAC.currentTime) * 1000), hen = ADV_V4[0], at = (e, fn) => setTimeout(() => { if (advRehOn) fn(); }, lag + e * ADV_8TH * 1000);
   ADV_KAR.forEach(([e, w], q) => at(e, () => {
     const el = document.querySelector('#xlay .xv4[data-k="hen"] img.spr'); if (el) el.src = `img/advent/v_hen_${q % 2 ? 'a' : 'b'}.webp`;
-    advBubble(hen.x + (advOpened() >= 20 ? 1 : hen.w / 2), hen.y + 2, w);   /* з 20-го зсуваємо вліво, щоб не закривати зірку */
+    if (advOpened() >= 20){ const p = ADV_V4[1]; advBubble(p.x + p.w / 2, advV4Top(p), w); } else advBubble(hen.x + hen.w / 2, hen.y + 2, w);   /* з 20-го текст пісні над зіркою, щоб нічого не закривав */
   }));
   if (pig){
     ADV_STAR.forEach(([e, f]) => { advChime(t0 + e * ADV_8TH, f); at(e, () => advStarGlint(advV4El('pig'))); });
