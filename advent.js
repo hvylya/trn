@@ -127,7 +127,7 @@ const ADV_L = {
 "Привіт, мамо!",
 "Санта прислав останнє завдання 🎅 На Святвечір помічник має заколядувати: принести в дім добру звістку й побажання. Тіки мене ж з дому не випускають 😼 Тож я вирішив колядувати вдома, і не сам, а цілою ватагою. Кажуть, чим більше колядників прийде, тим щасливіший буде рік, тому збиратиму всіх, кого знайду.",
 "І перша вже прийшла: Курочка 🐔 У вишиванці, в хустинці, а голос такий, шо аж шибки дзенькають. Вона першою заводить пісню, а ми всі за нею. Я як її побачив, одразу подумав про тебе 🤍",
-"Ввечері в нас перша репетиція, приходь послухати 🔔 А завтра чекаю когось з ріжками й стрічками 🐐"
+"Сьогодні в нас перша репетиція, приходь послухати 🔔 А завтра чекаю когось із зіркою ⭐"
 ]
 ],
 "p2": [
@@ -251,7 +251,7 @@ const ADV_L = {
 "Мрр, привіт, Oksik 🐾",
 "Санта прислав останнє завдання 🎅 На Святвечір помічник має заколядувати. А мене з дому не випускають, тож колядуватиму вдома, цілою ватагою. Я в ній береза: це не дерево, а ватажок колядників. Звучить солідно, тож сиджу на підвіконні й усім керую 😼",
 "Першою прийшла Курочка в хустинці. Голос як сирена, тіки мелодійна: вона заводить пісню, а решта підхоплює. А для тебе я тримаю найвищу роль у ватазі. Скоро дізнаєшся, чому 😉",
-"Завтра чекаю когось з ріжками й стрічками 🐐"
+"Завтра чекаю когось із зіркою ⭐"
 ]
 ],
 "p1": [
@@ -370,7 +370,7 @@ const ADV_L = {
 "Привіт, Kotyk!",
 "Санта прислав останнє завдання 🎅 На Святвечір помічник має заколядувати: принести в дім добру звістку й побажання. Тіки мене ж з дому не випускають 😼 Тож колядуватиму вдома, цілою ватагою. Кажуть, чим більше колядників прийде, тим щасливіший буде рік, тому збиратиму всіх, кого знайду.",
 "Першою прийшла Курочка у вишиванці й хустинці. Вона заводить пісню, а ми всі за нею. А я в ватазі береза, тобто ватажок: сиджу на підвіконні й диригую хвостом 😼 Для тебе теж є місце у ватазі. Таке, шо без нього ні дзвону, ні гостинців 😉",
-"Ввечері перша репетиція, приходь послухати 🔔 А завтра чекаю когось з ріжками й стрічками 🐐"
+"Сьогодні перша репетиція, приходь послухати 🔔 А завтра чекаю когось із зіркою ⭐"
 ]
 ]
 };
@@ -485,13 +485,14 @@ function advMode(){
   const n = advOpened();
   if (advNight()) return 'box';
   if (advAvail() - n > 0 && !advHunt() && (!ADV_TEST || n === advTestBase())) return 'env';
-  if (n >= 19) return 'sill';   /* вікно 4: санчат немає, береза ватаги сидить на підвіконні */
+  if (n >= 19) return 'v4';   /* вікно 4: санчат немає, береза ватаги сидить на підвіконні обличчям до кімнати */
   if (n >= 6) return 'sledge';
   if (n >= 2) return 'det';
   return 'sill';
 }
 const ADV_CATPOS = {
   sill:   {src:'cat',     x:51.9, y:49.8, w:10.5},
+  v4:     {src:'tv_calm', x:68, y:49.4, w:11.5},
   box:    {src:'tbox',    x:52.5, y:56.1, w:17},
   env:    {src:'tenv',    x:60.5, y:64.6, w:17},
   det:    {src:'tdet',    x:30.8, y:60.6, w:13},
@@ -501,7 +502,9 @@ const ADV_CATPOS = {
 const ADV_NOW = {box:'спить у коробці 💤', env:'приніс лист. Тримає в зубах і чекає'};
 const ADV_WAIT = 'чекає на перший лист. Сьогодні ще спокійно';
 const advNow = () => ADV_NOW[advMode()] || (advHunt() ? (advFound() ? 'радіє гостю 🎉' : advHunt().now) : advOpened() === 0 && advAvail() === 0 ? ADV_WAIT : advPose().now);
-const advCatPos = () => { const m = advMode(); return m === 'box' && advFS ? ADV_CATPOS.boxw : ADV_CATPOS[m]; };
+const advCatPos = () => { const m = advMode(); return m === 'box' && advFS ? ADV_CATPOS.boxw : m === 'v4' ? {...ADV_CATPOS.v4, src: 'tv_' + ADV_TOM[advTom]} : ADV_CATPOS[m]; };
+const ADV_TOM = ['calm', 'laugh', 'sing']; let advTom = 0;   /* береза: спокійний, сміється, співає «Мяу!» */
+function advTomSet(k){ advTom = k; const im = document.querySelector('#xcat img'); if (im && advMode() === 'v4') im.src = `img/advent/tv_${ADV_TOM[k]}.webp`; }
 function advLayer(){
   const n = advOpened(), m = advMode(), c = advCatPos();
   let h = advGuestLayer();   /* гість дня ховається за предметами кімнати, тож іде першим шаром */
@@ -957,8 +960,8 @@ async function advReh(){
     pos += d;
   }
   if (!advFS) document.getElementById('xscene')?.scrollIntoView({block: 'center', behavior: 'smooth'});   /* щоб бульбашки з текстом було видно */
-  advRehOn = true; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = true);
-  const t0 = await advKo(notes); if (t0 == null){ advRehOn = false; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = false); return; }
+  advTom = 2; advRehOn = true; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = true);
+  const t0 = await advKo(notes); if (t0 == null){ advTom = 0; advRehOn = false; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = false); return; }
   const lag = Math.max(0, (t0 - advAC.currentTime) * 1000), hen = ADV_V4[0];
   ADV_KAR.forEach(([e, w], q) => setTimeout(() => {
     if (!advRehOn) return;
@@ -967,7 +970,7 @@ async function advReh(){
   }, lag + e * ADV_8TH * 1000));
   setTimeout(() => {
     advRehOn = false; advV4S.hen = false; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = false);
-    const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, 'Браво! 👏');
+    advTomSet(1); const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, 'Браво! 👏'); setTimeout(() => { if (!advRehOn && advTom === 1) advTomSet(0); }, 3500);
   }, lag + pos * ADV_8TH * 1000 + 600);
 }
 
@@ -1098,8 +1101,9 @@ function advMount(){
   ADV.flakes = []; ADV.target = 14 + Math.min(advAvail(), 24) * 3;
   /* легкий сніг надворі — на синьому фоні довкола листівки */
   let bg = document.getElementById('xbgsnow');
-  if (curTheme() !== 'blizzard'){ bg?.remove(); ADV.bx = null; }
+  if (curTheme() !== 'blizzard' && curTheme() !== 'frost'){ bg?.remove(); ADV.bx = null; }
   else if (!bg){ bg = document.createElement('canvas'); bg.id = 'xbgsnow'; bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg); }
+  ADV.frost = curTheme() === 'frost';   /* на світлому «Інеї» сніг блакитний, білий там не видно */
   if (bg && bg.isConnected){ const dpr = devicePixelRatio || 1; bg.width = innerWidth * dpr; bg.height = innerHeight * dpr; ADV.bx = bg.getContext('2d'); ADV.bx.setTransform(dpr, 0, 0, dpr, 0, 0); ADV.bw = innerWidth; ADV.bh = innerHeight;
   if (!ADV.bf || !ADV.bf.length) ADV.bf = Array.from({length: 55}, () => ({x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.2, v: .18 + Math.random() * .32, a: Math.random() * 6.28, o: .25 + Math.random() * .3})); }
   advTouch = Date.now();
@@ -1127,7 +1131,7 @@ function advTick(ts){
   }
   if (ADV.bx && document.getElementById('xbgsnow')){
     const b = ADV.bx; b.clearRect(0, 0, ADV.bw, ADV.bh);
-    for (const f of ADV.bf){ f.y += f.v; f.a += .008; f.x += Math.sin(f.a) * .2; if (f.y > ADV.bh + 3){ f.y = -3; f.x = Math.random() * ADV.bw; } b.beginPath(); b.fillStyle = `rgba(225,235,248,${f.o})`; b.arc(f.x, f.y, f.r, 0, 6.283); b.fill(); }
+    for (const f of ADV.bf){ f.y += f.v; f.a += .008; f.x += Math.sin(f.a) * .2; if (f.y > ADV.bh + 3){ f.y = -3; f.x = Math.random() * ADV.bw; } b.beginPath(); b.fillStyle = ADV.frost ? `rgba(120,160,205,${f.o * .9})` : `rgba(225,235,248,${f.o})`; b.arc(f.x, f.y, f.r, 0, 6.283); b.fill(); }
   }
   ADV.gust *= .97; if (ADV.gust < .02) ADV.gust = 0;
   const {fw: FW, fh: FH, fx} = ADV; ADV.ft++;
@@ -1168,7 +1172,7 @@ document.addEventListener('click', e => {
   else if (a === 'full') advFull();
   else if (a === 'fsclose') advFsClose();
   else if (a === 'reset'){ S.advent = {opened: advTestBase()}; save(); closeSheet(); render(); }
-  else if (a === 'cat'){ advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
+  else if (a === 'cat'){ if (advMode() === 'v4' && !advRehOn) advTomSet((advTom + 1) % 3); advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(advOpened() >= 6 ? ADV_SLEDGE_OK : ADV_SLEDGE)); }
   else if (a === 'tree'){ if (advOrnTap(e)) return; const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
   else if (a === 'v4') advV4Tap(t.dataset.k, t);

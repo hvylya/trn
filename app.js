@@ -185,7 +185,7 @@ function migrateAch(){
 }
 function save(){ if (person) LS.set('trn:data:' + person, S); }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
-const THEMES = [['blizzard','Хуртовина','#17233a','#d9534a'],['nord','Nord','#2e3440','#88c0d0'],['kanagawa','Kanagawa','#1f1f28','#d27e99'],['dawn','Rosé Pine Dawn','#faf4ed','#d7827e'],['mint','Мʼята','#f8fcfa','#ef5f6a'],['paper','Папір','#fdfcf9','#3f6fc4']];
+const THEMES = [['frost','Іній','#eaf1f8','#c23b4f'],['blizzard','Хуртовина','#17233a','#d9534a'],['nord','Nord','#2e3440','#88c0d0'],['kanagawa','Kanagawa','#1f1f28','#d27e99'],['dawn','Rosé Pine Dawn','#faf4ed','#d7827e'],['mint','Мʼята','#f8fcfa','#ef5f6a'],['paper','Папір','#fdfcf9','#3f6fc4']];
 const curTheme = () => { const t0 = LS.get('trn:theme', 'blizzard'), t = ({forest:'paper', tokyo:'nord', gruvbox:'blizzard'})[t0] || t0; return THEMES.some(x => x[0] === t) ? t : 'blizzard'; };
 /* 1.23: один раз ставимо всім «Хуртовину»; далі кожна обирає сама */
 if (!LS.get('trn:blz1', 0)){ LS.set('trn:theme', 'blizzard'); LS.set('trn:blz1', 1); }
