@@ -612,7 +612,10 @@ html.xfsopen #sheet{z-index:66}
 .xv4 .xstar{position:absolute; display:block; max-width:none; transform-origin:50.82% 55.11%}
 .xv4.sing .xstar{animation:xspin 6s linear infinite}
 @keyframes xspin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){ .xlights i, .xv4.sing, .xv4.sing .xstar{animation:none} }
+.xpavuk{z-index:3}
+.xpavuk img{transform-origin:50% 0; animation:xswing 5s ease-in-out infinite}
+@keyframes xswing{0%,100%{transform:rotate(-1.5deg)} 50%{transform:rotate(1.5deg)}}
+@media (prefers-reduced-motion: reduce){ .xlights i, .xv4.sing, .xv4.sing .xstar, .xpavuk img{animation:none} }
 
 /* ── тема «Іній»: морозний ранок, сніжинки у фоні й іній у кутах карток ── */
 html[data-theme="frost"] body{background:linear-gradient(180deg,#dfeaf6 0%,#edf3f9 40%,#f4f8fc 100%) fixed; }

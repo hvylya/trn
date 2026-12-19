@@ -134,6 +134,12 @@ const ADV_L = {
 "Вчора ми з Курочкою репетирували, аж раптом стук у двері. Відчиняю, а там Поросятко: в кожушку, в шапці, з довгою палицею, а на ній зірка 🌟 Каже, шо ватага без зірки як кутя без маку. Звіздар іде першим і світить усім дорогу, тож тепер точно не заблукаємо.",
 "А ще Поросятко одразу спитало, коли буде кутя 🐷 Я кажу: після першої зірки. Воно глянуло на свою й питає: «То вже можна?» Курочка ледве втримала його від столу 😼",
 "Сьогодні репетиція вже з зіркою, приходь послухати 🔔 А завтра чекаю когось з ріжками й стрічками 🐐"
+],
+[
+"Привіт, мамо!",
+"Сьогодні до ватаги прийшла Коза 🐐 Біла, кудлата, з дзвіночком і стрічками на рогах. Без кози колядки не колядки: недарма кажуть, шо де коза ходить, там жито родить, а де коза рогом, там жито стогом 🌾 Тож урожай на наступний рік, вважай, уже є.",
+"А ще вона не проста коза. З 6 лютого настає рік Кози, тож до нас вона прийшла, можна сказати, на стажування 😼 Поки рік ще за Конем, вона вчиться у ватазі: де стати, коли мекнути, як вклонитися господині. Курочка взялась учити її співати, і вже за пів години вони мекали й кудкудакали в один голос.",
+"Приходь на репетицію, послухаєш, як Коза мекає в такт 🔔 А завтра чекаю когось з дзвониками."
 ]
 ],
 "p2": [
@@ -264,6 +270,12 @@ const ADV_L = {
 "Обіцяв розповісти про найвищу роль у ватазі. Сьогодні прийшло Поросятко з зіркою на довгій палиці 🌟 Це звіздар: він іде попереду й тримає зірку так високо, шоб її бачили всі. Тож тут без варіантів: зірку – Високій! 😼",
 "Поросятко, до речі, одразу спитало, коли кутя. Я кажу: після першої зірки. Воно глянуло на свою й питає: «То вже можна?» 🐷 Наша людина. А взагалі звіздар у ватазі найважливіший, бо без нього всі б ходили в темряві. Тіки йому рідко кажуть «дякую», бо всі дивляться на зірку, а не на того, хто її тримає. То скажу я: дякую, шо світиш 🤍",
 "Завтра чекаю когось з ріжками й стрічками 🐐"
+],
+[
+"Мрр, привіт, Oksik 🐾",
+"Ватага росте: сьогодні прийшла Коза 🐐 Біла, кудлата, з дзвіночком і стрічками на рогах. Одразу попередила, шо за старою традицією може посеред вистави впасти й прикинутись неживою, а потім ожити. Поросятко аж зірку впустило 😼 Домовились, шо цього року обійдемось без драми.",
+"А ще вона, виявляється, символ наступного року: з 6 лютого командуватиме Коза. А поки вона в нас на стажуванні, вчиться мекати в такт і кланятись. Каже, шо в її рік щастить упертим, тим, хто йде до свого крок за кроком. Ну, тут я за тебе спокійний 🤍",
+"Завтра чекаю когось з дзвониками 🔔"
 ]
 ],
 "p1": [
@@ -389,6 +401,12 @@ const ADV_L = {
 "Вчора ми з Курочкою репетирували, аж раптом стук у двері. Відчиняю, а там Поросятко: в кожушку, в шапці, з довгою палицею, а на ній зірка 🌟 Це звіздар. Він іде попереду ватаги й світить усім дорогу, тож тепер точно не заблукаємо.",
 "Поросятко одразу спитало, коли буде кутя 🐷 Я кажу: після першої зірки. Воно глянуло на свою й питає: «То вже можна?» Ми з Курочкою ледве втримали його від столу 😼 А твоє місце у ватазі ще чекає. Без нього, як я казав, ні дзвону, ні гостинців 😉",
 "Сьогодні репетиція вже з зіркою, приходь послухати 🔔 А завтра чекаю когось з ріжками й стрічками 🐐"
+],
+[
+"Привіт, Kotyk!",
+"Сьогодні до ватаги прийшла Коза 🐐 Біла, кудлата, з дзвіночком і стрічками на рогах. Без кози колядки не колядки: де коза ходить, там жито родить. А ця ще й не проста: з 6 лютого настає рік Кози, тож до нас вона прийшла на стажування 😼",
+"Поки рік ще за Конем, вона вчиться у ватазі: де стати, коли мекнути, як вклонитися господині. Курочка вчить її співати, Поросятко пильнує, шоб не чіпала зірку, а я з підвіконня роблю вигляд, шо все під контролем. Ватага в нас уже на чотири голоси, і на репетиції це чути 🔔",
+"А завтра прийде хтось кучерявий 😉 Твоє місце у ватазі довго чекало."
 ]
 ]
 };
@@ -400,13 +418,13 @@ const advUnlock = k => new Date(ADV_Y, 11, k, 5, 0);      /* лист k — k г
 const ADV_TITLES = ['Пробне завдання', 'Справа відкрита', 'Місце події', 'Допит свідка №1', 'Допит свідка №2', 'Справу закрито',
   'Політ №1. Ротенбург', 'Політ №2. Кольмар', 'Політ №3. Відень', 'Політ №4. Таллінн', 'Політ №5. Брюгге', 'Політ №6. Рованіемі',
   'Метля знайшлась', 'Хтось за вікном', 'Солодкий гість', 'Гість на паличках', 'Солом\'яний гість', 'Гість, який завжди був тут',
-  'Ватага Томека', 'Звіздар'];
+  'Ватага Томека', 'Звіздар', 'Коза на стажуванні'];
 const ADV_SIGN = {p1: 'Твій Томек 🐾', p2: 'Твій Томек 🐾', p3: 'Твій пиріжечок Томек 🐾'};
 /* точки на гілках у пікселях оригіналу 1200×896 і порядок іграшок */
 const ADV_SPOT = [[215,205],[245,262],[182,268],[150,330],[222,320],[290,335],[120,402],[192,392],[262,405],[330,410],[95,470],[160,465],[232,478],[300,468],[365,482],[70,548],[138,540],[208,556],[280,546],[350,552],[405,566],[115,612],[330,618],[230,600]];
-const ADV_SPR = ['o0','o1','o2','o10','o25','o6','o24','o20','o22','o23','o26','o19','g13','g14','g15','g16','g17','g18','v19','v20','o1','o2','o15','o12'];
+const ADV_SPR = ['o0','o1','o2','o10','o25','o6','o24','o20','o22','o23','o26','o19','g13','g14','g15','g16','g17','g18','v19','v20','v21','o2','o15','o12'];
 const ADV_TALL = ['o8','o9','o13','o17'];
-const ADV_OW = {o19:60, o20:51, o21:71, o22:88, o23:64, o24:84, o25:66, o26:71, g13:78, g14:58, g15:94, g16:111, g17:67, g18:88, v19:77, v20:76};   /* ретро-іграшки: ширина при висоті 110, щоб висота була як у куль */
+const ADV_OW = {o19:60, o20:51, o21:71, o22:88, o23:64, o24:84, o25:66, o26:71, g13:78, g14:58, g15:94, g16:111, g17:67, g18:88, v19:77, v20:76, v21:85};   /* ретро-іграшки: ширина при висоті 110, щоб висота була як у куль */
 /* де Томек і що робить – за останнім відкритим листом */
 const ADV_POSE = [
   {x:52.8, y:53.3, w:8.7, now:'чергує на підвіконні: раптом Санта проїде'},
@@ -429,7 +447,8 @@ const ADV_POSE = [
   {now:'на варті. Сірники сховав'},
   {now:'обійшов світ і радий, шо вдома'},
   {now:'береза ватаги. Поки що з однією Курочкою'},
-  {now:'береза ватаги. Тепер нас троє, і є зірка ⭐'}
+  {now:'береза ватаги. Тепер нас троє, і є зірка ⭐'},
+  {now:'береза ватаги. Нас уже четверо, і є коза 🐐'}
 ];
 const ADV_SAY = {
   all: ['Мур.', 'Гладь 😌', 'Я не важкий 😾', 'Літерка «В»?', 'Метлю дасте?', 'Я булочка 🥐', 'Їсти? 🐟'],
@@ -439,6 +458,7 @@ const ADV_SAY = {
   guest: ['Гості будуть? 🚪', 'Я гостинний 😼'],
   vataha: ['Я береза 😼', 'Ватага росте!'],
   star: ['Світи, зірко! ⭐'],
+  koza: ['Коза-стажистка 😼'],
   p1: ['Перерва! 😾', 'Архів, відкрийся', 'Свідок №3, привіт'],
   p2: ['Пошльопай мене 😼'],
   p3: ['Мамо, «В»?', 'Пиріжечок тут 🥐']
@@ -464,7 +484,7 @@ function advSay0(){
   if (h >= 19 && Math.random() < .3) return 'Всі за стіл!';
   const today = new Date().toDateString();
   if ((S.workouts || []).some(w => new Date(w.end || w.start).toDateString() === today) && Math.random() < .35) return 'Був у залі?';
-  const pool = [...ADV_SAY.all, ...(ADV_SAY[person] || []), ...(n >= 20 ? [...ADV_SAY.vataha, ...ADV_SAY.star] : n >= 19 ? ADV_SAY.vataha : n >= 13 ? ADV_SAY.guest : n >= 7 ? ADV_SAY.trip : n >= 6 ? ADV_SAY.won : n >= 2 ? ADV_SAY.case : [])];
+  const pool = [...ADV_SAY.all, ...(ADV_SAY[person] || []), ...(n >= 21 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza] : n >= 20 ? [...ADV_SAY.vataha, ...ADV_SAY.star] : n >= 19 ? ADV_SAY.vataha : n >= 13 ? ADV_SAY.guest : n >= 7 ? ADV_SAY.trip : n >= 6 ? ADV_SAY.won : n >= 2 ? ADV_SAY.case : [])];
   return advPick(pool);
 }
 const advPick = a => a[Math.random() * a.length | 0];
@@ -916,9 +936,10 @@ function advArchive(){
 /* ── вікно 4: ватага Томека. Колядники приходять по одному й лишаються в хаті до Святвечора ── */
 const ADV_V4 = [
   {k:'hen', from:19, name:'Курочка', x:44.5, y:59, w:13.8, say:['Ко-ко-коляда!', 'Я заводжу!']},
-  {k:'pig', from:20, name:'Поросятко-звіздар', x:33.3, y:56.3, w:18, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:35.24, y:0.36, w:64}, bub:-1}
+  {k:'pig', from:20, name:'Поросятко-звіздар', x:33.3, y:56.3, w:18, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:35.24, y:0.36, w:64}, bub:-1},
+  {k:'koza', from:21, name:'Коза', x:59.8, y:66.7, w:12.4, say:['Ме-е-е! 🐐', 'Я на щастя!']}
 ];
-const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_a'};
+const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_a', 20:'v_koza_a'};
 let advV4S = {}, advRehOn = false;   /* поза кожного (A/B) живе до перезапуску — це просто гра */
 /* гірлянда під стелею: вогники вздовж мотузки з прапорцями. Провиси між гачками в пікселях широкої кімнати: x0, y0, x1, y1, провис */
 const ADV_ROPE = [[-65,22,195,22,58],[195,22,450,15,56],[450,15,745,45,62],[745,45,1057,44,52],[1057,44,1362,42,53],[1362,42,1650,50,50]];
@@ -931,6 +952,7 @@ const ADV_GL = ADV_ROPE.flatMap(([x0, y0, x1, y1, sg], r) => {
 function advV4Layer(n){
   if (n < 19) return '';
   let h = `<div class="xlights" aria-hidden="true">${ADV_GL.map(([x, y, t, d, c]) => `<i class="c${c}" style="left:${x}%;top:${y}%;--t:${t}s;--dl:-${d}s"></i>`).join('')}</div>`;
+  if (n >= 21) h += `<button class="xbtn xpavuk" data-adv="pavuk" aria-label="Солом'яний павук" style="left:44%;top:6%;width:11%"><img src="img/advent/v_pavuk.webp" alt=""></button>`;   /* солом'яний павук під стелею: тап — на удачу */
   for (const c of ADV_V4) if (n >= c.from)
     h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.star ? `<img class="xstar" src="img/advent/v_star.webp" alt="" style="left:${c.star.x}%;top:${c.star.y}%;width:${c.star.w}%">` : ''}</button>`;
   if (advMode() === 'env') h += advEnvSvg(1).replace('<svg class="xenvs"', '<svg class="xenvs xenv4" style="left:62.5%;top:62.8%;width:7%;height:auto"');   /* вранці лист лежить біля берези на підвіконні — підлога для ватаги */
@@ -954,6 +976,7 @@ function advV4Tap(k, el){
   const im = el.querySelector('img.spr'); if (im) im.src = `img/advent/v_${k}_${advV4S[k] ? 'b' : 'a'}.webp`;
   if (k === 'hen') advPlay('hen', [[0, 560 / ADV_KO_F0[0], 0], [.16, 600 / ADV_KO_F0[2], 2]]);
   if (k === 'pig'){ advPlay('pig', [[0, 1, 0], [.22, 1.05, 1]]); advStarSpin(el); }
+  if (k === 'koza') advPlay('koza', [[0, 1, advV4S[k] ? 0 : 1]]);
   advV4Hop(el, true);
   advBubble(c.x + c.w / 2, advV4Top(c), c.say[advV4S[k] ? 0 : 1]);
 }
@@ -966,7 +989,7 @@ function advV4Enter(n){
 }
 /* голоси ватаги — справжні записи: «ко» Курочки (4 штуки по 0,2 с) і «хрю» Поросятка (3 штуки по 0,3 с) */
 const ADV_KO_F0 = [537.8, 531.3, 531.3, 537.8];
-const ADV_SMP = {hen: {src: 'clucks.mp3', slot: .2, dur: .19}, pig: {src: 'snorts.mp3', slot: .3, dur: .26}};
+const ADV_SMP = {hen: {src: 'clucks.mp3', slot: .2, dur: .19}, pig: {src: 'snorts.mp3', slot: .3, dur: .26}, koza: {src: 'bleats.mp3', slot: 1, dur: .98}};
 const advBufs = {};
 function advCtx(){ advAC = advAC || new (window.AudioContext || window.webkitAudioContext)(); if (advAC.state === 'suspended') advAC.resume(); return advAC; }
 async function advLoad(k){
@@ -977,7 +1000,7 @@ async function advLoad(k){
 async function advPlay(k, notes, t0){   /* notes: [секунди від початку, швидкість (висота), номер семпла, гучність] */
   try {
     const buf = await advLoad(k), AC = advAC, base = t0 ?? AC.currentTime + .03, m = ADV_SMP[k];
-    const out = AC.createGain(); out.gain.value = k === 'pig' ? .75 : .9; out.connect(AC.destination);
+    const out = AC.createGain(); out.gain.value = k === 'pig' ? .75 : k === 'koza' ? .7 : .9; out.connect(AC.destination);
     for (const [t, r, j, v] of notes){
       const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; s.playbackRate.value = r;
       g.gain.value = v ?? 1; s.connect(g); g.connect(out); s.start(base + t, j * m.slot, m.dur);
@@ -985,6 +1008,7 @@ async function advPlay(k, notes, t0){   /* notes: [секунди від поч�
     return base;
   } catch(e){ return null; }
 }
+const advChimeNow = f => { try { advChime(advCtx().currentTime + .02, f); } catch(e){} };
 /* дзвін зірки: як дзвоники на полиці, тільки за розкладом */
 function advChime(t, f){
   try {
@@ -1005,10 +1029,11 @@ const ADV_8TH = 60 / 96 / 2;
 /* з 20-го: зірка дзвенить на кінцях рядків, а Поросятко відповідає «хрю-хрю» на довгому «радуйся» */
 const ADV_STAR = [[6, 784], [20, 1318.5], [36, 1318.5], [44, 880]];
 const ADV_OINK = [[22, 0], [23, 1], [38, 2], [39, 0], [48.5, 1]];
+const ADV_MEE = [[7, 1], [45, 0]];   /* з 21-го: Коза мекає в паузах Курочки — після «пане» і на останній ноті */
 async function advReh(){
   if (advRehOn || advNight()) return;
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}   /* щоб співало й з беззвучним перемикачем на iPhone */
-  const n = advOpened(), pig = n >= 20, notes = []; let pos = 0, j = 0;
+  const n = advOpened(), pig = n >= 20, koza = n >= 21, notes = []; let pos = 0, j = 0;
   for (const [f, d] of ADV_MEL){
     let k = Math.max(1, Math.round(d));   /* довга нота — кілька «ко» підряд */
     if (pig && (pos === 20 || pos === 36)) k = 2;   /* далі черга Поросятка */
@@ -1018,6 +1043,7 @@ async function advReh(){
   if (!advFS) document.getElementById('xscene')?.scrollIntoView({block: 'center', behavior: 'smooth'});   /* щоб бульбашки з текстом було видно */
   advTom = 2; advRehOn = true; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = true);
   if (pig) await advLoad('pig').catch(() => {});
+  if (koza) await advLoad('koza').catch(() => {});
   const t0 = await advPlay('hen', notes); if (t0 == null){ advTom = 0; advRehOn = false; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = false); return; }
   const lag = Math.max(0, (t0 - advAC.currentTime) * 1000), hen = ADV_V4[0], at = (e, fn) => setTimeout(() => { if (advRehOn) fn(); }, lag + e * ADV_8TH * 1000);
   ADV_KAR.forEach(([e, w], q) => at(e, () => {
@@ -1028,6 +1054,10 @@ async function advReh(){
     ADV_STAR.forEach(([e, f]) => { advChime(t0 + e * ADV_8TH, f); at(e, () => advStarGlint(advV4El('pig'))); });
     advPlay('pig', ADV_OINK.map(([e, k]) => [e * ADV_8TH, 1, k, .9]), t0);
     ADV_OINK.forEach(([e]) => at(e, () => advV4Hop(advV4El('pig'))));
+  }
+  if (koza){
+    advPlay('koza', ADV_MEE.map(([e, k]) => [e * ADV_8TH, 1, k, .8]), t0);
+    ADV_MEE.forEach(([e, k]) => { at(e, () => { const el = advV4El('koza'), im = el?.querySelector('img.spr'); if (im) im.src = 'img/advent/v_koza_b.webp'; advV4Hop(el, true); }); at(e + (k ? 2 : 3), () => { const im = advV4El('koza')?.querySelector('img.spr'); if (im) im.src = 'img/advent/v_koza_a.webp'; }); });
   }
   setTimeout(() => {
     advRehOn = false; advV4S.hen = false; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = false);
@@ -1238,6 +1268,7 @@ document.addEventListener('click', e => {
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(advOpened() >= 6 ? ADV_SLEDGE_OK : ADV_SLEDGE)); }
   else if (a === 'tree'){ if (advOrnTap(e)) return; const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
   else if (a === 'v4') advV4Tap(t.dataset.k, t);
+  else if (a === 'pavuk'){ if (!advStill()) t.querySelector('img')?.animate([{transform: 'rotate(0)'}, {transform: 'rotate(9deg)', offset: .25}, {transform: 'rotate(-6deg)', offset: .55}, {transform: 'rotate(3deg)', offset: .8}, {transform: 'rotate(0)'}], {duration: 1400, easing: 'ease-in-out'}); advChimeNow(1568); advBubble(49.5, 30, 'На удачу! ✨'); }
   else if (a === 'reh') advReh();
   else if (a === 'bell'){ const i = +t.dataset.i, p = advBellPos(i); advBell(i); if (!advStill()) t.animate([{transform: 'none'}, {transform: 'scale(1.28) rotate(-12deg)', offset: .2}, {transform: 'scale(1.28) rotate(10deg)', offset: .45}, {transform: 'scale(1.2) rotate(-6deg)', offset: .7}, {transform: 'none'}], {duration: 950, easing: 'ease-out'}); advBubble(p.x + p.w / 2, p.y, `${ADV_TRIP[i].city} 🔔`); }
   else if (a === 'treat'){
