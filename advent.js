@@ -151,6 +151,12 @@ const ADV_L = {
 "Привіт, мамо!",
 "Сьогодні прилетів Дятел 🐦 Маленький, у жовтій вишиванці, і з порога почав стукати по всьому дерев'яному. Курочка сказала, шо це на добро: хтось за нас стукає по дереву, шоб не наврочити 🤍 Тепер хоч шо скажеш, він одразу тук-тук. Довелось видати йому бубон, бо підвіконня вже не витримувало 😼",
 "Ватага в зборі, тож приходь на останню репетицію 🥁 А завтра Святвечір, чекаємо першої зірки ✨"
+],
+[
+"Привіт, мамо!",
+"Ось і Святвечір 🌟 Хата повна: Курочка, Поросятко з зіркою, Коза, Котик і Дятел, а я на підвіконні за березу. Кажуть, чим більше колядників прийде, тим щасливіший буде рік. Ну, тепер можна не хвилюватись 😼",
+"На столі вже кутя, узвар і пампушки, під скатертиною сіно, а в кутку дідух. Чекаємо тіки першої зірки, без неї ж не можна 🤍 Як засвітиться, підкинь ложку куті до стелі: якшо прилипне, рік буде врожайний. Поросятко вже тренується 🐷",
+"А потім уся ватага заколядує для тебе 🔔 Я цілий місяць чекав цього вечора, шоб ти почула нашу колядку й побажання від кожного. Христос народився, мамо! 🤍"
 ]
 ],
 "p2": [
@@ -298,6 +304,12 @@ const ADV_L = {
 "Мрр, привіт, Oksik 🐾",
 "Ватага в зборі: прилетів Дятел 🐦 Маленький, у жовтій вишиванці, а стукає так, шо вся хата здригається. Пів години перевіряв, шо в нас дерев'яне, тож Поросятко про всяк випадок сховало палицю з зіркою за спину 🐷 Бубон йому видали, шоб урятувати меблі, і тепер він сидить у Кози на розі й тримає ритм 🥁",
 "Завтра Святвечір і наш виступ. Я трохи хвилююсь, але з такою ватагою не страшно 🤍 Чекаємо першої зірки ✨"
+],
+[
+"Мрр, привіт, Oksik 🐾",
+"Святвечір настав, і ватага в зборі 🌟 Поросятко начистило зірку, Коза причесала бороду, Котик настроїв дзвоники, а Дятел перевірив бубон. Ну, і ще раз підвіконня 😼",
+"Чекаємо першої зірки, бо без неї до куті не сідають. Поросятко з самого ранку дивиться у вікно частіше, ніж я 🐷 Як засвітиться, ми заколядуємо для тебе, а кожен з ватаги ще й скаже своє побажання.",
+"Дякую, шо цілий місяць читала мої листи 🤍 Христос народився!"
 ]
 ],
 "p1": [
@@ -441,6 +453,12 @@ const ADV_L = {
 "Сьогодні прилетів Дятел 🐦 Маленький, у жовтій вишиванці, а стукає так, шо підвіконня піді мною підстрибувало. Пів години він перевіряв, шо в хаті дерев'яне, поки йому не видали бубон 😼",
 "Тепер він сидить у Кози на розі й тримає ритм, а твої дзвоники ведуть мелодію. У вас удвох виходить так злагоджено, шо навіть Курочка вже не підганяє 🔔",
 "Ватага в зборі. Завтра Святвечір, чекаємо першої зірки ✨"
+],
+[
+"Привіт, Kotyk!",
+"Ось і Святвечір 🌟 Хата повна: Курочка, Поросятко з зіркою, Коза, Дятел і ти з дзвониками, а я на підвіконні за березу. Кажуть, чим більше колядників, тим щасливіший рік, тож рік у нас буде гарний 😼",
+"Кутя на столі, дідух у кутку, всі чекають першої зірки. Як засвітиться, ми заколядуємо, і кожен скаже тобі своє побажання 🔔",
+"Дякую, шо придумала цю хату й цілий місяць була в ній зі мною 🤍 Христос народився!"
 ]
 ]
 };
@@ -452,11 +470,11 @@ const advUnlock = k => new Date(ADV_Y, 11, k, 5, 0);      /* лист k — k г
 const ADV_TITLES = ['Пробне завдання', 'Справа відкрита', 'Місце події', 'Допит свідка №1', 'Допит свідка №2', 'Справу закрито',
   'Політ №1. Ротенбург', 'Політ №2. Кольмар', 'Політ №3. Відень', 'Політ №4. Таллінн', 'Політ №5. Брюгге', 'Політ №6. Рованіемі',
   'Метля знайшлась', 'Хтось за вікном', 'Солодкий гість', 'Гість на паличках', 'Солом\'яний гість', 'Гість, який завжди був тут',
-  'Ватага Томека', 'Звіздар', 'Коза на стажуванні', 'Кучерявий дзвонар', 'Бубонар'];
+  'Ватага Томека', 'Звіздар', 'Коза на стажуванні', 'Кучерявий дзвонар', 'Бубонар', 'Святвечір'];
 const ADV_SIGN = {p1: 'Твій Томек 🐾', p2: 'Твій Томек 🐾', p3: 'Твій пиріжечок Томек 🐾'};
 /* точки на гілках у пікселях оригіналу 1200×896 і порядок іграшок */
-const ADV_SPOT = [[215,205],[245,262],[182,268],[150,330],[222,320],[290,335],[120,402],[192,392],[262,405],[330,410],[95,470],[160,465],[232,478],[300,468],[365,482],[70,548],[138,540],[208,556],[280,546],[350,552],[405,566],[115,612],[330,618],[230,600]];
-const ADV_SPR = ['o0','o1','o2','o10','o25','o6','o24','o20','o22','o23','o26','o19','g13','g14','g15','g16','g17','g18','v19','v20','v21','v22','v23','o12'];
+const ADV_SPOT = [[215,205],[245,262],[182,268],[150,330],[222,320],[290,335],[120,402],[192,392],[262,405],[330,410],[95,470],[160,465],[232,478],[300,468],[365,482],[70,548],[138,540],[208,556],[280,546],[350,552],[405,566],[115,612],[330,618],[210,83]];   /* 24-те — зірка на верхівку */
+const ADV_SPR = ['o0','o1','o2','o10','o25','o6','o24','o20','o22','o23','o26','o19','g13','g14','g15','g16','g17','g18','v19','v20','v21','v22','v23','v_topstar'];
 const ADV_TALL = ['o8','o9','o13','o17'];
 const ADV_OW = {o19:60, o20:51, o21:71, o22:88, o23:64, o24:84, o25:66, o26:71, g13:78, g14:58, g15:94, g16:111, g17:67, g18:88, v19:77, v20:76, v21:85, v22:72, v23:76};   /* ретро-іграшки: ширина при висоті 110, щоб висота була як у куль */
 /* де Томек і що робить – за останнім відкритим листом */
@@ -484,7 +502,8 @@ const ADV_POSE = [
   {now:'береза ватаги. Тепер нас троє, і є зірка ⭐'},
   {now:'береза ватаги. Нас уже четверо, і є коза 🐐'},
   {now:'береза ватаги. Поруч кучерявий дзвонар 🔔'},
-  {now:'береза ватаги. Ватага в зборі 🥁'}
+  {now:'береза ватаги. Ватага в зборі 🥁'},
+  {now:'береза ватаги. Святвечір, хата повна ✨'}
 ];
 const ADV_SAY = {
   all: ['Мур.', 'Гладь 😌', 'Я не важкий 😾', 'Літерка «В»?', 'Метлю дасте?', 'Я булочка 🥐', 'Їсти? 🐟'],
@@ -497,6 +516,7 @@ const ADV_SAY = {
   koza: ['Коза-стажистка 😼'],
   kit: ['Котів уже два 😼'],
   dyatel: ['Ватага в зборі!'],
+  sv: ['Славімо Його! ✨'],
   p1: ['Перерва! 😾', 'Архів, відкрийся', 'Свідок №3, привіт'],
   p2: ['Пошльопай мене 😼'],
   p3: ['Мамо, «В»?', 'Пиріжечок тут 🥐']
@@ -522,7 +542,7 @@ function advSay0(){
   if (h >= 19 && Math.random() < .3) return 'Всі за стіл!';
   const today = new Date().toDateString();
   if ((S.workouts || []).some(w => new Date(w.end || w.start).toDateString() === today) && Math.random() < .35) return 'Був у залі?';
-  const pool = [...ADV_SAY.all, ...(ADV_SAY[person] || []), ...(n >= 23 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza, ...ADV_SAY.kit, ...ADV_SAY.dyatel] : n >= 22 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza, ...ADV_SAY.kit] : n >= 21 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza] : n >= 20 ? [...ADV_SAY.vataha, ...ADV_SAY.star] : n >= 19 ? ADV_SAY.vataha : n >= 13 ? ADV_SAY.guest : n >= 7 ? ADV_SAY.trip : n >= 6 ? ADV_SAY.won : n >= 2 ? ADV_SAY.case : [])];
+  const pool = [...ADV_SAY.all, ...(ADV_SAY[person] || []), ...(n >= 24 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza, ...ADV_SAY.kit, ...ADV_SAY.dyatel, ...ADV_SAY.sv] : n >= 23 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza, ...ADV_SAY.kit, ...ADV_SAY.dyatel] : n >= 22 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza, ...ADV_SAY.kit] : n >= 21 ? [...ADV_SAY.vataha, ...ADV_SAY.star, ...ADV_SAY.koza] : n >= 20 ? [...ADV_SAY.vataha, ...ADV_SAY.star] : n >= 19 ? ADV_SAY.vataha : n >= 13 ? ADV_SAY.guest : n >= 7 ? ADV_SAY.trip : n >= 6 ? ADV_SAY.won : n >= 2 ? ADV_SAY.case : [])];
   return advPick(pool);
 }
 const advPick = a => a[Math.random() * a.length | 0];
@@ -552,11 +572,12 @@ const advPose = () => ADV_POSE[Math.min(advOpened(), ADV_POSE.length - 1)];
 const advPct = (x, y) => [x / 12, y / 8.96];
 
 function advOrn(i){
+  if (i === 23) return `<img class="o otop" src="img/advent/v_topstar.webp" alt="" data-i="23" style="left:13.85%;top:3.98%;width:7.2%">`;   /* скляна зірка сидить основою на верхівці */
   const [x, y] = advPct(...ADV_SPOT[i]), w = ADV_TALL.includes(ADV_SPR[i]) ? 1.7 : ADV_OW[ADV_SPR[i]] ? 3.4 * ADV_OW[ADV_SPR[i]] / 86 : 3.4;
   return `<img class="o" src="img/advent/${ADV_SPR[i]}.webp" alt="" data-i="${i}" style="left:${(x - w / 2).toFixed(2)}%;top:${(y - 1.4).toFixed(2)}%;width:${w}%;--t:${(3 + (i * 37 % 17) / 10).toFixed(1)}s;--dl:-${(i * .7 % 3).toFixed(1)}s">`;
 }
 /* сцена: що робить Томек зараз */
-const advNight = () => { const h = new Date().getHours(); return h < 5 || h >= 22; }; /* з 22:00 до 5:00 Томек спить у коробці */
+const advNight = () => { const t = new Date(), h = t.getHours(); if (t.getMonth() === 11 && t.getDate() === 24 && h >= 22) return false; return h < 5 || h >= 22; };   /* на Святвечір колядують до півночі */ /* з 22:00 до 5:00 Томек спить у коробці */
 const advEnded = () => !ADV_TEST && new Date() >= ADV_END;
 const advReadMax = () => advEnded() ? advAvail() : advOpened(); /* після свята в архіві всі листи */
 function advMode(){
@@ -979,7 +1000,7 @@ const ADV_V4 = [
   {k:'kit', from:22, name:'Котик-дзвонар', x:55.5, y:70.25, w:16.3, say:['Гостинці сюди 🎁', 'Дзень-дзелень! 🔔']},
   {k:'dyatel', from:23, name:'Дятел-бубонар', x:81, y:55.4, w:7.5, bub:-5, say:['Тримаю ритм!', 'Тук-тук! 🥁']}
 ];
-const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_st', 20:'v_koza_a', 21:'v_kit_a', 22:'v_dyatel_a'};
+const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_st', 20:'v_koza_a', 21:'v_kit_a', 22:'v_dyatel_a', 23:'v_topstar'};
 let advV4S = {}, advRehOn = false;   /* поза кожного (A/B) живе до перезапуску — це просто гра */
 /* гірлянда під стелею: вогники вздовж мотузки з прапорцями. Провиси між гачками в пікселях широкої кімнати: x0, y0, x1, y1, провис */
 const ADV_ROPE = [[-65,22,195,22,58],[195,22,450,15,56],[450,15,745,45,62],[745,45,1057,44,52],[1057,44,1362,42,53],[1362,42,1650,50,50]];
@@ -993,11 +1014,13 @@ function advV4Layer(n){
   if (n < 19) return '';
   let h = `<div class="xlights" aria-hidden="true">${ADV_GL.map(([x, y, t, d, c]) => `<i class="c${c}" style="left:${x}%;top:${y}%;--t:${t}s;--dl:-${d}s"></i>`).join('')}</div>`;
   if (n >= 23) h += `<div class="xlights xtreegl" aria-hidden="true">${ADV_TREE_GL.map(([x, y, t, d, c]) => `<i class="c${c}" style="left:${x}%;top:${y}%;--t:${t}s;--dl:-${d}s"></i>`).join('')}</div>`;
+  if (n >= 24 && S.advent?.star) h += `<i class="xsky" aria-hidden="true"></i>`;   /* перша зірка у вікні */
+  if (n >= 24) h += `<button class="xbtn xkutia" data-adv="kutia" aria-label="Свята вечеря" style="left:2.5%;top:75%;width:22%"><img src="img/advent/v_table.webp" alt=""></button>`;
   if (n >= 21) h += `<button class="xbtn xpavuk" data-adv="pavuk" aria-label="Солом'яний павук" style="left:44%;top:6%;width:11%"><img src="img/advent/v_pavuk.webp" alt=""></button>`;   /* солом'яний павук під стелею: тап — на удачу */
   for (const c of ADV_V4) if (n >= c.from)
     h += `<button class="xbtn xv4${advRehOn ? ' sing' : ''}" data-adv="v4" data-k="${c.k}" aria-label="${c.name}" style="left:${c.x}%;top:${c.y}%;width:${c.w}%"><img class="spr" src="img/advent/v_${c.k}_${advV4S[c.k] ? 'b' : 'a'}.webp" alt="">${c.star ? `<img class="xstar" src="img/advent/v_star.webp" alt="" style="left:${c.star.x}%;top:${c.star.y}%;width:${c.star.w}%">` : ''}</button>`;
   if (advMode() === 'env') h += advEnvSvg(1).replace('<svg class="xenvs"', '<svg class="xenvs xenv4" style="left:62.5%;top:62.8%;width:7%;height:auto"');   /* вранці лист лежить біля берези на підвіконні — підлога для ватаги */
-  if (!advNight()) h += `<button class="xreh xin" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція</button>`;   /* у повному екрані — в кутку кімнати */
+  if (!advNight()) h += `<button class="xreh xin" data-adv="reh"${advRehOn ? ' disabled' : ''}>${advRehLabel(true)}</button>`;   /* у повному екрані — в кутку кімнати */
   return h;
 }
 /* з 23-го на ялинці золоті вогники: рядами по конусу, кожен мерехтить у своєму темпі */
@@ -1008,9 +1031,48 @@ const ADV_TREE_GL = (() => { const out = []; let k = 0;
   return out; })();
 /* святковий килим замість плетеного (з 20-го). Іде першим шаром, щоб усе стояло на ньому */
 const advRug = n => (n >= 20 ? `<img class="xprop" src="img/advent/v_rug.webp" alt="" style="left:33.667%;top:79.464%;width:65.667%">` : '')
+  + (n >= 24 ? `<img class="xprop" src="img/advent/v_didukh.webp" alt="" style="left:-5.5%;top:62%;width:10%">` : '')   /* дідух на покуті */
   + (n >= 22 ? `<img class="xprop" src="img/advent/v_mantel.webp" alt="" style="left:84.75%;top:34.487%;width:46.083%">` : '');   /* з 22-го камін прибраний: рушник, свічки, калина, чотири панчохи */
 /* під листівкою: велика кнопка, бо дрібне на сцені важко влучити */
-const advRehRow = () => advOpened() >= 19 && !advNight() ? `<button class="xreh xout" data-adv="reh"${advRehOn ? ' disabled' : ''}>🔔 Репетиція ватаги</button>` : '';
+const advRehRow = () => advOpened() >= 19 && !advNight() ? `<button class="xreh xout" data-adv="reh"${advRehOn ? ' disabled' : ''}>${advRehLabel()}</button>` : '';
+/* Святвечір: до 17:00 чекаємо, тоді перша зірка, далі колядка для господині */
+const advEve = () => { const t = new Date(); return ADV_TEST || t.getMonth() !== 11 || t.getDate() > 24 || t.getHours() >= 17; };
+const advRehLabel = short => advOpened() < 24 ? (short ? '🔔 Репетиція' : '🔔 Репетиція ватаги') : !S.advent?.star ? (advEve() ? '🌟 Перша зірка' : '🌟 Перша зірка ввечері') : (short ? '🔔 Колядка' : '🔔 Заколядувати ще раз');
+function advRehClick(){
+  if (advRehOn) return;
+  if (advOpened() < 24) return advReh();
+  const p = advCatPos();
+  if (!advEve()){ advBubble(p.x + p.w / 2, p.y, 'Чекаємо вечора 🌇'); return; }
+  if (S.advent.star) return advReh(true);
+  S.advent.star = true; save(); advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.innerHTML = advRehLabel(b.classList.contains('xin')));
+  try { const AC = advCtx(); advChime(AC.currentTime + .05, 880, true); advChime(AC.currentTime + .5, 1318.5, true); } catch(e){}
+  advBubble(p.x + p.w / 2, p.y, 'Перша зірка! ✨');
+  setTimeout(() => advReh(true), 2600);
+}
+/* кутю підкидають до стелі: прилипла — на врожай і удачу (у нас завжди прилипає) */
+function advKutia(el){
+  advThump(advCtx().currentTime + .02, .25);
+  const lay = document.getElementById('xlay'); if (!lay || advStill()){ advBubble(12, 72, 'Прилипла! 🌾'); return; }
+  const sp = document.createElement('img'); sp.src = 'img/advent/v_spoon.webp'; sp.className = 'xspoon'; sp.style.cssText = 'left:7%;top:76%;width:7%'; lay.appendChild(sp);
+  const h = lay.offsetHeight;
+  sp.animate([{transform: 'translate(0,0) rotate(0)'}, {transform: `translate(0, ${-.70 * h}px) rotate(-200deg)`, offset: .55}, {transform: `translate(0, ${-.70 * h}px) rotate(-200deg)`, opacity: 1, offset: .7}, {transform: 'translate(0,0) rotate(-360deg)', opacity: .9}], {duration: 1600, easing: 'ease-in-out'}).finished.then(() => sp.remove());
+  setTimeout(() => {
+    const b = document.createElement('i'); b.className = 'xkblob'; b.style.left = '9.5%'; b.style.top = '3%'; lay.appendChild(b);
+    advBubble(10.5, 14, 'Прилипла! 🌾'); setTimeout(() => b.remove(), 4000);
+  }, 900);
+}
+/* побажання після колядки: кожен з ватаги віншує господиню */
+const ADV_WISH = {
+  p3: {hen: 'Більше спокою 🤍', pig: 'Повної хати! 🏡', koza: 'Жита й щастя! 🌾', kit: 'Нових міст! 🔔', dyatel: 'Все збудеться! 🥁', tom: 'Здоров\'я, мамо 🤍'},
+  p2: {hen: 'Смачної куті! 🍯', pig: 'Сяй, Висока! ⭐', koza: 'Легких іспитів!', kit: 'Обіймів! 🤍', dyatel: 'Свого ритму! 🥁', tom: 'Мрр, щастя! 🐾'},
+  p1: {hen: 'Караліків! 🍬', pig: 'Світлого року ⭐', koza: 'Щастя й удачі 🌾', kit: 'Кучерявих днів!', dyatel: 'Все вийде! 🥁', tom: 'Мрр, люблю 🐾'}
+};
+function advWishes(done){
+  const w = ADV_WISH[person] || ADV_WISH.p3, seq = ['hen', 'pig', 'koza', 'kit', 'dyatel'];
+  seq.forEach((k, q) => setTimeout(() => { const c = ADV_V4.find(v => v.k === k), el = advV4El(k); advV4Hop(el, true); if (c) advBubble(c.x + c.w / 2, advV4Top(c), w[k]); }, q * 2100));
+  setTimeout(() => { advTomSet(0); const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, w.tom); }, seq.length * 2100);
+  setTimeout(() => { advTomSet(1); const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, 'Христос народився!'); done && done(); }, seq.length * 2100 + 2600);
+}
 const advV4El = k => document.querySelector(`#xlay .xv4[data-k="${k}"]`);
 function advV4Hop(el, big){ if (el && !advStill()) el.animate([{transform: 'none'}, {transform: `translateY(${big ? -6 : -3}%) scale(1.04)`, offset: .35}, {transform: 'none'}], {duration: 420, easing: 'ease-out'}); }
 /* зірка-колядниця крутиться довкола свого кола (палиця йде до центру, тож щілини немає): на тап — повний оберт, на репетиції — весь час повільно, а на кожен дзвін спалахує */
@@ -1111,7 +1173,7 @@ const ADV_8TH = 60 / 96 / 2;
 const ADV_STAR = [[6, 784], [20, 1318.5], [36, 1318.5], [44, 880]];
 const ADV_OINK = [[22, 0], [23, 1], [38, 2], [39, 0], [48.5, 1]];
 const ADV_MEE = [[7, 1], [45, 0]];   /* з 21-го: Коза мекає в паузах Курочки — після «пане» і на останній ноті */
-async function advReh(){
+async function advReh(perform){
   if (advRehOn || advNight()) return;
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}   /* щоб співало й з беззвучним перемикачем на iPhone */
   const n = advOpened(), pig = n >= 20, koza = n >= 21, kit = n >= 22, bub = n >= 23, notes = [], mel = []; let pos = 0, j = 0;
@@ -1148,12 +1210,19 @@ async function advReh(){
     hits.push([48 * ADV_8TH, 1, 2, .45], [48.6 * ADV_8TH, 1, 3, .6]);
     advPlay('bub', hits, t0);
   }
+  if (perform){   /* на Святвечір Томек ставить крапку своїм «Мяу!» */
+    advPlay('myau', [[46 * ADV_8TH, 1, 0, 1]], t0);
+    at(46, () => { advTomSet(2); const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, 'Мяу! 😼'); });
+  }
   if (koza){
     advPlay('koza', ADV_MEE.map(([e, k]) => [e * ADV_8TH, 1, k, .8]), t0);
     ADV_MEE.forEach(([e, k]) => { at(e, () => { const el = advV4El('koza'), im = el?.querySelector('img.spr'); if (im) im.src = 'img/advent/v_koza_b.webp'; advV4Hop(el, true); }); at(e + (k ? 2 : 3), () => { const im = advV4El('koza')?.querySelector('img.spr'); if (im) im.src = 'img/advent/v_koza_a.webp'; }); });
   }
   setTimeout(() => {
-    advRehOn = false; advV4S.hen = false; advV4S.kit = false; advV4S.dyatel = false; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = false);
+    advV4S.hen = false; advV4S.kit = false; advV4S.dyatel = false;
+    const fin = () => { advRehOn = false; advRelayer(); document.querySelectorAll('.xreh').forEach(b => b.disabled = false); };
+    if (perform){ advRelayer(); advWishes(() => setTimeout(fin, 2500)); return; }
+    fin();
     advTomSet(1); const p = advCatPos(); advBubble(p.x + p.w / 2, p.y, 'Браво! 👏'); setTimeout(() => { if (!advRehOn && advTom === 1) advTomSet(0); }, 3500);
   }, lag + (pos + (pig ? 1 : 0)) * ADV_8TH * 1000 + 600);
 }
@@ -1367,7 +1436,8 @@ document.addEventListener('click', e => {
   else if (a === 'tree'){ if (advOrnTap(e)) return; const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
   else if (a === 'v4') advV4Tap(t.dataset.k, t);
   else if (a === 'pavuk'){ if (!advStill()) t.querySelector('img')?.animate([{transform: 'rotate(0)'}, {transform: 'rotate(9deg)', offset: .25}, {transform: 'rotate(-6deg)', offset: .55}, {transform: 'rotate(3deg)', offset: .8}, {transform: 'rotate(0)'}], {duration: 1400, easing: 'ease-in-out'}); advChimeNow(1568); advBubble(49.5, 30, 'На удачу! ✨'); }
-  else if (a === 'reh') advReh();
+  else if (a === 'reh') advRehClick();
+  else if (a === 'kutia') advKutia(t);
   else if (a === 'bell'){ const i = +t.dataset.i, p = advBellPos(i); advBell(i); if (!advStill()) t.animate([{transform: 'none'}, {transform: 'scale(1.28) rotate(-12deg)', offset: .2}, {transform: 'scale(1.28) rotate(10deg)', offset: .45}, {transform: 'scale(1.2) rotate(-6deg)', offset: .7}, {transform: 'none'}], {duration: 950, easing: 'ease-out'}); advBubble(p.x + p.w / 2, p.y, `${ADV_TRIP[i].city} 🔔`); }
   else if (a === 'treat'){
     const i = +t.dataset.i, p = advTreatPos(i), now = Date.now(), again = advTreatTap.i === i && now - advTreatTap.t < 8000;

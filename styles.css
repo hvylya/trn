@@ -603,7 +603,7 @@ html.xfsopen #sheet{z-index:66}
 .xv4 img{transform-origin:50% 100%}
 @keyframes xsing{0%,100%{transform:none} 50%{transform:translateY(-2.5%) rotate(-2deg)}}
 .xreh{border:0; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
-.xreh.xin{display:none; position:absolute; z-index:4; left:-11%; top:86%; padding:10px 18px; border-radius:999px; background:rgba(40,30,22,.62); color:#fffaf1; font-size:16px; font-weight:600; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); box-shadow:0 2px 8px rgba(40,25,10,.25)}
+.xreh.xin{display:none; position:absolute; z-index:4; left:-18%; top:88%; padding:10px 18px; border-radius:999px; background:rgba(40,30,22,.62); color:#fffaf1; font-size:16px; font-weight:600; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); box-shadow:0 2px 8px rgba(40,25,10,.25)}
 .xscene.full .xreh.xin{display:block}
 .xreh.xout{display:flex; width:calc(100% - 12px); margin:10px 6px 2px; justify-content:center; padding:12px; border-radius:14px; background:#2d5f8a; color:#fff; font-size:16px; font-weight:600}
 .xreh:disabled{opacity:.45}
@@ -613,13 +613,19 @@ html.xfsopen #sheet{z-index:66}
 .xv4.sing .xstar{animation:xspin 6s linear infinite}
 @keyframes xspin{to{transform:rotate(360deg)}}
 .xpavuk{z-index:3}
+.xlay .o.otop{animation:none; transform-origin:50% 100%; filter:drop-shadow(0 0 6px rgba(255,215,120,.85))}
+.xkutia{z-index:3}
+.xspoon{position:absolute; z-index:7; pointer-events:none}
+.xkblob{position:absolute; z-index:7; width:1.6%; aspect-ratio:1.4; border-radius:50%; background:radial-gradient(circle at 40% 40%, #c9a46a, #7a5530 60%, #3d2a18); box-shadow:2px 1px 0 rgba(0,0,0,.25); pointer-events:none}
+.xsky{position:absolute; left:70%; top:25.5%; width:3%; aspect-ratio:1; margin:-1.5% 0 0 -1.5%; pointer-events:none; background:radial-gradient(circle, #fff 0 14%, rgba(255,246,200,.95) 22%, rgba(255,225,140,.45) 45%, rgba(255,215,120,0) 70%); clip-path:polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%); animation:xskyin 1.6s ease-out, xtw 2.6s ease-in-out 1.6s infinite; filter:drop-shadow(0 0 6px rgba(255,235,170,.9))}
+@keyframes xskyin{from{opacity:0; transform:scale(.2)} to{opacity:1; transform:none}}
 .xv4[data-k="dyatel"]{z-index:6}
 .xtreegl i{width:.8%; margin:-.4% 0 0 -.4%}
 .xpavuk img{transform-origin:50% 0; animation:xswing 5s ease-in-out infinite}
 @keyframes xswing{0%,100%{transform:rotate(-1.5deg)} 50%{transform:rotate(1.5deg)}}
 .xcat.sing img{transform-origin:50% 100%; animation:xsway 1.24s ease-in-out infinite}   /* береза теж ледь погойдується в такт */
 @keyframes xsway{0%,100%{transform:rotate(-1.2deg)} 50%{transform:rotate(1.2deg)}}
-@media (prefers-reduced-motion: reduce){ .xcat.sing img, .xlights i, .xv4.sing, .xv4.sing .xstar, .xpavuk img{animation:none} }
+@media (prefers-reduced-motion: reduce){ .xsky, .xcat.sing img, .xlights i, .xv4.sing, .xv4.sing .xstar, .xpavuk img{animation:none} }
 
 /* ── тема «Іній»: морозний ранок, сніжинки у фоні й іній у кутах карток ── */
 html[data-theme="frost"] body{background:linear-gradient(180deg,#dfeaf6 0%,#edf3f9 40%,#f4f8fc 100%) fixed; }
