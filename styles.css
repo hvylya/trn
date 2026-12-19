@@ -617,7 +617,9 @@ html.xfsopen #sheet{z-index:66}
 .xtreegl i{width:.8%; margin:-.4% 0 0 -.4%}
 .xpavuk img{transform-origin:50% 0; animation:xswing 5s ease-in-out infinite}
 @keyframes xswing{0%,100%{transform:rotate(-1.5deg)} 50%{transform:rotate(1.5deg)}}
-@media (prefers-reduced-motion: reduce){ .xlights i, .xv4.sing, .xv4.sing .xstar, .xpavuk img{animation:none} }
+.xcat.sing img{transform-origin:50% 100%; animation:xsway 1.24s ease-in-out infinite}   /* береза теж ледь погойдується в такт */
+@keyframes xsway{0%,100%{transform:rotate(-1.2deg)} 50%{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion: reduce){ .xcat.sing img, .xlights i, .xv4.sing, .xv4.sing .xstar, .xpavuk img{animation:none} }
 
 /* ── тема «Іній»: морозний ранок, сніжинки у фоні й іній у кутах карток ── */
 html[data-theme="frost"] body{background:linear-gradient(180deg,#dfeaf6 0%,#edf3f9 40%,#f4f8fc 100%) fixed; }
