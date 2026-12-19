@@ -613,6 +613,8 @@ html.xfsopen #sheet{z-index:66}
 .xv4.sing .xstar{animation:xspin 6s linear infinite}
 @keyframes xspin{to{transform:rotate(360deg)}}
 .xpavuk{z-index:3}
+.xv4[data-k="dyatel"]{z-index:6}
+.xtreegl i{width:.8%; margin:-.4% 0 0 -.4%}
 .xpavuk img{transform-origin:50% 0; animation:xswing 5s ease-in-out infinite}
 @keyframes xswing{0%,100%{transform:rotate(-1.5deg)} 50%{transform:rotate(1.5deg)}}
 @media (prefers-reduced-motion: reduce){ .xlights i, .xv4.sing, .xv4.sing .xstar, .xpavuk img{animation:none} }
