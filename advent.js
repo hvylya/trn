@@ -974,10 +974,10 @@ function advArchive(){
 /* ── вікно 4: ватага Томека. Колядники приходять по одному й лишаються в хаті до Святвечора ── */
 const ADV_V4 = [
   {k:'hen', from:19, name:'Курочка', x:44.5, y:59, w:13.8, say:['Ко-ко-коляда!', 'Я заводжу!']},
-  {k:'pig', from:20, name:'Поросятко-звіздар', x:33.3, y:56.3, w:18, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:35.24, y:0.36, w:64}, bub:-1},
-  {k:'koza', from:21, name:'Коза', x:59.8, y:66.7, w:12.4, say:['Ме-е-е! 🐐', 'Я на щастя!']},
-  {k:'kit', from:22, name:'Котик-дзвонар', x:69.5, y:71.6, w:16.3, say:['Гостинці сюди 🎁', 'Дзень-дзелень! 🔔']},
-  {k:'dyatel', from:23, name:'Дятел-бубонар', x:63.3, y:57.6, w:7.5, say:['Тримаю ритм!', 'Тук-тук! 🥁']}
+  {k:'pig', from:20, name:'Поросятко-звіздар', x:30, y:56.3, w:18, say:['Коли кутя? 🐷', 'Зірку – Високій!'], star:{x:35.24, y:0.36, w:64}, bub:-1},
+  {k:'koza', from:21, name:'Коза', x:75.5, y:62.7, w:12.4, say:['Ме-е-е! 🐐', 'Я на щастя!']},
+  {k:'kit', from:22, name:'Котик-дзвонар', x:55.5, y:70.25, w:16.3, say:['Гостинці сюди 🎁', 'Дзень-дзелень! 🔔']},
+  {k:'dyatel', from:23, name:'Дятел-бубонар', x:81.2, y:54.5, w:7.5, say:['Тримаю ритм!', 'Тук-тук! 🥁']}
 ];
 const ADV_V4_STAMP = {18:'v_hen_a', 19:'v_pig_a', 20:'v_koza_a', 21:'v_kit_a', 22:'v_dyatel_a'};
 let advV4S = {}, advRehOn = false;   /* поза кожного (A/B) живе до перезапуску — це просто гра */
@@ -1042,7 +1042,7 @@ function advV4Enter(n){
 }
 /* голоси ватаги — справжні записи: «ко» Курочки (4 штуки по 0,2 с) і «хрю» Поросятка (3 штуки по 0,3 с) */
 const ADV_KO_F0 = [537.8, 531.3, 531.3, 537.8];
-const ADV_SMP = {hen: {src: 'clucks.mp3', slot: .2, dur: .19}, pig: {src: 'snorts.mp3', slot: .3, dur: .26}, koza: {src: 'bleats.mp3', slot: 1, dur: .98}, bub: {src: 'bubon.mp3', slot: .7, dur: .68}};   /* бубон: 0 сильний удар, 1 легкий, 2 трясіння, 3 стукіт дятла */
+const ADV_SMP = {hen: {src: 'clucks.mp3', slot: .2, dur: .19}, pig: {src: 'snorts.mp3', slot: .3, dur: .26}, koza: {src: 'bleats.mp3', slot: 1, dur: .98}, myau: {src: 'myau.mp3', slot: 1, dur: .8}, bub: {src: 'bubon.mp3', slot: .7, dur: .68}};   /* бубон: 0 сильний удар, 1 легкий, 2 трясіння, 3 стукіт дятла */
 const advBufs = {};
 function advCtx(){ advAC = advAC || new (window.AudioContext || window.webkitAudioContext)(); if (advAC.state === 'suspended') advAC.resume(); return advAC; }
 async function advLoad(k){
@@ -1357,7 +1357,12 @@ document.addEventListener('click', e => {
   else if (a === 'full') advFull();
   else if (a === 'fsclose') advFsClose();
   else if (a === 'reset'){ S.advent = {opened: advTestBase()}; save(); closeSheet(); render(); }
-  else if (a === 'cat'){ if (advMode() === 'v4' && !advRehOn) advTomSet((advTom + 1) % 3); advHop(t, true); advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
+  else if (a === 'cat'){
+    let myau = false;
+    if (advMode() === 'v4' && !advRehOn){ advTomSet((advTom + 1) % 3); myau = advTom === 2 && advOpened() >= 23; }   /* з 23-го в позі «Мяу!» Томек справді мявкає */
+    advHop(t, true);
+    if (myau){ advPlay('myau', [[0, 1, 0]]); advBubble(p.x + p.w / 2, p.y, 'Мяу! 😼'); } else { advPurr(); advBubble(p.x + p.w / 2, p.y, advSay()); }
+  }
   else if (a === 'sledge'){ if (!advStill()) t.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '5deg'}, {rotate: '-3deg'}, {rotate: '0deg'}], {duration: 600}); advBubble(50, 68, advPick(advOpened() >= 6 ? ADV_SLEDGE_OK : ADV_SLEDGE)); }
   else if (a === 'tree'){ if (advOrnTap(e)) return; const os = document.querySelectorAll('#xlay img.o'); os.forEach(im => { im.classList.remove('jing'); void im.offsetWidth; im.classList.add('jing'); setTimeout(() => im.classList.remove('jing'), 720); }); if (!os.length) advBubble(20, 30, 'Чекає іграшок 🎄'); }
   else if (a === 'v4') advV4Tap(t.dataset.k, t);

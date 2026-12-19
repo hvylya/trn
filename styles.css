@@ -599,7 +599,7 @@ html.xfsopen #sheet{z-index:66}
 .xlights i.c1{background:radial-gradient(circle at 40% 35%, #fff, #ffe7a8 55%, #f2c25c)}
 .xlights i.c2{background:radial-gradient(circle at 40% 35%, #fff6e0, #ffb84a 55%, #e88a1e); box-shadow:0 0 4px 1px rgba(255,170,60,.8), 0 0 10px 3px rgba(255,150,50,.3)}
 @keyframes xtw{0%,100%{opacity:1} 50%{opacity:.35}}
-.xv4{z-index:2}
+.xv4{z-index:4}   /* колядники стоять перед підвіконням, тож вище за Томека */
 .xv4 img{transform-origin:50% 100%}
 @keyframes xsing{0%,100%{transform:none} 50%{transform:translateY(-2.5%) rotate(-2deg)}}
 .xreh{border:0; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
