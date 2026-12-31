@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.30.1';
+const APP_VERSION = '1.31.0';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -550,8 +550,8 @@ function todayScreen(){
         <div class="seg" role="group" aria-label="День">${isAB() ? ['mon', 'wed'].map(k => `<button data-day="${k}" aria-pressed="${k === day}">${dTab(k)}</button>`).join('') : DAY_ORDER.map(k => `<button data-day="${k}" aria-pressed="${k === day}">${DAY_TAB[k]}</button>`).join('')}</div>
       </div>
       <p class="muted small" style="margin-top:4px">${steps.filter(s => s.kind === 'main' || s.kind === 'core').length} вправ · ~${est} хв · ${S.settings.duration} хв у залі</p>
-      <button class="big" data-act="start" data-dayv="${day}">${S.active ? `${ic('play')} ПРОДОВЖИТИ${cont}` : `${ic('play')} ПОЧАТИ ТРЕНУВАННЯ`}</button>
       <ul class="preview">${names.map(n => `<li>${esc(nm(n))}</li>`).join('')}</ul>
+      <button class="big" data-act="start" data-dayv="${day}">${S.active ? `${ic('play')} ПРОДОВЖИТИ${cont}` : `${ic('play')} ПОЧАТИ ТРЕНУВАННЯ`}</button>
       <div class="dots">${slots.map(x => `<span class="dot ${x.st === 'done' ? 'done' : x.st === 'miss' ? 'miss' : ''}${x.late ? ' late' : ''}"><i></i>${DAY_TAB[x.k]}${isAB() && x.c ? ` · ${x.c}` : ''}</span>`).join('')}<span class="dot" style="margin-left:auto">цей тиждень</span></div>
     </div>
     <button class="big ghost" data-act="dayplan" data-dayv="${day}">${ic('book')} План дня й техніка</button>
