@@ -726,7 +726,9 @@ function cardHint(st, last){
   return '';
 }
 function warmHint(){
-  const A = S.active; const fid = A.queue.find(q => { const x = effStep(A.day, q); return x.kind === 'main' && x.type === 'weight'; });
+  const A = S.active; const st0 = effStep(A.day, A.queue[A.idx]);
+  if (st0.en === 'Treadmill / bike') return '';
+  const fid = A.queue.find(q => { const x = effStep(A.day, q); return x.kind === 'main' && x.type === 'weight'; });
   if (!fid) return '';
   const f = effStep(A.day, fid); const l = lastFor(f.en, f); const up = suggestUp(f, f.en);
   let w = up != null ? up : l && l.it.sets[0] ? l.it.sets[0].w : null;
