@@ -727,7 +727,7 @@ function cardHint(st, last){
 }
 function warmHint(){
   const A = S.active; const st0 = effStep(A.day, A.queue[A.idx]);
-  if (st0.en === 'Treadmill / bike') return '';
+  if (st0.type === 'warm') return '';
   const fid = A.queue.find(q => { const x = effStep(A.day, q); return x.kind === 'main' && x.type === 'weight'; });
   if (!fid) return '';
   const f = effStep(A.day, fid); const l = lastFor(f.en, f); const up = suggestUp(f, f.en);
