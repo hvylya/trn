@@ -1,7 +1,7 @@
 'use strict';
 /* Зал на двох — офлайн-трекер тренувань. Дані зберігаються лише на цьому телефоні. */
 const P = window.PROGRAM;
-const APP_VERSION = '1.31.0';
+const APP_VERSION = '1.32.0';
 const app = document.getElementById('app');
 const sheetEl = document.getElementById('sheet');
 const toastEl = document.getElementById('toast');
@@ -351,7 +351,7 @@ function streakInfo(){
 }
 const streakWeeks = () => streakInfo().n;
 function blockWeek(){ if (!S.blockStart) return 1; return Math.floor((weekStart(Date.now()) - weekStart(S.blockStart)) / (7 * 864e5)) + 1; }
-const P3_END = new Date('2026-12-15T00:00').getTime();
+const P3_END = new Date('2027-03-01T00:00').getTime();
 const blockLen = () => person === 'p3' && !S.blockStart ? Math.max(1, Math.floor((P3_END - weekStart(Date.now())) / 6048e5)) : (S.blockLen || 8);
 const isEvening = w => new Date(w.end).getHours() >= 16;
 const shakes = () => S.workouts.filter(isEvening).length;
@@ -425,7 +425,7 @@ function suggestUp(step, en){
   const a = adviceFor(step); return a && a.t === 'up' ? a.w : null;
 }
 const effStep = (day, id) => { const s = stepById(day, id); const a = S.active && S.active.items[id]; return a && a.useAlt && s.alt ? Object.assign({}, s, s.alt, {id: s.id, kind: s.kind, note: s.note, isAlt: true}) : s; };
-function perSet(st){ return st.type === 'warm' ? 1.5 : st.type === 'body' || st.kind === 'core' || st.kind === 'warm' ? 1.1 : 2.4; }
+function perSet(st){ return st.type === 'warm' ? 1.5 : st.type === 'body' || st.kind === 'warm' ? 1.1 : 2.8; }
 function remainingMin(){
   const A = S.active; let m = 0, n = 0;
   A.queue.forEach(id => { const st = effStep(A.day, id); if (st.kind === 'extra') return; const it = A.items[id]; const done = it ? it.sets.filter(s => s.done).length : 0; const left = st.sets - done; if (left > 0){ m += left * perSet(st); n++; } });
@@ -535,7 +535,7 @@ function todayScreen(){
   const si = streakInfo(), streak = si.n;
   const bw = blockWeek();
   const backupOld = S.workouts.length >= 3 && (!S.lastBackup || Date.now() - S.lastBackup > 30 * 864e5);
-  const names = steps.filter(s => s.kind === 'main').map(s => s.en);
+  const names = steps.filter(s => s.kind === 'main' || s.kind === 'core').map(s => s.en);
   return `<div class="top">${tom('logo','tomhead')}<h1>Привіт, ${esc(who())}</h1>${gear()}</div>
     ${typeof advHome === 'function' ? advHome() : ''}
     <div class="row wrap" style="margin-bottom:14px">
@@ -620,7 +620,8 @@ const PHOTO = {'V-squat':'vsquat-drax','Leg press 45°':'legpress-hack','Calf pr
   'Smith squat':'smith-fw161','Back extension Y':'backext-45','Back extension 45°':'backext-45','Cable kickback':'ms50',
   'T-bar row':'tbar-drax','Face pull':'ms50','Cable lateral raise':'ms50','Pallof press':'ms50','Cable pulldown':'ms50','Seated cable row':'ms50','Cable fly':'ms50','Cable pushdown':'ms50',
   'Multi Fly lateral raise':'multifly','Multi Fly rear raise':'multifly','Reverse pec deck':'pecfly','Pec deck fly':'pecfly','Lat pulldown':'lat-s33',
-  'Chest-supported row':'row-s34','Chest press':'chest-s13','Triceps extension':'triceps-s42','Biceps curl machine':'biceps-s40','Ab crunch machine':'ab-s531',};
+  'Chest-supported row':'row-s34','Chest press':'chest-s13','Triceps extension':'triceps-s42','Biceps curl machine':'biceps-s40','Ab crunch machine':'ab-s531',
+  'Machine shoulder press':'shoulder-s23','Incline chest press':'incline-drax','High Row':'highrow-drax','Hack squat':'legpress-hack',};
 const photoSrc = en => PHOTO[en] ? `img/${PHOTO[en]}.jpg` : null;
 const thumb = en => photoSrc(en) ? `<button class="thumb" data-act="zoom" data-src="${photoSrc(en)}" aria-label="Фото тренажера"><img src="${photoSrc(en)}" alt="" loading="lazy"></button>` : '';
 function techHtml(en){
